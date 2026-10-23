@@ -18,11 +18,11 @@
     "url": "https://raw.githubusercontent.com/franco-sebastiani/franco-sebastiani.github.io/main/data/processed/imports_by_country_2025.csv",
     "format": {"type": "csv"}
   },
-  "mark": {"type": "circle", "color": "#f4134d", "strokeWidth": 2},
+  "mark": {"type": "circle", "color": "#f4134d"},
   "encoding": {
     "x": {
-      "field": "date",
-      "type": "temporal",
+      "field": "minerals_supplied",
+      "type": "quantitative",
       "axis": {"title": "", "titleColor": "#122B39", "grid": false}
     },
     "y": {
@@ -30,10 +30,9 @@
       "type": "quantitative",
       "axis": {"title": "", "titleColor": "#122B39", "grid": false}
     },
-    "size": {
-      "field": "minerals_supplied",
-      "type": "quantitative",
-      "legend": {"title": "Imports (£m)", "titleColor": "#122B39", "labelColor": "#122B39"}
+    "color": {
+      "field": "partner_group",
+      "type": "nominal"
     }
   },
   "config": {}
