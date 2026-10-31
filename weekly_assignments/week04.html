@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html> 
     <head>    
-        <link rel="stylesheet" type="text/css" href="style.css">
+        <link rel="stylesheet" type="text/css" href="/assets/style.css">
         <title>Week 4 workshop</title> <!-- The title displayed in the browser tab, not on the page itself -->
 
         <!-- This is a link to the vega-lite packages which we're using to make graphs -->
-        <!--<script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script> -->
-        <!--<script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script> -->
-        <!--<script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script> -->
+        <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+        <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+        <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
 
         <style>
         body {
@@ -18,11 +18,44 @@
         #chartGrid {
             display: flex;
         }
-    </style>
+        </style>
     </head>
 
     <body> 
     <!-- The body tag contains the elements that visitors to our page will see. -->
         <a href="/">← Back to index</a>
+        <section>
+        <div class="chart-description">
+            <h2>Section 1: A basic chart</h2>
+            <p> <!-- This is a paragraph, it's the main way to display text on a web page -->
+                We've organised the page into sections, with each section containing a chart, title and a description. Here, we can describe the chart and give some context.
+                As a first example, we're using a basic chart from our repo.
+            </p>
+        </div>
+
+        <!-- This element will contain our vega-lite chart -->
+        <figure>
+            <div id="Location1"></div>
+            <figcaption>Suppliers ranked by 2025 UK import value of critical minerals (HMRC). Source: World Bank WDI, loaded live from the API.</figcaption>
+        </figure>
+
+        </section>
+
+        <!-- Do you want to add more sections? -->
+        <!-- Try copying pasting the section above -->
+        <!-- You'll need to change the id of the figure "<figure id="Location2"... -->
+        <!-- ... and add a new variable for the graph spec in the script at the bottom of the page -->
+
+
+        <!-- This is a script, it's a way to run JavaScript code on the page -->
+        <script>
+        // This is a comment in JavaScript - it's a different language to HTML and CSS
+
+           let figure_1_spec = "/specs/wb_ores_exports_by_country_latest.json";
+        // You should have a spec for a graph in this same folder. Just specify its name here, e.g. let figure_1_spec = "chart1.json"
+
+        vegaEmbed('#Location1', figure_1_spec) // We're using the vegaEmbed function to put a graph in the element with id figure_1
+
+        </script>
     </body>
 </html>

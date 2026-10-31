@@ -1,0 +1,45 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "How dependent are the UK’s main mineral suppliers on mineral exports?",
+    "anchor": "start",
+    "subtitle": ["Ores and metals exports, latest available year"],
+    "fontSize": 14,
+    "subtitleFontSize": 12,
+    "color": "#000000",
+    "subtitleColor": "#000000"
+  },
+  "height": 250,
+  "width": "container",
+  "autosize": {"type": "fit", "contains": "padding"},
+  "background": "#ffffff",
+  "view": {"fill": "#ffffff", "strokeOpacity": 0},
+  "data": {
+    "url": "https://api.worldbank.org/v2/country/DE;US;ZA;CN;CH;BE;NL;JP;FR;IT;NO;ES;TR;IE;PL/indicator/TX.VAL.MMTL.ZS.UN?format=json&date=2000:2026&per_page=405",
+    "format": {"type": "json", "property": "[1]"}
+  },
+  "transform": [  {"calculate": "datum.country.value", "as": "country"},    {"calculate": "toNumber(datum.date)",
+    "as": "year"}, {"filter": "datum.value != null"},  {"joinaggregate": [{"op": "max", "field": "year", "as": "latest"}],
+    "groupby": ["country"]},   {"filter": "datum.year == datum.latest"}],
+  "mark": {"type": "bar"},
+  "encoding": {
+    "x": {
+      "field": "value",
+      "type": "quantitative",
+      "axis": {"title": "% of merchandise exports", "titleColor": "#122B39", "grid": false}
+    },
+    "y": {
+      "field": "country",
+      "type": "nominal",
+      "sort": "-x",
+      "axis": {"title": "", "titleColor": "#122B39", "grid": false}
+    },
+    "color": {"value": "#f4134d"},
+    "tooltip": [
+    {"field": "country", "type": "nominal", "title": "Country"},
+    {"field": "value", "type": "quantitative", "format": ".1f", "title": "% of merchandise exports"},
+    {"field": "year", "type": "ordinal", "title": "Year"}
+    ]
+  },
+  "config": {}
+}
