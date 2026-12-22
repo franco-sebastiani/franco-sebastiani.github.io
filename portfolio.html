@@ -103,5 +103,11 @@
         <section id="cc10">
             <h2>CC10. Advanced analysis and ML</h2>
         </section>
+        
+        <!-- List of charts and the loop that embeds them -->
+        <script>
+            const charts = [];
+            charts.forEach(c => vegaEmbed("#" + c.id, c.spec).catch(console.error));
+        </script>
     </body>
 </html>
