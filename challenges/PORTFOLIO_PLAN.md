@@ -28,10 +28,11 @@ both power and critical minerals.
 | --- | --- |
 | Page | One `<section id="ccNN">` per Challenge, headed "CC1. Hosting" and so on, since the brief asks for each Challenge to be clearly labelled with a heading |
 | CC6 page | `DevolutionDashboard.html` with that exact casing, linked from the CC6 section |
-| Specs | `specs/ccNN_<name>.json` on the v6 schema, matching the page scripts (vega 6.4.0, vega-lite 6.4.3, vega-embed 7.3.0) |
-| Data | `data/portfolio/`, aggregated so each file holds only what its chart draws |
-| Notebooks | Colab, shared so anyone with the link can view, with a copy saved as `notebooks/ccNN_<name>.ipynb` |
-| Images | `assets/img/` |
+| Folder | One folder per Challenge, `challenges/ccNN/`, for its specs, data, notebook copy and images, so the project's folders stay separate. Pages stay at the root |
+| Specs | `challenges/ccNN/<name>.json` on the v6 schema, matching the page scripts (vega 6.4.0, vega-lite 6.4.3, vega-embed 7.3.0) |
+| Data | `challenges/ccNN/`, aggregated so each file holds only what its chart draws |
+| Notebooks | Colab, shared so anyone with the link can view, with a copy saved in `challenges/ccNN/` |
+| Images | `challenges/ccNN/` |
 | Credits | Source in every chart subtitle, plus the licence where it requires attribution (CC BY 4.0, OGL, NESO Open Data Licence) |
 | Secrets | No tokens in notebooks, and Colab Secrets if a notebook ever has to push to GitHub |
 
@@ -69,7 +70,7 @@ An image of a published chart, a Vega-Lite replica (tracing the data by hand is 
 a note of 25 words or fewer on what changed.
 
 - Candidates include Carbon Brief's UK generation-mix charts and Ofgem's price cap chart.
-- Save the screenshot in `assets/img/` and link the original below it.
+- Save the screenshot in `challenges/cc04/` and link the original below it.
 - Match background, fonts, colours and axes in the replica before improving anything. The brief's example is the FT's
   pink background.
 - Tufte's "worst graphic" is the fallback the brief allows.

@@ -1,0 +1,18 @@
+# Data sources behind the project's charts, for the line under each chart on the project page.
+#
+# Chart scripts (pipeline/charts/) and live specs (pipeline/update_live_specs.py) name their source by its key
+# here. build_charts.py and update_live_specs.py copy this file into data/processed/manifest.json.
+
+[hmrc_ots]
+name = "HMRC Overseas Trade Statistics"
+access = "uktradeinfo API"
+url = "https://www.uktradeinfo.com/api-documentation/"
+licence = "Open Government Licence v3.0"
+licence_url = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+
+[wb_wdi]
+name = "World Bank World Development Indicators"
+access = "World Bank Indicators API, loaded live in the browser"
+url = "https://datatopics.worldbank.org/world-development-indicators/"
+licence = "CC BY 4.0"
+licence_url = "https://creativecommons.org/licenses/by/4.0/"

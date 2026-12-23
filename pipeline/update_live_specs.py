@@ -6,6 +6,8 @@ Live specs (prefixed wb_) load their data straight from the World Bank API in th
 table sits behind them. What the pipeline decides is which countries they request: the largest partners
 in an HMRC chart table. This script recomputes that list and rewrites only the spec's data URL, leaving
 the rest of the spec (styling, transforms, titles) as edited by hand. It makes no API calls itself.
+It also records each live spec in data/processed/manifest.json (source, indicator and data URL), for the
+line under the chart on the project page.
 """
 
 import json
@@ -13,11 +15,12 @@ from datetime import date
 
 import pandas as pd
 
-from processing import PROCESSED_DIR
+from processing import PROCESSED_DIR, load_sources, update_manifest
 from retrieval import REPO_ROOT
 
 SPECS_DIR = REPO_ROOT / "specs"
 WB_BASE = "https://api.worldbank.org/v2"
+WB_INDICATOR_PAGE = "https://data.worldbank.org/indicator"  # human-readable page for each indicator
 
 # World Bank API limits on URL length
 MAX_URL = 4000
@@ -33,6 +36,7 @@ NOT_IN_WB = {"TW", "BL", "FK", "CK", "IO", "NU"}
 LIVE_SPECS = [
     {
         "spec": "wb_ores_exports_by_country_latest",
+        "source": "wb_wdi",  # key in config/sources.toml
         "partners_from": "imports_by_country_2025",  # HMRC chart table that ranks the partners
         "rank_by": "value_gbp_m",
         "top_n": 15,
@@ -90,12 +94,25 @@ def set_data_url(spec_id, url):
 def main():
     # Request up to the current year, so new World Bank releases appear without editing the spec
     end_year = date.today().year
+    sources = load_sources()
+    entries = {}
     for live in LIVE_SPECS:
+        if live["source"] not in sources:
+            raise SystemExit(f"{live['spec']}: source {live['source']!r} is not in config/sources.toml")
         codes = top_partners(live["partners_from"], live["rank_by"], live["top_n"]) + live["extra_codes"]
         url = wb_url(live["indicator"], codes, live["start_year"], end_year)
         changed = set_data_url(live["spec"], url)
+        entries[live["spec"]] = {
+            "source": live["source"],
+            "data": url,
+            "indicator": live["indicator"],
+            "indicator_url": f"{WB_INDICATOR_PAGE}/{live['indicator']}",
+        }
         print(f"{live['spec']}: {'updated' if changed else 'unchanged'}, "
               f"{len(codes)} countries ({';'.join(codes)})")
+
+    manifest = update_manifest(entries, live=True, replace_all=True)
+    print(f"manifest: {len(entries)} live spec(s) -> {manifest.relative_to(REPO_ROOT)}")
 
 
 if __name__ == "__main__":

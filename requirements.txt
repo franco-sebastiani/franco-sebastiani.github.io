@@ -1,7 +1,8 @@
-# Python packages for the data pipeline and notebooks
-# Install with: pip install -r requirements.txt
-requests
-pandas
-ipykernel  # lets VS Code run notebooks with this environment
-nbconvert  # lets run.sh execute notebooks from the terminal
-pyarrow  # reads and writes Parquet files (data/interim/)
+# Python packages for the data pipeline and notebooks, pinned to the versions the project was built with
+# (on Python 3.13). Install with `make setup`, or pip install -r requirements.txt.
+# When you add a package, pin it too: `pip show <package>` gives the installed version.
+requests==2.34.2
+pandas==3.0.6
+pyarrow==26.0.0  # reads and writes Parquet files (data/interim/)
+ipykernel==7.4.0  # lets VS Code run notebooks with this environment
+nbconvert==7.17.2  # lets run.sh execute notebooks from the terminal

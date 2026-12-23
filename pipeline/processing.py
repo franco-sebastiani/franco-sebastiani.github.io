@@ -1,22 +1,45 @@
-"""Shared processing for chart tables: loading the interim data, plus the decisions all charts share.
+"""Shared paths, loaders and rules for the pipeline scripts, the chart scripts and the notebooks.
 
-Used by the chart scripts and by the weekly notebooks, so exploration and the final charts apply
-exactly the same rules. Decisions are added here as they are made, and documented in DATA.md.
+Exploration and the final charts load data through these functions, so they apply exactly the same rules.
+Decisions are added here as they are made, and documented in DATA.md. This module also writes the chart
+manifest (data/processed/manifest.json), which the project page reads for the line under each chart.
 """
 
+import json
 import tomllib
 
 import pandas as pd
 
-from retrieval import REPO_ROOT
+from retrieval import RAW_DIR, REPO_ROOT
 
+MINERALS_FILE = REPO_ROOT / "config" / "minerals.toml"
+SOURCES_FILE = REPO_ROOT / "config" / "sources.toml"
 INTERIM_FILE = REPO_ROOT / "data" / "interim" / "ots_minerals.parquet"
-CONFIG_FILE = REPO_ROOT / "config" / "minerals.toml"
+PROVENANCE_FILE = REPO_ROOT / "data" / "interim" / "ots_minerals_provenance.json"
 PROCESSED_DIR = REPO_ROOT / "data" / "processed"
+MANIFEST_FILE = PROCESSED_DIR / "manifest.json"
 
 # The original HMRC fields that identify one trade record
 RECORD_COLUMNS = ["MonthId", "FlowTypeId", "SuppressionIndex", "CommodityId", "CommoditySitcId",
                   "CountryId", "PortId", "Value", "NetMass", "SuppUnit"]
+
+
+def load_minerals():
+    """Load the minerals config: names, list membership and CN8 codes, keyed by mineral."""
+    with open(MINERALS_FILE, "rb") as f:
+        return tomllib.load(f)["minerals"]
+
+
+def load_sources():
+    """Load the sources config: name, access route, link and licence of each data source, keyed by source."""
+    with open(SOURCES_FILE, "rb") as f:
+        return tomllib.load(f)
+
+
+def load_raw(filename):
+    """Load a raw JSON file from data/raw/ (a list of records) into a DataFrame."""
+    with open(RAW_DIR / filename, encoding="utf-8") as f:
+        return pd.DataFrame(json.load(f))
 
 
 def load_interim(columns=None):
@@ -24,10 +47,23 @@ def load_interim(columns=None):
     return pd.read_parquet(INTERIM_FILE, columns=columns)
 
 
-def load_minerals():
-    """Load the minerals config: names, list membership and CN8 codes, keyed by mineral."""
-    with open(CONFIG_FILE, "rb") as f:
-        return tomllib.load(f)["minerals"]
+def interim_retrieved():
+    """When the trade data in the interim table was retrieved, from the provenance file build_interim.py writes.
+
+    Returns one ISO date, or 'first/last' if the retrievals span more than one day.
+    """
+    with open(PROVENANCE_FILE, encoding="utf-8") as f:
+        provenance = json.load(f)
+    dates = sorted({entry["retrieved"][:10] for entry in provenance.values()})
+    return dates[0] if len(dates) == 1 else f"{dates[0]}/{dates[-1]}"
+
+
+def unique_records(df):
+    """Keep one copy of each trade record, so totals across minerals count shared codes once.
+
+    Records under the four shared codes appear once per mineral in the interim table (see DATA.md).
+    """
+    return df.drop_duplicates(subset=RECORD_COLUMNS)
 
 
 def save_processed(table, chart_id):
@@ -38,9 +74,23 @@ def save_processed(table, chart_id):
     return path
 
 
-def unique_records(df):
-    """Keep one copy of each trade record, so totals across minerals count shared codes once.
+def update_manifest(entries, live, replace_all=False):
+    """Write chart entries to the manifest and return its path.
 
-    Records under the four shared codes appear once per mineral in the interim table (see DATA.md).
+    Two scripts write the manifest, build_charts.py for chart tables (live=False) and update_live_specs.py
+    for live specs (live=True), and each keeps the other's entries. With replace_all, existing entries of its
+    own kind that are not in `entries` are dropped, so a chart that no longer exists leaves the manifest.
+    The file holds no timestamp of its own, so rebuilding unchanged data leaves it unchanged.
     """
-    return df.drop_duplicates(subset=RECORD_COLUMNS)
+    charts = {}
+    if MANIFEST_FILE.exists():
+        with open(MANIFEST_FILE, encoding="utf-8") as f:
+            charts = json.load(f)["charts"]
+    if replace_all:
+        charts = {chart_id: entry for chart_id, entry in charts.items() if entry["live"] != live}
+    charts.update({chart_id: {**entry, "live": live} for chart_id, entry in entries.items()})
+    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
+    with open(MANIFEST_FILE, "w", encoding="utf-8") as f:
+        json.dump({"charts": charts, "sources": load_sources()}, f, ensure_ascii=False, indent=2, sort_keys=True)
+        f.write("\n")
+    return MANIFEST_FILE

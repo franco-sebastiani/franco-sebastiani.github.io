@@ -7,30 +7,26 @@ Decisions: imports only; calendar year 2025; all partners, including confidentia
            value in GBP million.
 Output:    data/processed/imports_by_mineral_2025.csv (mineral, mineral_name, value_gbp_m)
 
-Run on its own from the repo root: python pipeline/charts/imports_by_mineral_2025.py
+Build it on its own from the repo root: python pipeline/build_charts.py imports_by_mineral_2025
 """
 
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # pipeline/, for the shared modules
-
-from processing import load_interim, load_minerals, save_processed
+from processing import load_minerals
 
 CHART_ID = "imports_by_mineral_2025"
+SOURCE = "hmrc_ots"  # key in config/sources.toml
 
 
-def build(ots):
-    """Build the table from the interim trade data."""
+def select(ots):
+    """The trade records this chart uses."""
+    return ots[(ots["direction"] == "import") & (ots["year"] == 2025)]
+
+
+def build(records):
+    """The chart table, built from the selected records."""
     names = {key: mineral["name"] for key, mineral in load_minerals().items()}
 
-    imports = ots[(ots["direction"] == "import") & (ots["year"] == 2025)]
-    table = imports.groupby("mineral", as_index=False)["Value"].sum()
+    table = records.groupby("mineral", as_index=False)["Value"].sum()
     table["mineral_name"] = table["mineral"].map(names)
     table["value_gbp_m"] = (table["Value"] / 1e6).round(2)
     return (table[["mineral", "mineral_name", "value_gbp_m"]]
             .sort_values("value_gbp_m", ascending=False))
-
-
-if __name__ == "__main__":
-    print(f"saved {save_processed(build(load_interim()), CHART_ID)}")

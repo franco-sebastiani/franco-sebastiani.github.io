@@ -10,27 +10,26 @@ Decisions: imports only; calendar year 2025; real countries only (no confidentia
 Output:    data/processed/imports_by_country_2025.csv
            (country_name, country_iso2, partner_group, value_gbp_m, minerals_supplied)
 
-Run on its own from the repo root: python pipeline/charts/imports_by_country_2025.py
+Build it on its own from the repo root: python pipeline/build_charts.py imports_by_country_2025
 """
 
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # pipeline/, for the shared modules
-
-from processing import load_interim, save_processed, unique_records
+from processing import unique_records
 
 CHART_ID = "imports_by_country_2025"
+SOURCE = "hmrc_ots"  # key in config/sources.toml
 
 
-def build(ots):
-    """Build the table from the interim trade data."""
-    partners = ots[(ots["direction"] == "import") & (ots["year"] == 2025) & (ots["partner_type"] == "country")]
+def select(ots):
+    """The trade records this chart uses."""
+    return ots[(ots["direction"] == "import") & (ots["year"] == 2025) & (ots["partner_type"] == "country")]
 
-    value = (unique_records(partners)
+
+def build(records):
+    """The chart table, built from the selected records."""
+    value = (unique_records(records)
              .groupby(["country_name", "country_iso2", "partner_group"], as_index=False)["Value"].sum())
     assert value["country_name"].is_unique, "a country appears in both EU and non-EU flows"
-    minerals = (partners[partners["Value"] > 0]
+    minerals = (records[records["Value"] > 0]
                 .groupby("country_name")["mineral"].nunique()
                 .rename("minerals_supplied").reset_index())
 
@@ -39,7 +38,3 @@ def build(ots):
     table["value_gbp_m"] = (table["Value"] / 1e6).round(2)
     return (table[["country_name", "country_iso2", "partner_group", "value_gbp_m", "minerals_supplied"]]
             .sort_values("value_gbp_m", ascending=False))
-
-
-if __name__ == "__main__":
-    print(f"saved {save_processed(build(load_interim()), CHART_ID)}")
