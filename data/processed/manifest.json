@@ -1,0 +1,51 @@
+{
+  "charts": {
+    "imports_by_country_2025": {
+      "data": "data/processed/imports_by_country_2025.csv",
+      "first_month": "2025-01",
+      "last_month": "2025-12",
+      "live": false,
+      "retrieved": "2026-12-23",
+      "source": "hmrc_ots"
+    },
+    "imports_by_mineral_2025": {
+      "data": "data/processed/imports_by_mineral_2025.csv",
+      "first_month": "2025-01",
+      "last_month": "2025-12",
+      "live": false,
+      "retrieved": "2026-12-23",
+      "source": "hmrc_ots"
+    },
+    "imports_total_monthly": {
+      "data": "data/processed/imports_total_monthly.csv",
+      "first_month": "2022-01",
+      "last_month": "2026-10",
+      "live": false,
+      "retrieved": "2026-12-23",
+      "source": "hmrc_ots"
+    },
+    "wb_ores_exports_by_country_latest": {
+      "data": "https://api.worldbank.org/v2/country/DE;US;ZA;CN;CH;BE;NL;JP;FR;IT;NO;ES;TR;IE;PL/indicator/TX.VAL.MMTL.ZS.UN?format=json&date=2000:2026&per_page=405",
+      "indicator": "TX.VAL.MMTL.ZS.UN",
+      "indicator_url": "https://data.worldbank.org/indicator/TX.VAL.MMTL.ZS.UN",
+      "live": true,
+      "source": "wb_wdi"
+    }
+  },
+  "sources": {
+    "hmrc_ots": {
+      "access": "uktradeinfo API",
+      "licence": "Open Government Licence v3.0",
+      "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "name": "HMRC Overseas Trade Statistics",
+      "url": "https://www.uktradeinfo.com/api-documentation/"
+    },
+    "wb_wdi": {
+      "access": "World Bank Indicators API, loaded live in the browser",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "name": "World Bank World Development Indicators",
+      "url": "https://datatopics.worldbank.org/world-development-indicators/"
+    }
+  }
+}
