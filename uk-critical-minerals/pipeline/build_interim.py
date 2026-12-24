@@ -1,6 +1,6 @@
 """Build the interim dataset: every mineral's OTS trade records in one labelled table.
 
-Run from the repo root:  python pipeline/build_interim.py
+Run from the project folder:  python pipeline/build_interim.py
 Input:   data/raw/hmrc_ots_<mineral>.json and the HMRC lookups (from fetch_ots.py and fetch_lookups.py)
 Output:  data/interim/ots_minerals.parquet (local, not committed; overwritten on each run)
          data/interim/ots_minerals_provenance.json, the logged retrieval behind each raw trade file
@@ -16,7 +16,7 @@ import json
 import pandas as pd
 
 from processing import INTERIM_FILE, PROVENANCE_FILE, interim_retrieved, load_minerals, load_raw
-from retrieval import RAW_DIR, REPO_ROOT, logged_retrieval, read_log
+from retrieval import PROJECT_ROOT, RAW_DIR, logged_retrieval, read_log
 
 # Partners that are not foreign countries, by CountryId in the HMRC Country lookup (see DATA.md)
 SPECIAL_PARTNERS = {977: "confidential", 951: "stores_provisions", 952: "stores_provisions", 6: "uk"}
@@ -73,8 +73,8 @@ def main():
     with open(PROVENANCE_FILE, "w", encoding="utf-8") as f:
         json.dump(provenance, f, indent=1)
     print(f"{len(ots):,} rows, {ots['mineral'].nunique()} minerals, "
-          f"{ots['MonthId'].min()} to {ots['MonthId'].max()} -> {INTERIM_FILE.relative_to(REPO_ROOT)}")
-    print(f"retrieved {interim_retrieved()} (provenance -> {PROVENANCE_FILE.relative_to(REPO_ROOT)})")
+          f"{ots['MonthId'].min()} to {ots['MonthId'].max()} -> {INTERIM_FILE.relative_to(PROJECT_ROOT)}")
+    print(f"retrieved {interim_retrieved()} (provenance -> {PROVENANCE_FILE.relative_to(PROJECT_ROOT)})")
     print(ots["partner_type"].value_counts().to_string())
 
 

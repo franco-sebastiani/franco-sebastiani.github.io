@@ -1,7 +1,7 @@
 """Rebuild the chart tables in data/processed/ from the interim data, and the manifest that describes them.
 
-Run from the repo root:  python pipeline/build_charts.py                every chart
-                         python pipeline/build_charts.py <chart_id> ...  only those charts
+Run from the project folder:  python pipeline/build_charts.py                every chart
+                              python pipeline/build_charts.py <chart_id> ...  only those charts
 
 Each script in pipeline/charts/ is named after its chart ID and defines
   CHART_ID         the chart ID, the same as the file name
@@ -9,15 +9,16 @@ Each script in pipeline/charts/ is named after its chart ID and defines
   select(ots)      the trade records the chart uses
   build(records)   the chart table, built from those records
 This loads the interim data once, saves each table to data/processed/<CHART_ID>.csv, and records in
-data/processed/manifest.json each chart's source, the months its records cover and when they were
-retrieved, for the line under each chart on the project page.
+data/processed/manifest.json each chart's source, its table's path from the website's root, the months its
+records cover and when they were retrieved, for the line under each chart on the project page.
 """
 
 import importlib.util
 import sys
 from pathlib import Path
 
-from processing import REPO_ROOT, interim_retrieved, load_interim, load_sources, save_processed, update_manifest
+from processing import interim_retrieved, load_interim, load_sources, save_processed, update_manifest
+from retrieval import PROJECT_ROOT, SITE_ROOT
 
 CHARTS_DIR = Path(__file__).resolve().parent / "charts"
 
@@ -53,7 +54,7 @@ def main(chart_ids):
         path = save_processed(table, chart_id)
         entries[chart_id] = {
             "source": chart.SOURCE,
-            "data": path.relative_to(REPO_ROOT).as_posix(),
+            "data": path.relative_to(SITE_ROOT).as_posix(),  # as the project page requests it
             "first_month": f"{records['month'].min():%Y-%m}",
             "last_month": f"{records['month'].max():%Y-%m}",
             "retrieved": retrieved,
@@ -62,7 +63,7 @@ def main(chart_ids):
               f"{entries[chart_id]['last_month']} -> {entries[chart_id]['data']}")
 
     manifest = update_manifest(entries, live=False, replace_all=not chart_ids)
-    print(f"manifest: {len(entries)} chart(s), retrieved {retrieved} -> {manifest.relative_to(REPO_ROOT)}")
+    print(f"manifest: {len(entries)} chart(s), retrieved {retrieved} -> {manifest.relative_to(PROJECT_ROOT)}")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """Fetch the HMRC lookup tables needed to read the trade data.
 
-Run from the repo root:  python pipeline/fetch_lookups.py
+Run from the project folder:  python pipeline/fetch_lookups.py
 Output (data/raw/, saved untouched but sorted by ID, overwritten on each run):
   hmrc_commodity_lookup.json  CN8/HS codes and descriptions
   hmrc_country_lookup.json    country IDs and names

@@ -10,13 +10,13 @@ import tomllib
 
 import pandas as pd
 
-from retrieval import RAW_DIR, REPO_ROOT
+from retrieval import PROJECT_ROOT, RAW_DIR
 
-MINERALS_FILE = REPO_ROOT / "config" / "minerals.toml"
-SOURCES_FILE = REPO_ROOT / "config" / "sources.toml"
-INTERIM_FILE = REPO_ROOT / "data" / "interim" / "ots_minerals.parquet"
-PROVENANCE_FILE = REPO_ROOT / "data" / "interim" / "ots_minerals_provenance.json"
-PROCESSED_DIR = REPO_ROOT / "data" / "processed"
+MINERALS_FILE = PROJECT_ROOT / "config" / "minerals.toml"
+SOURCES_FILE = PROJECT_ROOT / "config" / "sources.toml"
+INTERIM_FILE = PROJECT_ROOT / "data" / "interim" / "ots_minerals.parquet"
+PROVENANCE_FILE = PROJECT_ROOT / "data" / "interim" / "ots_minerals_provenance.json"
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 MANIFEST_FILE = PROCESSED_DIR / "manifest.json"
 
 # The original HMRC fields that identify one trade record

@@ -10,7 +10,7 @@ Decisions: imports only; calendar year 2025; real countries only (no confidentia
 Output:    data/processed/imports_by_country_2025.csv
            (country_name, country_iso2, partner_group, value_gbp_m, minerals_supplied)
 
-Build it on its own from the repo root: python pipeline/build_charts.py imports_by_country_2025
+Build it on its own from the project folder: python pipeline/build_charts.py imports_by_country_2025
 """
 
 from processing import unique_records

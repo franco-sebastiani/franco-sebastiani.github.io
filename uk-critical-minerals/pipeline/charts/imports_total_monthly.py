@@ -6,7 +6,7 @@ Decisions: imports only; all partners, including confidential; records under sha
            counted once; value in GBP million.
 Output:    data/processed/imports_total_monthly.csv (date, value_gbp_m)
 
-Build it on its own from the repo root: python pipeline/build_charts.py imports_total_monthly
+Build it on its own from the project folder: python pipeline/build_charts.py imports_total_monthly
 """
 
 from processing import unique_records

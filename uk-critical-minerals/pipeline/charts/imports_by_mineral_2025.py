@@ -7,7 +7,7 @@ Decisions: imports only; calendar year 2025; all partners, including confidentia
            value in GBP million.
 Output:    data/processed/imports_by_mineral_2025.csv (mineral, mineral_name, value_gbp_m)
 
-Build it on its own from the repo root: python pipeline/build_charts.py imports_by_mineral_2025
+Build it on its own from the project folder: python pipeline/build_charts.py imports_by_mineral_2025
 """
 
 from processing import load_minerals

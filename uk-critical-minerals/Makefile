@@ -1,4 +1,5 @@
-# The project's data pipeline, one command per stage. Run `make` on its own to list the commands.
+# The project's data pipeline, one command per stage. Run `make` on its own to list the commands,
+# from this folder (uk-critical-minerals/).
 #
 # Commands use the project's virtual environment (.venv) directly, so it doesn't need activating.
 # To use another Python, pass it in, e.g. `make build PYTHON=python3`. To keep a copy of the output

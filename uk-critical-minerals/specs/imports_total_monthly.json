@@ -15,7 +15,7 @@
   "background": "#ffffff",
   "view": {"fill": "#ffffff", "strokeOpacity": 0},
   "data": {
-    "url": "https://raw.githubusercontent.com/franco-sebastiani/franco-sebastiani.github.io/main/data/processed/imports_total_monthly.csv",
+    "url": "https://raw.githubusercontent.com/franco-sebastiani/franco-sebastiani.github.io/main/uk-critical-minerals/data/processed/imports_total_monthly.csv",
     "format": {"type": "csv"}
   },
   "mark": {"type": "line", "color": "#f4134d", "strokeWidth": 2},

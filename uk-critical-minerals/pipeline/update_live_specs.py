@@ -1,6 +1,6 @@
 """Point the live World Bank specs at the current top partners in the HMRC chart tables.
 
-Run from the repo root, after build_charts.py:  python pipeline/update_live_specs.py
+Run from the project folder, after build_charts.py:  python pipeline/update_live_specs.py
 
 Live specs (prefixed wb_) load their data straight from the World Bank API in the browser, so no chart
 table sits behind them. What the pipeline decides is which countries they request: the largest partners
@@ -16,9 +16,9 @@ from datetime import date
 import pandas as pd
 
 from processing import PROCESSED_DIR, load_sources, update_manifest
-from retrieval import REPO_ROOT
+from retrieval import PROJECT_ROOT
 
-SPECS_DIR = REPO_ROOT / "specs"
+SPECS_DIR = PROJECT_ROOT / "specs"
 WB_BASE = "https://api.worldbank.org/v2"
 WB_INDICATOR_PAGE = "https://data.worldbank.org/indicator"  # human-readable page for each indicator
 
@@ -29,7 +29,7 @@ MAX_SEGMENT = 1500  # characters between two slashes
 # HMRC partner codes that differ from the World Bank's ISO2 codes
 HMRC_TO_WB = {"XS": "RS"}  # Serbia
 
-# HMRC partners the World Bank does not publish (see notebooks/explore_worldbank_api.ipynb).
+# HMRC partners the World Bank does not publish (see notebooks/04_worldbank_api.ipynb).
 # Skipped so that a code the World Bank doesn't know can't break the whole request.
 NOT_IN_WB = {"TW", "BL", "FK", "CK", "IO", "NU"}
 
@@ -112,7 +112,7 @@ def main():
               f"{len(codes)} countries ({';'.join(codes)})")
 
     manifest = update_manifest(entries, live=True, replace_all=True)
-    print(f"manifest: {len(entries)} live spec(s) -> {manifest.relative_to(REPO_ROOT)}")
+    print(f"manifest: {len(entries)} live spec(s) -> {manifest.relative_to(PROJECT_ROOT)}")
 
 
 if __name__ == "__main__":

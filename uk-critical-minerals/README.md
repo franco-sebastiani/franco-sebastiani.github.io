@@ -1,0 +1,63 @@
+# UK critical minerals
+
+The data behind the final project of PP434 Automated Data Visualisation for Policymaking (LSE), which examines UK
+critical minerals supply dependence, measured against the UK Critical Minerals Strategy (Vision 2035). The project
+page is [`project.html`](../project.html) at the root of the repository, published at
+https://franco-sebastiani.github.io/project.html.
+
+## Folder layout
+
+| Path | Contents |
+| --- | --- |
+| `config/minerals.toml` | The 38 UK critical and growth minerals with their HS (CN8) codes |
+| `config/sources.toml` | The project's data sources (name, link and licence), for the line under each chart |
+| `pipeline/` | Scripts that retrieve and prepare the data, with one script per chart in `pipeline/charts/` |
+| `data/raw/` | Raw data as retrieved (kept local, not committed) and the retrieval log |
+| `data/interim/` | All minerals' trade records in one labelled table, and the retrievals behind it (kept local, not committed) |
+| `data/processed/` | The chart tables the project page loads, and `manifest.json` with each chart's source, coverage and retrieval date |
+| `specs/` | Vega-Lite specifications for the project charts, named by chart ID |
+| `notebooks/` | Exploration notebooks, numbered in the order they were written, each opening with the same setup cell |
+| `Makefile` | One command per pipeline stage (`make` lists them) |
+| `run.sh`, `tools/` | Run a script, notebook or make command and save its output to `output.txt` |
+| `requirements.txt` | The Python packages, pinned to the versions the project was built with |
+| `DATA.md` | Methodological choices about the data |
+
+## Data sources
+
+- **HMRC Overseas Trade Statistics**, via the [uktradeinfo API](https://www.uktradeinfo.com/api-documentation/).
+- **Critical Minerals technical annex** (Department for Business and Trade). Mineral lists from Annex 1 and HS code
+  definitions from Annex 5, Table 3, transcribed into `config/minerals.toml`. Open Government Licence v3.0.
+- **World Bank World Development Indicators**, via the World Bank Indicators API, loaded live in the browser.
+
+Methodological choices, such as why trade data starts in January 2022, are documented in [DATA.md](DATA.md).
+
+## Reproducing the data
+
+Raw data is not committed to the repository. The pipeline rebuilds it, one `make` command per stage, run from this
+folder (`make` on its own lists them, and the `Makefile` shows which script each one runs).
+
+```
+cd uk-critical-minerals
+make setup    # create the virtual environment (.venv) and install the pinned packages
+make data     # fetch everything from the HMRC API, then build (a full pull takes a while)
+make build    # rebuild from the raw data already fetched, without calling the API
+```
+
+The project was built with Python 3.13 (check with `python3 --version` before `make setup`). To keep a copy of a
+command's output in `output.txt`, run it through `run.sh`, for example `./run.sh build`.
+
+`build_charts.py` saves each chart's table to `data/processed/` and records in `data/processed/manifest.json` the
+chart's source, the months its data covers and when that data was retrieved, which the project page shows under each
+chart. `update_live_specs.py` points the live World Bank chart at the current top suppliers in the HMRC chart tables
+and adds it to the manifest. It makes no API calls itself, since the chart loads its data in the browser.
+
+Every pipeline retrieval appends a line to `data/raw/retrieval_log.jsonl` (committed) with the timestamp, source,
+query URL, row and page counts, and a SHA-256 hash of the saved file. The API returns rows in no guaranteed order, so
+the fetch scripts sort them by every field before saving. The same data then always produces the same file, and
+rerunning a fetch shows through the hashes whether the source data has changed. Each mineral's pull is also checked
+for repeated record keys, which would mean the API's order shifted between pages. Files from the pull of 16 October
+2026 kept the API's order, so the first sorted pull logged new hashes even where the data was unchanged.
+`build_interim.py` matches each raw file to its log line by name and hash, which is where the manifest's retrieval
+dates come from, and stops if a raw file no longer matches. Saving and logging are handled by the shared module
+`pipeline/retrieval.py`, and HMRC API access (pagination, retries, batched code filters, and a pause before each
+request to stay within the API's limit of 60 requests a minute) by `pipeline/hmrc_api.py`.

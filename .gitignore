@@ -1,7 +1,7 @@
 # macOS
 .DS_Store
 
-# Python
+# Python, wherever it runs in the repository
 __pycache__/
 *.pyc
 .venv/
@@ -10,13 +10,4 @@ __pycache__/
 # Secrets (API keys, e.g. for Comtrade)
 .env
 
-# Output of the last ./run.sh run (local working file)
-output.txt
-
-# Raw data stays local: rebuild it by running the scripts in pipeline/.
-# The retrieval log is kept as the provenance record of every pull.
-data/raw/*
-!data/raw/retrieval_log.jsonl
-
-# Interim data is rebuilt from raw data by pipeline/build_interim.py
-data/interim/
+# Rules that only concern the project are in uk-critical-minerals/.gitignore

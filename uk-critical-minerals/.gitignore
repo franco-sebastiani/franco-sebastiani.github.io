@@ -1,0 +1,10 @@
+# Output of the last ./run.sh run (local working file)
+output.txt
+
+# Raw data stays local, and `make fetch` rebuilds it.
+# The retrieval log is kept as the provenance record of every pull.
+data/raw/*
+!data/raw/retrieval_log.jsonl
+
+# Interim data is rebuilt from raw data by `make build`
+data/interim/

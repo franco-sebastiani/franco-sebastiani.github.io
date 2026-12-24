@@ -1,6 +1,6 @@
 """Fetch HMRC overseas trade statistics (OTS) for every mineral in config/minerals.toml.
 
-Run from the repo root:  python pipeline/fetch_ots.py
+Run from the project folder:  python pipeline/fetch_ots.py
 Output:   data/raw/hmrc_ots_<mineral>.json, one file per mineral, records saved untouched but sorted by
           every field (all flows, countries and ports; overwritten on each run)
 Logging:  one line per mineral in data/raw/retrieval_log.jsonl (via retrieval.py),
@@ -12,11 +12,11 @@ import tomllib
 from datetime import datetime, timezone
 
 from hmrc_api import BASE_URL, OTS_FIELDS, OTS_KEY, code_batches, fetch_all
-from retrieval import REPO_ROOT, log_retrieval, save_and_log
+from retrieval import PROJECT_ROOT, log_retrieval, save_and_log
 
 START_MONTH = 202201  # January 2022: see DATA.md, 'Time coverage'
 SOURCE = "HMRC uktradeinfo API - Overseas Trade Statistics (OTS)"
-CONFIG = REPO_ROOT / "config" / "minerals.toml"
+CONFIG = PROJECT_ROOT / "config" / "minerals.toml"
 
 
 def fetch_mineral(codes):

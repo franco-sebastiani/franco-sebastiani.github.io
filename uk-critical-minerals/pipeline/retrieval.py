@@ -15,8 +15,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 # Paths are built from this file's location, so scripts work from any folder
-REPO_ROOT = Path(__file__).resolve().parent.parent
-RAW_DIR = REPO_ROOT / "data" / "raw"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent  # uk-critical-minerals/
+SITE_ROOT = PROJECT_ROOT.parent  # the repository, which GitHub Pages publishes as the website
+RAW_DIR = PROJECT_ROOT / "data" / "raw"
 LOG_FILE = RAW_DIR / "retrieval_log.jsonl"
 
 
@@ -36,7 +37,7 @@ def log_retrieval(source, url, mineral, file=None, rows=0, pages=0, sha256=None,
         "source": source,
         "url": url,
         "mineral": mineral,
-        "file": str(Path(file).relative_to(REPO_ROOT)) if file else None,
+        "file": str(Path(file).relative_to(PROJECT_ROOT)) if file else None,
         "rows": rows,
         "pages": pages,
         "sha256": sha256,
@@ -78,7 +79,7 @@ def logged_retrieval(path, log):
     once, the latest retrieval is returned. Raises ValueError if no record matches, which means the file
     changed after it was saved.
     """
-    file = str(Path(path).resolve().relative_to(REPO_ROOT))
+    file = str(Path(path).resolve().relative_to(PROJECT_ROOT))
     sha256 = file_sha256(path)
     matches = [record for record in log if record.get("file") == file and record.get("sha256") == sha256]
     if not matches:
