@@ -6,7 +6,7 @@ Decisions: the six sectors, their SIC codes and three key minerals each come fro
            latest year in the table; published figures only, so where ONS withholds part of a sector,
            the sector's value is a minimum and the withheld parts are named; value in GBP billion.
 Output:    data/processed/sector_value_critical_minerals.csv
-           (sector, agva_gbp_bn, complete, withheld, minerals, year)
+           (sector, agva_gbp_bn, figure, withheld, minerals, year), where figure is "Complete" or "Minimum"
 
 Build it on its own from the project folder: python pipeline/build_charts.py sector_value_critical_minerals
 """
@@ -73,7 +73,7 @@ def build(records):
         rows.append({
             "sector": sector["name"],
             "agva_gbp_bn": round(total / 1000, 1),
-            "complete": not withheld,
+            "figure": "Minimum" if withheld else "Complete",
             "withheld": "; ".join(f"{code} {descriptions[code]}" for code in withheld),
             "minerals": ", ".join(minerals[key]["name"] for key in sector["minerals"]),
             "year": int(records["year"].iloc[0]),
