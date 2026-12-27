@@ -1,7 +1,7 @@
 {
   "charts": {
     "import_prices_critical_minerals": {
-      "coverage": "2022-01/2026-06",
+      "coverage": "2022-01/2026-10",
       "data": "uk-critical-minerals/data/processed/import_prices_critical_minerals.csv",
       "live": false,
       "retrieved": "2026-12-23",

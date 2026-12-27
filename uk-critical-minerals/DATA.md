@@ -99,8 +99,9 @@ ONS Annual Business Survey, for the latest year published (2024, in the May 2026
 
 ## Import prices
 
-The price chart follows what UK importers paid for each of the 34 critical minerals, by half-year, as an index with
-2022 = 100. It is built by `pipeline/charts/import_prices_critical_minerals.py`.
+The price chart follows what UK importers paid for each of the 34 critical minerals, by month, as an index with
+2022 = 100. It is built by `pipeline/charts/import_prices_critical_minerals.py`, whose `PERIOD` setting groups the
+months into quarters or half-years instead.
 
 - **Fixed 2022 weights.** Each CN8 code's price per kg (value divided by quantity) is compared with its own 2022
   price, and a mineral's index weights these comparisons by each code's share of the mineral's 2022 import value.
@@ -113,8 +114,9 @@ The price chart follows what UK importers paid for each of the 34 critical miner
   level in one half-year.
 - **Quantities.** Net mass, except for the platinum group metals of HS 7110, which use their supplementary unit
   (grams), since their net mass is missing or rounded for many shipments.
-- **Coverage.** Complete half-years from January 2022. Codes with no imports in 2022 have no base price and are
-  left out of their mineral's index.
+- **Coverage.** Complete periods from January 2022. Codes with no imports in 2022 have no base price and are
+  left out of their mineral's index, and a mineral with no priced imports in a period has no row for it (by month,
+  about 1% of mineral-months). Each period's `date` is its middle, where the chart draws its point.
 - **Small volumes are noisy.** Gallium, tellurium and rhenium arrive at around a tonne a year or less, and
   germanium, iridium, ruthenium and rhodium at a few tonnes, so their indices move with individual shipments.
   Iridium and ruthenium share their codes, so their indices are identical.
