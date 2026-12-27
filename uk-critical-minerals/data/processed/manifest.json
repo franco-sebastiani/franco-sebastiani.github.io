@@ -1,44 +1,73 @@
 {
   "charts": {
     "imports_by_country_2025": {
+      "coverage": "2025-01/2025-12",
       "data": "uk-critical-minerals/data/processed/imports_by_country_2025.csv",
-      "first_month": "2025-01",
-      "last_month": "2025-12",
       "live": false,
       "retrieved": "2026-12-23",
-      "source": "hmrc_ots"
+      "sources": [
+        "hmrc_ots"
+      ]
     },
     "imports_by_mineral_2025": {
+      "coverage": "2025-01/2025-12",
       "data": "uk-critical-minerals/data/processed/imports_by_mineral_2025.csv",
-      "first_month": "2025-01",
-      "last_month": "2025-12",
       "live": false,
       "retrieved": "2026-12-23",
-      "source": "hmrc_ots"
+      "sources": [
+        "hmrc_ots"
+      ]
     },
     "imports_total_monthly": {
+      "coverage": "2022-01/2026-10",
       "data": "uk-critical-minerals/data/processed/imports_total_monthly.csv",
-      "first_month": "2022-01",
-      "last_month": "2026-10",
       "live": false,
       "retrieved": "2026-12-23",
-      "source": "hmrc_ots"
+      "sources": [
+        "hmrc_ots"
+      ]
+    },
+    "sector_value_critical_minerals": {
+      "coverage": "2024",
+      "data": "uk-critical-minerals/data/processed/sector_value_critical_minerals.csv",
+      "live": false,
+      "retrieved": "2026-12-24",
+      "sources": [
+        "ons_abs",
+        "dbt_tfg"
+      ]
     },
     "wb_ores_exports_by_country_latest": {
       "data": "https://api.worldbank.org/v2/country/DE;US;ZA;CN;CH;BE;NL;JP;FR;IT;NO;ES;TR;IE;PL/indicator/TX.VAL.MMTL.ZS.UN?format=json&date=2000:2026&per_page=405",
       "indicator": "TX.VAL.MMTL.ZS.UN",
       "indicator_url": "https://data.worldbank.org/indicator/TX.VAL.MMTL.ZS.UN",
       "live": true,
-      "source": "wb_wdi"
+      "sources": [
+        "wb_wdi"
+      ]
     }
   },
   "sources": {
+    "dbt_tfg": {
+      "access": "report (December 2023) and government response (March 2024), Department for Business and Trade",
+      "licence": "Open Government Licence v3.0",
+      "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "name": "Critical Minerals Task and Finish Group",
+      "url": "https://www.gov.uk/government/publications/critical-minerals-task-and-finish-group-government-response"
+    },
     "hmrc_ots": {
       "access": "uktradeinfo API",
       "licence": "Open Government Licence v3.0",
       "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "name": "HMRC Overseas Trade Statistics",
       "url": "https://www.uktradeinfo.com/api-documentation/"
+    },
+    "ons_abs": {
+      "access": "Non-financial business economy, UK: Sections A to S (spreadsheet download)",
+      "licence": "Open Government Licence v3.0",
+      "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "name": "ONS Annual Business Survey",
+      "url": "https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/datasets/uknonfinancialbusinesseconomyannualbusinesssurveysectionsas"
     },
     "wb_wdi": {
       "access": "World Bank Indicators API, loaded live in the browser",

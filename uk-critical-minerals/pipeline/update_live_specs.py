@@ -103,7 +103,7 @@ def main():
         url = wb_url(live["indicator"], codes, live["start_year"], end_year)
         changed = set_data_url(live["spec"], url)
         entries[live["spec"]] = {
-            "source": live["source"],
+            "sources": [live["source"]],
             "data": url,
             "indicator": live["indicator"],
             "indicator_url": f"{WB_INDICATOR_PAGE}/{live['indicator']}",

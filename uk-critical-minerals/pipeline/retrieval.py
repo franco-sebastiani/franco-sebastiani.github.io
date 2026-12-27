@@ -1,10 +1,10 @@
 """Shared helpers for pipeline scripts: save raw data untouched, log every retrieval, and trace a file back to it.
 
-Every pipeline script that writes to data/raw/ goes through save_and_log() (or
-log_retrieval() when a retrieval fails), so the retrieval log is complete and every
-line has the same fields. logged_retrieval() finds the log line that saved a file as it
-is now, matched by file name and hash, which is how build_interim.py records when the
-data it combines was retrieved.
+Every pipeline script that writes to data/raw/ goes through save_and_log() for API records,
+save_file_and_log() for downloaded files (or log_retrieval() when a retrieval fails), so the
+retrieval log is complete and every line has the same fields. logged_retrieval() finds the log
+line that saved a file as it is now, matched by file name and hash, which is how build_interim.py
+records when the data it combines was retrieved.
 
 Log: data/raw/retrieval_log.jsonl (JSON Lines: one record per retrieval, never edited)
 """
@@ -62,6 +62,19 @@ def save_and_log(records, filename, source, url, mineral, pages=0, timestamp=Non
     with open(out_file, "w", encoding="utf-8") as f:
         json.dump(records, f, ensure_ascii=False, indent=1)
     return log_retrieval(source, url, mineral, file=out_file, rows=len(records), pages=pages,
+                         sha256=file_sha256(out_file), timestamp=timestamp)
+
+
+def save_file_and_log(content, filename, source, url, subject, timestamp=None):
+    """Save a downloaded file (its bytes) to data/raw/<filename> exactly as received, hash it, and log it.
+
+    `subject` fills the log's mineral field for files that aren't about one mineral, e.g. "sectors".
+    Rows are logged as null, since they aren't known until the file is read.
+    """
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    out_file = RAW_DIR / filename
+    out_file.write_bytes(content)
+    return log_retrieval(source, url, subject, file=out_file, rows=None, pages=1,
                          sha256=file_sha256(out_file), timestamp=timestamp)
 
 

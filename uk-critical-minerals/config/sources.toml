@@ -16,3 +16,17 @@ access = "World Bank Indicators API, loaded live in the browser"
 url = "https://datatopics.worldbank.org/world-development-indicators/"
 licence = "CC BY 4.0"
 licence_url = "https://creativecommons.org/licenses/by/4.0/"
+
+[ons_abs]
+name = "ONS Annual Business Survey"
+access = "Non-financial business economy, UK: Sections A to S (spreadsheet download)"
+url = "https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/datasets/uknonfinancialbusinesseconomyannualbusinesssurveysectionsas"
+licence = "Open Government Licence v3.0"
+licence_url = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+
+[dbt_tfg]
+name = "Critical Minerals Task and Finish Group"
+access = "report (December 2023) and government response (March 2024), Department for Business and Trade"
+url = "https://www.gov.uk/government/publications/critical-minerals-task-and-finish-group-government-response"
+licence = "Open Government Licence v3.0"
+licence_url = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"

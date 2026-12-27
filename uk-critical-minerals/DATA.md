@@ -80,3 +80,19 @@ Sources: HMRC, [Suppressions policy](https://www.uktradeinfo.com/trade-data/supp
 - **Special partners.** "Stores & Provisions" (supplies for ships and aircraft) and the UK as a partner country
   account for negligible trade.
 - **Recent months are provisional.** HMRC revises recent figures, so the latest months may change in later pulls.
+
+## Industries that depend on critical minerals
+
+The sector chart measures the six sectors in `config/sectors.toml` by approximate gross value added (aGVA) from the
+ONS Annual Business Survey, for the latest year published (2024, in the May 2026 release).
+
+- **SIC codes are a stand-in.** Defence and energy technologies have no SIC codes of their own, so the closest codes
+  represent them (the notes in `config/sectors.toml` give each choice). Energy uses electric power generation,
+  transmission and distribution (35.1).
+- **Published figures only.** ONS withholds some figures to protect confidentiality. Where a sector's own total is
+  withheld, its published parts are added up and the withheld parts are named, so the sector's value is a minimum.
+  In 2024 this affects aerospace and defence (military fighting vehicles, 30.4, and weapons and ammunition, 25.4)
+  and energy (trade of electricity, 35.14).
+- **aGVA is an approximation.** It comes from a business survey covering the non-financial business economy, so it
+  differs from national accounts GVA and from figures published by industry associations, which define their
+  sectors differently.

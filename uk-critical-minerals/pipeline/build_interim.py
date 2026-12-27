@@ -1,37 +1,68 @@
-"""Build the interim dataset: every mineral's OTS trade records in one labelled table.
+"""Build the interim datasets: one labelled table per source, from the raw files.
 
 Run from the project folder:  python pipeline/build_interim.py
-Input:   data/raw/hmrc_ots_<mineral>.json and the HMRC lookups (from fetch_ots.py and fetch_lookups.py)
-Output:  data/interim/ots_minerals.parquet (local, not committed; overwritten on each run)
-         data/interim/ots_minerals_provenance.json, the logged retrieval behind each raw trade file
+Output (local, not committed; overwritten on each run), each beside a provenance file naming the logged
+retrieval behind every raw file it uses:
+  data/interim/ots_minerals.parquet  every mineral's HMRC OTS trade records, labelled
+  data/interim/ons_abs.parquet       the ONS Annual Business Survey industry table, in long form
 
-Every raw record is kept with its original fields unchanged: nothing is aggregated or filtered.
+OTS. Every raw record is kept with its original fields unchanged, and nothing is aggregated or filtered.
 Added columns (lowercase): mineral, cn8_description, country_name, country_iso2, partner_type,
-flow, direction, partner_group, month, year.
-Records under shared codes appear once per mineral (see DATA.md, 'Shared codes').
+flow, direction, partner_group, month, year. Records under shared codes appear once per mineral
+(see DATA.md, 'Shared codes').
+ABS. One row per SIC code, year and measure, with the value in its published unit, and ONS's marker where
+the value is withheld: [c] confidential, [low] less than half the rounding unit, [x] no data.
 """
 
 import json
 
 import pandas as pd
 
-from processing import INTERIM_FILE, PROVENANCE_FILE, interim_retrieved, load_minerals, load_raw
+from processing import (ABS_FILE, ABS_PROVENANCE_FILE, INTERIM_FILE, PROVENANCE_FILE, interim_retrieved,
+                        load_minerals, load_raw)
 from retrieval import PROJECT_ROOT, RAW_DIR, logged_retrieval, read_log
 
 # Partners that are not foreign countries, by CountryId in the HMRC Country lookup (see DATA.md)
 SPECIAL_PARTNERS = {977: "confidential", 951: "stores_provisions", 952: "stores_provisions", 6: "uk"}
 
+ABS_RAW = "ons_abs_sections_a_to_s.xlsx"
+# The ABS tables' column headings, and the short measure names used in the interim table
+ABS_MEASURES = {
+    "Number of enterprises": "enterprises",
+    "Total turnover": "turnover_gbp_m",
+    "Approximate gross value added at basic prices (aGVA)": "agva_gbp_m",
+    "Total purchases of goods, materials and services": "purchases_gbp_m",
+    "Total employment costs": "employment_costs_gbp_m",
+    "Total capital expenditure acquisitions": "capex_acquisitions_gbp_m",
+    "Total capital expenditure disposals": "capex_disposals_gbp_m",
+    "Total stocks and work in progress value at end of year": "stocks_end_gbp_m",
+    "Total stocks and work in progress value at beginning of year": "stocks_start_gbp_m",
+}
+ABS_MARKERS = {"[c]", "[low]", "[x]"}
 
-def main():
-    minerals = load_minerals()
 
-    # Provenance first, so a raw file that no longer matches the log stops the build before anything is written:
-    # the logged retrieval behind each raw trade file, matched by file name and hash
-    log = read_log()
+def provenance_of(files, log):
+    """The logged retrieval behind each raw file, matched by file name and hash. Raises if a file changed."""
     provenance = {}
-    for key in minerals:
-        record = logged_retrieval(RAW_DIR / f"hmrc_ots_{key}.json", log)
+    for key, path in files.items():
+        record = logged_retrieval(path, log)
         provenance[key] = {"file": record["file"], "retrieved": record["timestamp"], "sha256": record["sha256"]}
+    return provenance
+
+
+def save(table, path, provenance, provenance_path):
+    """Write an interim table and its provenance file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    table.to_parquet(path, index=False)
+    with open(provenance_path, "w", encoding="utf-8") as f:
+        json.dump(provenance, f, indent=1)
+
+
+def build_ots(log):
+    """Every mineral's OTS trade records in one labelled table."""
+    minerals = load_minerals()
+    # Provenance first, so a raw file that no longer matches the log stops the build before anything is written
+    provenance = provenance_of({key: RAW_DIR / f"hmrc_ots_{key}.json" for key in minerals}, log)
 
     # 1. All trade records, tagged with their mineral
     frames = [load_raw(f"hmrc_ots_{key}.json").assign(mineral=key) for key in minerals]
@@ -68,14 +99,63 @@ def main():
         missing = ots[column].isna().sum()
         assert missing == 0, f"{missing:,} rows without {column}"
 
-    INTERIM_FILE.parent.mkdir(parents=True, exist_ok=True)
-    ots.to_parquet(INTERIM_FILE, index=False)
-    with open(PROVENANCE_FILE, "w", encoding="utf-8") as f:
-        json.dump(provenance, f, indent=1)
-    print(f"{len(ots):,} rows, {ots['mineral'].nunique()} minerals, "
+    save(ots, INTERIM_FILE, provenance, PROVENANCE_FILE)
+    print(f"OTS: {len(ots):,} rows, {ots['mineral'].nunique()} minerals, "
           f"{ots['MonthId'].min()} to {ots['MonthId'].max()} -> {INTERIM_FILE.relative_to(PROJECT_ROOT)}")
-    print(f"retrieved {interim_retrieved()} (provenance -> {PROVENANCE_FILE.relative_to(PROJECT_ROOT)})")
+    print(f"     retrieved {interim_retrieved('hmrc_ots')}")
     print(ots["partner_type"].value_counts().to_string())
+
+
+def build_abs(log):
+    """The ONS Annual Business Survey tables, every sheet, in one long table."""
+    raw_file = RAW_DIR / ABS_RAW
+    provenance = provenance_of({ABS_RAW: raw_file}, log)
+
+    frames = []
+    for name, sheet in pd.read_excel(raw_file, sheet_name=None, header=None).items():
+        # Data sheets have a units row starting "SIC" under the column headings; cover and notes sheets don't
+        units = sheet.index[sheet[0].astype(str).str.strip() == "SIC"]
+        if len(units) == 0:
+            continue
+        headings = [str(heading).split("\n")[0].strip() for heading in sheet.iloc[units[0] - 1]]
+        unknown = [heading for heading in headings[3:] if heading not in ABS_MEASURES]
+        if headings[1:3] != ["Description", "Year"] or unknown:
+            raise ValueError(f"sheet {name!r} has an unexpected layout: {headings}")
+        data = sheet.iloc[units[0] + 1:]
+        data = data[pd.to_numeric(data[2], errors="coerce").notna()]  # data rows have a year
+        data.columns = ["sic", "description", "year"] + [ABS_MEASURES[heading] for heading in headings[3:]]
+        frames.append(data.melt(id_vars=["sic", "description", "year"], var_name="measure", value_name="raw")
+                      .assign(sheet=name))
+    table = pd.concat(frames, ignore_index=True)
+
+    table["sic"] = table["sic"].astype(str).str.strip()
+    table["description"] = table["description"].astype(str).str.strip()
+    table["year"] = table["year"].astype(int)
+    is_marker = table["raw"].isin(ABS_MARKERS)
+    text = table["raw"].map(lambda value: isinstance(value, str)) & ~is_marker
+    assert not text.any(), f"unexpected text among the values: {table.loc[text, 'raw'].unique()[:5]}"
+    table["value"] = pd.to_numeric(table["raw"].where(~is_marker)).astype(float)
+    table["marker"] = table["raw"].where(is_marker).astype("string")
+    table = table.drop(columns="raw")
+
+    # Section totals appear on two sheets (the overview and the section's own); they must agree
+    keys = ["sic", "year", "measure"]
+    repeated = table[table.duplicated(keys, keep=False)]
+    differing = repeated.groupby(keys)[["value", "marker"]].nunique(dropna=False).gt(1).any(axis=1)
+    assert not differing.any(), f"{differing.sum()} codes have different values on different sheets"
+    table = table.drop_duplicates(keys)
+
+    save(table, ABS_FILE, provenance, ABS_PROVENANCE_FILE)
+    print(f"ABS: {len(table):,} rows, {table['sic'].nunique()} SIC codes, {table['year'].min()} to "
+          f"{table['year'].max()} -> {ABS_FILE.relative_to(PROJECT_ROOT)}")
+    print(f"     retrieved {interim_retrieved('ons_abs')}; withheld values: "
+          f"{table['marker'].value_counts().to_dict()}")
+
+
+def main():
+    log = read_log()
+    build_ots(log)
+    build_abs(log)
 
 
 if __name__ == "__main__":

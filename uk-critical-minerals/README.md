@@ -11,10 +11,11 @@ https://franco-sebastiani.github.io/project.html.
 | --- | --- |
 | `config/minerals.toml` | The 38 UK critical and growth minerals with their HS (CN8) codes |
 | `config/sources.toml` | The project's data sources (name, link and licence), for the line under each chart |
+| `config/sectors.toml` | UK industries that depend on critical minerals, with their SIC 2007 codes and three key minerals each |
 | `pipeline/` | Scripts that retrieve and prepare the data, with one script per chart in `pipeline/charts/` |
 | `data/raw/` | Raw data as retrieved (kept local, not committed) and the retrieval log |
-| `data/interim/` | All minerals' trade records in one labelled table, and the retrievals behind it (kept local, not committed) |
-| `data/processed/` | The chart tables the project page loads, and `manifest.json` with each chart's source, coverage and retrieval date |
+| `data/interim/` | One labelled table per source (HMRC trade records, the ONS industry table), each with the retrievals behind it (kept local, not committed) |
+| `data/processed/` | The chart tables the project page loads, and `manifest.json` with each chart's sources, coverage and retrieval date |
 | `specs/` | Vega-Lite specifications for the project charts, named by chart ID |
 | `notebooks/` | Exploration notebooks, numbered in the order they were written, each opening with the same setup cell |
 | `Makefile` | One command per pipeline stage (`make` lists them) |
@@ -28,6 +29,11 @@ https://franco-sebastiani.github.io/project.html.
 - **Critical Minerals technical annex** (Department for Business and Trade). Mineral lists from Annex 1 and HS code
   definitions from Annex 5, Table 3, transcribed into `config/minerals.toml`. Open Government Licence v3.0.
 - **World Bank World Development Indicators**, via the World Bank Indicators API, loaded live in the browser.
+- **ONS Annual Business Survey** (Non-financial business economy, UK: Sections A to S), downloaded as a spreadsheet,
+  for the size of each industry by SIC 2007 class. Open Government Licence v3.0.
+- **Critical Minerals Task and Finish Group** report (DBT, December 2023) and the government response (March 2024),
+  for the industries that depend on critical minerals and the key minerals of each, transcribed into
+  `config/sectors.toml`.
 
 Methodological choices, such as why trade data starts in January 2022, are documented in [DATA.md](DATA.md).
 
@@ -47,7 +53,7 @@ The project was built with Python 3.13 (check with `python3 --version` before `m
 command's output in `output.txt`, run it through `run.sh`, for example `./run.sh build`.
 
 `build_charts.py` saves each chart's table to `data/processed/` and records in `data/processed/manifest.json` the
-chart's source, the months its data covers and when that data was retrieved, which the project page shows under each
+chart's sources, the period its data covers and when that data was retrieved, which the project page shows under each
 chart. `update_live_specs.py` points the live World Bank chart at the current top suppliers in the HMRC chart tables
 and adds it to the manifest. It makes no API calls itself, since the chart loads its data in the browser.
 

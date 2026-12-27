@@ -13,11 +13,18 @@ import pandas as pd
 from retrieval import PROJECT_ROOT, RAW_DIR
 
 MINERALS_FILE = PROJECT_ROOT / "config" / "minerals.toml"
+SECTORS_FILE = PROJECT_ROOT / "config" / "sectors.toml"
 SOURCES_FILE = PROJECT_ROOT / "config" / "sources.toml"
-INTERIM_FILE = PROJECT_ROOT / "data" / "interim" / "ots_minerals.parquet"
-PROVENANCE_FILE = PROJECT_ROOT / "data" / "interim" / "ots_minerals_provenance.json"
+INTERIM_DIR = PROJECT_ROOT / "data" / "interim"
+INTERIM_FILE = INTERIM_DIR / "ots_minerals.parquet"
+PROVENANCE_FILE = INTERIM_DIR / "ots_minerals_provenance.json"
+ABS_FILE = INTERIM_DIR / "ons_abs.parquet"
+ABS_PROVENANCE_FILE = INTERIM_DIR / "ons_abs_provenance.json"
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 MANIFEST_FILE = PROCESSED_DIR / "manifest.json"
+
+# The provenance file build_interim.py writes beside each source's interim table
+PROVENANCE = {"hmrc_ots": PROVENANCE_FILE, "ons_abs": ABS_PROVENANCE_FILE}
 
 # The original HMRC fields that identify one trade record
 RECORD_COLUMNS = ["MonthId", "FlowTypeId", "SuppressionIndex", "CommodityId", "CommoditySitcId",
@@ -28,6 +35,12 @@ def load_minerals():
     """Load the minerals config: names, list membership and CN8 codes, keyed by mineral."""
     with open(MINERALS_FILE, "rb") as f:
         return tomllib.load(f)["minerals"]
+
+
+def load_sectors():
+    """Load the sectors config: each sector's name, SIC codes and key minerals, keyed by sector."""
+    with open(SECTORS_FILE, "rb") as f:
+        return tomllib.load(f)["sectors"]
 
 
 def load_sources():
@@ -43,16 +56,29 @@ def load_raw(filename):
 
 
 def load_interim(columns=None):
-    """Load the interim trade table built by build_interim.py, optionally only some columns."""
+    """Load the interim trade table (HMRC OTS) built by build_interim.py, optionally only some columns."""
     return pd.read_parquet(INTERIM_FILE, columns=columns)
 
 
-def interim_retrieved():
-    """When the trade data in the interim table was retrieved, from the provenance file build_interim.py writes.
+def load_abs(columns=None):
+    """Load the interim industry table (ONS Annual Business Survey) built by build_interim.py, in long form."""
+    return pd.read_parquet(ABS_FILE, columns=columns)
+
+
+def load_dataset(source):
+    """The interim table for a data source, as chart scripts receive it in select()."""
+    loaders = {"hmrc_ots": load_interim, "ons_abs": load_abs}
+    if source not in loaders:
+        raise ValueError(f"no interim table for source {source!r}")
+    return loaders[source]()
+
+
+def interim_retrieved(source="hmrc_ots"):
+    """When the data in a source's interim table was retrieved, from the provenance file build_interim.py writes.
 
     Returns one ISO date, or 'first/last' if the retrievals span more than one day.
     """
-    with open(PROVENANCE_FILE, encoding="utf-8") as f:
+    with open(PROVENANCE[source], encoding="utf-8") as f:
         provenance = json.load(f)
     dates = sorted({entry["retrieved"][:10] for entry in provenance.values()})
     return dates[0] if len(dates) == 1 else f"{dates[0]}/{dates[-1]}"

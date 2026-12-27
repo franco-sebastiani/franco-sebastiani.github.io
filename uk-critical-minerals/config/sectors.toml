@@ -1,0 +1,50 @@
+# UK industries that depend on critical minerals, for the chart of their size (sector_value_critical_minerals).
+#
+# Sectors:  the six in the Critical Minerals Task and Finish Group report (Department for Business and Trade,
+#           December 2023)
+# Minerals: the three critical minerals the government response lists for each sector (March 2024), as keys in
+#           minerals.toml
+# SIC:      SIC 2007 codes as the ONS Annual Business Survey publishes them. A code covers everything beneath
+#           it, so "29" is the whole division and "30.3" the whole group; codes in `exclude` are taken out.
+
+[source]
+sectors = "Task and Finish Group: industry resilience for critical minerals (DBT, December 2023)"
+sectors_url = "https://www.gov.uk/government/publications/task-and-finish-group-industry-resilience-for-critical-minerals"
+minerals = "Critical Minerals Task and Finish Group: government response (DBT, March 2024)"
+minerals_url = "https://www.gov.uk/government/publications/critical-minerals-task-and-finish-group-government-response"
+retrieved = "2026-12-24"
+
+[sectors.automotive]
+name = "Automotive"
+sic = ["29"]
+minerals = ["lithium", "graphite", "gallium"]
+
+[sectors.aerospace_defence]
+name = "Aerospace and defence"
+sic = ["30.3", "30.4", "25.4"]
+minerals = ["cobalt", "tantalum", "gallium"]
+notes = "Defence has no SIC code of its own. Aircraft and spacecraft, military fighting vehicles, and weapons and ammunition stand in for the sector."
+
+[sectors.chemicals]
+name = "Chemicals"
+sic = ["20"]
+minerals = ["silicon", "cobalt", "graphite"]
+notes = "Excludes pharmaceuticals (21) and coke and refined petroleum (19), which the Chemical Industries Association includes in its figures."
+
+[sectors.electronics]
+name = "Electronics"
+sic = ["26"]
+exclude = ["26.6"]
+minerals = ["silicon", "germanium", "gallium"]
+notes = "Electromedical equipment (26.6) counts under medical technologies."
+
+[sectors.energy]
+name = "Energy"
+sic = ["35.1"]
+minerals = ["zinc", "borates", "rare_earth_elements"]
+notes = "Electric power generation, transmission and distribution stands in for energy technologies, which have no SIC code of their own. The government response names boron, which the critical list covers as borates."
+
+[sectors.medtech]
+name = "Medical technologies"
+sic = ["32.5", "26.6"]
+minerals = ["cobalt", "tungsten", "silicon"]
