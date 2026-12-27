@@ -7,6 +7,12 @@
 # Scope note: Annex 5 includes semi-manufactured products (e.g. copper wire, aluminium sheet,
 # rare earth magnets), not only ores, concentrates and refined materials.
 #
+# China's export controls: china_export_controls holds the month China's Ministry of Commerce announced
+# export controls on the mineral, for the minerals under control. Dates from Global Trade Alert, "A short
+# history of Chinese export controls on critical raw materials" (October 2025); bismuth and indium, in the
+# February 2025 round with tungsten and tellurium, from S&P Global Commodity Insights' factbox on China's
+# export controls (September 2026). See china_controls in sources.toml.
+#
 # Codes listed under more than one mineral (watch for double counting):
 #   71104100, 71104900  iridium and ruthenium (identical code lists)
 #   26190020            iron and manganese
@@ -36,6 +42,7 @@ notes = ""
 [minerals.antimony]
 name = "Antimony"
 lists = ["critical", "growth"]
+china_export_controls = "2024-08"
 cn8 = ["26171000", "28258000", "81101000", "81102000", "81109000"]
 notes = ""
 
@@ -48,6 +55,7 @@ notes = ""
 [minerals.bismuth]
 name = "Bismuth"
 lists = ["critical"]
+china_export_controls = "2025-02"
 cn8 = ["81061010", "81061090", "81069010", "81069090"]
 notes = ""
 
@@ -90,18 +98,21 @@ notes = ""
 [minerals.gallium]
 name = "Gallium"
 lists = ["critical", "growth"]
+china_export_controls = "2023-07"
 cn8 = ["81129289"]
 notes = ""
 
 [minerals.germanium]
 name = "Germanium"
 lists = ["critical", "growth"]
+china_export_controls = "2023-07"
 cn8 = ["81129295", "81129940"]
 notes = ""
 
 [minerals.graphite]
 name = "Graphite"
 lists = ["critical", "growth"]
+china_export_controls = "2023-10"
 cn8 = [
   "25041000", "25049000", "38011000", "38012010", "38012090", "38019000", "68151900", "85451900",
   "85459090",
@@ -123,6 +134,7 @@ notes = ""
 [minerals.indium]
 name = "Indium"
 lists = ["critical"]
+china_export_controls = "2025-02"
 cn8 = ["81129281"]
 notes = ""
 
@@ -209,6 +221,7 @@ notes = "Growth list membership via platinum group metals."
 [minerals.rare_earth_elements]
 name = "Rare earth elements"
 lists = ["critical", "growth"]
+china_export_controls = "2025-04"
 cn8 = [
   "28053010", "28053020", "28053021", "28053029", "28053030", "28053031", "28053039", "28053040",
   "28053080", "28461000", "28469010", "28469020", "28469030", "28469040", "28469050", "28469060",
@@ -258,6 +271,7 @@ notes = ""
 [minerals.tellurium]
 name = "Tellurium"
 lists = ["critical"]
+china_export_controls = "2025-02"
 cn8 = ["28045090"]
 notes = ""
 
@@ -282,6 +296,7 @@ notes = "28332930 is also listed under cobalt."
 [minerals.tungsten]
 name = "Tungsten"
 lists = ["critical", "growth"]
+china_export_controls = "2025-02"
 cn8 = [
   "26110000", "28259040", "28418000", "28499030", "72028000", "81011000", "81019400", "81019600",
   "81019700", "81019910", "81019990",

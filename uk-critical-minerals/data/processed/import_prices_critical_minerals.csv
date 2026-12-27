@@ -1,0 +1,307 @@
+mineral,mineral_name,half_year,date,price_index,china_controls,controls_announced,value_gbp_m,tonnes
+aluminium,Aluminium,2022 H1,2022-01-01,96.6,No Chinese export controls,,1561.62,519117.3
+aluminium,Aluminium,2022 H2,2022-07-01,104.6,No Chinese export controls,,1339.9,417393.5
+aluminium,Aluminium,2023 H1,2023-01-01,97.8,No Chinese export controls,,1374.72,462873.8
+aluminium,Aluminium,2023 H2,2023-07-01,93.0,No Chinese export controls,,1252.33,441229.5
+aluminium,Aluminium,2024 H1,2024-01-01,93.4,No Chinese export controls,,1290.78,453215.0
+aluminium,Aluminium,2024 H2,2024-07-01,95.0,No Chinese export controls,,1288.19,459909.7
+aluminium,Aluminium,2025 H1,2025-01-01,97.6,No Chinese export controls,,1342.52,473153.3
+aluminium,Aluminium,2025 H2,2025-07-01,97.0,No Chinese export controls,,1244.89,446879.7
+aluminium,Aluminium,2026 H1,2026-01-01,104.8,No Chinese export controls,,1490.48,457366.5
+antimony,Antimony,2022 H1,2022-01-01,91.2,Chinese export controls,2024-08,6.84,704.6
+antimony,Antimony,2022 H2,2022-07-01,108.2,Chinese export controls,2024-08,8.0,683.8
+antimony,Antimony,2023 H1,2023-01-01,83.8,Chinese export controls,2024-08,5.42,729.6
+antimony,Antimony,2023 H2,2023-07-01,90.9,Chinese export controls,2024-08,6.83,724.6
+antimony,Antimony,2024 H1,2024-01-01,97.6,Chinese export controls,2024-08,5.62,588.1
+antimony,Antimony,2024 H2,2024-07-01,148.9,Chinese export controls,2024-08,8.5,581.2
+antimony,Antimony,2025 H1,2025-01-01,285.3,Chinese export controls,2024-08,14.19,482.3
+antimony,Antimony,2025 H2,2025-07-01,335.9,Chinese export controls,2024-08,12.34,304.1
+antimony,Antimony,2026 H1,2026-01-01,210.5,Chinese export controls,2024-08,10.08,410.9
+bismuth,Bismuth,2022 H1,2022-01-01,92.7,Chinese export controls,2025-02,1.23,143.1
+bismuth,Bismuth,2022 H2,2022-07-01,102.6,Chinese export controls,2025-02,1.57,174.0
+bismuth,Bismuth,2023 H1,2023-01-01,107.3,Chinese export controls,2025-02,1.3,137.7
+bismuth,Bismuth,2023 H2,2023-07-01,111.0,Chinese export controls,2025-02,1.27,138.1
+bismuth,Bismuth,2024 H1,2024-01-01,90.2,Chinese export controls,2025-02,0.89,118.1
+bismuth,Bismuth,2024 H2,2024-07-01,166.5,Chinese export controls,2025-02,1.25,68.9
+bismuth,Bismuth,2025 H1,2025-01-01,198.6,Chinese export controls,2025-02,2.11,98.4
+bismuth,Bismuth,2025 H2,2025-07-01,485.6,Chinese export controls,2025-02,1.53,40.3
+bismuth,Bismuth,2026 H1,2026-01-01,412.7,Chinese export controls,2025-02,1.64,42.9
+borates,Borates,2022 H1,2022-01-01,97.8,No Chinese export controls,,4.05,6393.5
+borates,Borates,2022 H2,2022-07-01,101.3,No Chinese export controls,,4.46,7257.6
+borates,Borates,2023 H1,2023-01-01,160.7,No Chinese export controls,,4.27,4450.5
+borates,Borates,2023 H2,2023-07-01,173.6,No Chinese export controls,,3.45,4044.8
+borates,Borates,2024 H1,2024-01-01,107.0,No Chinese export controls,,3.1,4854.1
+borates,Borates,2024 H2,2024-07-01,129.8,No Chinese export controls,,3.03,4598.5
+borates,Borates,2025 H1,2025-01-01,102.4,No Chinese export controls,,4.1,6956.4
+borates,Borates,2025 H2,2025-07-01,140.7,No Chinese export controls,,3.08,3903.3
+borates,Borates,2026 H1,2026-01-01,100.6,No Chinese export controls,,3.94,5583.8
+cobalt,Cobalt,2022 H1,2022-01-01,97.5,No Chinese export controls,,98.47,3397.2
+cobalt,Cobalt,2022 H2,2022-07-01,102.9,No Chinese export controls,,88.94,2791.0
+cobalt,Cobalt,2023 H1,2023-01-01,85.8,No Chinese export controls,,77.43,2857.8
+cobalt,Cobalt,2023 H2,2023-07-01,67.8,No Chinese export controls,,60.68,2858.8
+cobalt,Cobalt,2024 H1,2024-01-01,58.9,No Chinese export controls,,74.78,5484.1
+cobalt,Cobalt,2024 H2,2024-07-01,50.2,No Chinese export controls,,54.36,4620.6
+cobalt,Cobalt,2025 H1,2025-01-01,49.1,No Chinese export controls,,60.76,5542.0
+cobalt,Cobalt,2025 H2,2025-07-01,59.0,No Chinese export controls,,58.47,5567.5
+cobalt,Cobalt,2026 H1,2026-01-01,101.6,No Chinese export controls,,84.82,3582.5
+gallium,Gallium,2022 H1,2022-01-01,110.5,Chinese export controls,2023-07,0.45,0.9
+gallium,Gallium,2022 H2,2022-07-01,58.4,Chinese export controls,2023-07,0.06,0.2
+gallium,Gallium,2023 H1,2023-01-01,56.5,Chinese export controls,2023-07,0.2,0.8
+gallium,Gallium,2023 H2,2023-07-01,68.5,Chinese export controls,2023-07,0.26,0.8
+gallium,Gallium,2024 H1,2024-01-01,44.5,Chinese export controls,2023-07,0.04,0.2
+gallium,Gallium,2024 H2,2024-07-01,92.8,Chinese export controls,2023-07,0.08,0.2
+gallium,Gallium,2025 H1,2025-01-01,79.3,Chinese export controls,2023-07,0.12,0.3
+gallium,Gallium,2025 H2,2025-07-01,192.8,Chinese export controls,2023-07,0.3,0.3
+gallium,Gallium,2026 H1,2026-01-01,383.4,Chinese export controls,2023-07,3.27,1.9
+germanium,Germanium,2022 H1,2022-01-01,98.8,Chinese export controls,2023-07,0.78,3.2
+germanium,Germanium,2022 H2,2022-07-01,95.3,Chinese export controls,2023-07,0.63,2.1
+germanium,Germanium,2023 H1,2023-01-01,192.7,Chinese export controls,2023-07,0.94,1.3
+germanium,Germanium,2023 H2,2023-07-01,167.3,Chinese export controls,2023-07,1.08,1.5
+germanium,Germanium,2024 H1,2024-01-01,82.2,Chinese export controls,2023-07,1.45,4.7
+germanium,Germanium,2024 H2,2024-07-01,432.8,Chinese export controls,2023-07,0.74,0.4
+germanium,Germanium,2025 H1,2025-01-01,503.0,Chinese export controls,2023-07,1.63,0.9
+germanium,Germanium,2025 H2,2025-07-01,689.8,Chinese export controls,2023-07,4.52,2.1
+germanium,Germanium,2026 H1,2026-01-01,830.1,Chinese export controls,2023-07,11.17,7.0
+graphite,Graphite,2022 H1,2022-01-01,82.0,Chinese export controls,2023-10,3.1,4033.1
+graphite,Graphite,2022 H2,2022-07-01,128.6,Chinese export controls,2023-10,3.05,2513.8
+graphite,Graphite,2023 H1,2023-01-01,91.3,Chinese export controls,2023-10,2.93,3529.3
+graphite,Graphite,2023 H2,2023-07-01,152.0,Chinese export controls,2023-10,2.55,1714.4
+graphite,Graphite,2024 H1,2024-01-01,71.1,Chinese export controls,2023-10,2.71,4183.9
+graphite,Graphite,2024 H2,2024-07-01,120.9,Chinese export controls,2023-10,2.14,1845.1
+graphite,Graphite,2025 H1,2025-01-01,117.1,Chinese export controls,2023-10,2.59,2262.8
+graphite,Graphite,2025 H2,2025-07-01,94.9,Chinese export controls,2023-10,1.97,2142.0
+graphite,Graphite,2026 H1,2026-01-01,130.2,Chinese export controls,2023-10,2.38,1778.3
+hafnium,Hafnium,2022 H1,2022-01-01,83.0,No Chinese export controls,,3.8,6.4
+hafnium,Hafnium,2022 H2,2022-07-01,103.3,No Chinese export controls,,12.77,15.5
+hafnium,Hafnium,2023 H1,2023-01-01,181.0,No Chinese export controls,,17.68,12.9
+hafnium,Hafnium,2023 H2,2023-07-01,289.0,No Chinese export controls,,11.48,5.3
+hafnium,Hafnium,2024 H1,2024-01-01,241.6,No Chinese export controls,,18.65,10.0
+hafnium,Hafnium,2024 H2,2024-07-01,253.3,No Chinese export controls,,20.89,10.7
+hafnium,Hafnium,2025 H1,2025-01-01,187.2,No Chinese export controls,,17.74,25.5
+hafnium,Hafnium,2025 H2,2025-07-01,186.6,No Chinese export controls,,40.79,29.1
+hafnium,Hafnium,2026 H1,2026-01-01,130.6,No Chinese export controls,,53.16,53.7
+helium,Helium,2022 H1,2022-01-01,105.2,No Chinese export controls,,50.94,1383.1
+helium,Helium,2022 H2,2022-07-01,95.1,No Chinese export controls,,49.24,1460.7
+helium,Helium,2023 H1,2023-01-01,74.8,No Chinese export controls,,56.06,2111.1
+helium,Helium,2023 H2,2023-07-01,108.2,No Chinese export controls,,66.86,1757.3
+helium,Helium,2024 H1,2024-01-01,131.4,No Chinese export controls,,57.74,1256.4
+helium,Helium,2024 H2,2024-07-01,95.8,No Chinese export controls,,62.41,1863.7
+helium,Helium,2025 H1,2025-01-01,126.5,No Chinese export controls,,57.5,1290.8
+helium,Helium,2025 H2,2025-07-01,66.2,No Chinese export controls,,61.12,2108.1
+helium,Helium,2026 H1,2026-01-01,67.1,No Chinese export controls,,51.43,1721.2
+indium,Indium,2022 H1,2022-01-01,156.0,Chinese export controls,2025-02,0.65,3.3
+indium,Indium,2022 H2,2022-07-01,76.5,Chinese export controls,2025-02,0.76,7.8
+indium,Indium,2023 H1,2023-01-01,68.5,Chinese export controls,2025-02,0.47,5.3
+indium,Indium,2023 H2,2023-07-01,112.3,Chinese export controls,2025-02,0.52,3.6
+indium,Indium,2024 H1,2024-01-01,164.6,Chinese export controls,2025-02,0.38,1.8
+indium,Indium,2024 H2,2024-07-01,180.2,Chinese export controls,2025-02,0.31,1.3
+indium,Indium,2025 H1,2025-01-01,206.0,Chinese export controls,2025-02,0.78,2.9
+indium,Indium,2025 H2,2025-07-01,166.1,Chinese export controls,2025-02,1.02,4.8
+indium,Indium,2026 H1,2026-01-01,265.5,Chinese export controls,2025-02,1.05,3.1
+iridium,Iridium,2022 H1,2022-01-01,85.4,No Chinese export controls,,71.36,2.4
+iridium,Iridium,2022 H2,2022-07-01,120.1,No Chinese export controls,,62.8,1.4
+iridium,Iridium,2023 H1,2023-01-01,85.6,No Chinese export controls,,71.09,2.0
+iridium,Iridium,2023 H2,2023-07-01,149.7,No Chinese export controls,,61.06,1.1
+iridium,Iridium,2024 H1,2024-01-01,134.9,No Chinese export controls,,82.47,1.5
+iridium,Iridium,2024 H2,2024-07-01,135.9,No Chinese export controls,,57.55,1.3
+iridium,Iridium,2025 H1,2025-01-01,78.7,No Chinese export controls,,52.69,1.4
+iridium,Iridium,2025 H2,2025-07-01,88.0,No Chinese export controls,,32.55,0.9
+iridium,Iridium,2026 H1,2026-01-01,139.5,No Chinese export controls,,81.61,1.4
+iron,Iron,2022 H1,2022-01-01,108.5,No Chinese export controls,,989.01,4746108.5
+iron,Iron,2022 H2,2022-07-01,103.2,No Chinese export controls,,914.99,4017891.3
+iron,Iron,2023 H1,2023-01-01,101.9,No Chinese export controls,,945.67,4565376.0
+iron,Iron,2023 H2,2023-07-01,98.2,No Chinese export controls,,884.75,4527791.4
+iron,Iron,2024 H1,2024-01-01,100.0,No Chinese export controls,,852.3,3544059.8
+iron,Iron,2024 H2,2024-07-01,97.5,No Chinese export controls,,704.12,2128436.3
+iron,Iron,2025 H1,2025-01-01,92.1,No Chinese export controls,,747.2,2382603.2
+iron,Iron,2025 H2,2025-07-01,97.2,No Chinese export controls,,733.98,2513782.9
+iron,Iron,2026 H1,2026-01-01,98.5,No Chinese export controls,,743.3,2046623.4
+lithium,Lithium,2022 H1,2022-01-01,60.6,No Chinese export controls,,43.83,2045.0
+lithium,Lithium,2022 H2,2022-07-01,141.6,No Chinese export controls,,95.98,1940.4
+lithium,Lithium,2023 H1,2023-01-01,112.8,No Chinese export controls,,75.44,1978.9
+lithium,Lithium,2023 H2,2023-07-01,65.0,No Chinese export controls,,33.25,1433.0
+lithium,Lithium,2024 H1,2024-01-01,30.7,No Chinese export controls,,23.6,2257.5
+lithium,Lithium,2024 H2,2024-07-01,25.3,No Chinese export controls,,10.21,1012.3
+lithium,Lithium,2025 H1,2025-01-01,24.0,No Chinese export controls,,10.16,1074.2
+lithium,Lithium,2025 H2,2025-07-01,20.7,No Chinese export controls,,12.37,1648.9
+lithium,Lithium,2026 H1,2026-01-01,33.1,No Chinese export controls,,20.2,1721.8
+magnesite,Magnesite,2022 H1,2022-01-01,99.6,No Chinese export controls,,9.62,20762.0
+magnesite,Magnesite,2022 H2,2022-07-01,104.0,No Chinese export controls,,13.81,30076.7
+magnesite,Magnesite,2023 H1,2023-01-01,99.5,No Chinese export controls,,11.4,26420.2
+magnesite,Magnesite,2023 H2,2023-07-01,105.6,No Chinese export controls,,8.95,23181.6
+magnesite,Magnesite,2024 H1,2024-01-01,80.5,No Chinese export controls,,10.52,27962.0
+magnesite,Magnesite,2024 H2,2024-07-01,90.5,No Chinese export controls,,8.4,21616.7
+magnesite,Magnesite,2025 H1,2025-01-01,85.4,No Chinese export controls,,11.98,31437.5
+magnesite,Magnesite,2025 H2,2025-07-01,87.1,No Chinese export controls,,8.9,22656.4
+magnesite,Magnesite,2026 H1,2026-01-01,88.3,No Chinese export controls,,10.64,27776.8
+magnesium,Magnesium,2022 H1,2022-01-01,94.4,No Chinese export controls,,41.78,42446.7
+magnesium,Magnesium,2022 H2,2022-07-01,106.6,No Chinese export controls,,34.63,27799.5
+magnesium,Magnesium,2023 H1,2023-01-01,85.2,No Chinese export controls,,33.0,37730.5
+magnesium,Magnesium,2023 H2,2023-07-01,75.7,No Chinese export controls,,26.0,29732.8
+magnesium,Magnesium,2024 H1,2024-01-01,76.8,No Chinese export controls,,29.28,34905.8
+magnesium,Magnesium,2024 H2,2024-07-01,81.7,No Chinese export controls,,26.89,31002.9
+magnesium,Magnesium,2025 H1,2025-01-01,76.1,No Chinese export controls,,32.05,39050.2
+magnesium,Magnesium,2025 H2,2025-07-01,77.8,No Chinese export controls,,25.04,32040.3
+magnesium,Magnesium,2026 H1,2026-01-01,70.9,No Chinese export controls,,31.24,39363.9
+manganese,Manganese,2022 H1,2022-01-01,102.7,No Chinese export controls,,46.72,29778.5
+manganese,Manganese,2022 H2,2022-07-01,95.7,No Chinese export controls,,33.41,22832.6
+manganese,Manganese,2023 H1,2023-01-01,73.7,No Chinese export controls,,29.95,26131.1
+manganese,Manganese,2023 H2,2023-07-01,61.7,No Chinese export controls,,20.98,21929.1
+manganese,Manganese,2024 H1,2024-01-01,62.5,No Chinese export controls,,24.96,25879.6
+manganese,Manganese,2024 H2,2024-07-01,70.4,No Chinese export controls,,18.58,18379.7
+manganese,Manganese,2025 H1,2025-01-01,60.0,No Chinese export controls,,22.07,23987.8
+manganese,Manganese,2025 H2,2025-07-01,59.6,No Chinese export controls,,18.11,19351.3
+manganese,Manganese,2026 H1,2026-01-01,58.6,No Chinese export controls,,19.46,21749.9
+nickel,Nickel,2022 H1,2022-01-01,93.9,No Chinese export controls,,621.33,47193.0
+nickel,Nickel,2022 H2,2022-07-01,105.9,No Chinese export controls,,700.45,52029.0
+nickel,Nickel,2023 H1,2023-01-01,102.5,No Chinese export controls,,756.9,53564.4
+nickel,Nickel,2023 H2,2023-07-01,97.1,No Chinese export controls,,742.19,57418.8
+nickel,Nickel,2024 H1,2024-01-01,94.1,No Chinese export controls,,777.3,61722.6
+nickel,Nickel,2024 H2,2024-07-01,81.5,No Chinese export controls,,733.87,79899.6
+nickel,Nickel,2025 H1,2025-01-01,92.1,No Chinese export controls,,693.28,53796.8
+nickel,Nickel,2025 H2,2025-07-01,80.5,No Chinese export controls,,699.43,57864.5
+nickel,Nickel,2026 H1,2026-01-01,93.3,No Chinese export controls,,690.36,46302.6
+niobium,Niobium,2022 H1,2022-01-01,84.1,No Chinese export controls,,13.44,596.8
+niobium,Niobium,2022 H2,2022-07-01,122.4,No Chinese export controls,,14.36,443.2
+niobium,Niobium,2023 H1,2023-01-01,125.3,No Chinese export controls,,18.23,528.5
+niobium,Niobium,2023 H2,2023-07-01,134.4,No Chinese export controls,,15.4,425.5
+niobium,Niobium,2024 H1,2024-01-01,126.7,No Chinese export controls,,17.24,523.4
+niobium,Niobium,2024 H2,2024-07-01,111.2,No Chinese export controls,,6.32,198.6
+niobium,Niobium,2025 H1,2025-01-01,127.4,No Chinese export controls,,14.68,246.8
+niobium,Niobium,2025 H2,2025-07-01,113.3,No Chinese export controls,,7.34,212.8
+niobium,Niobium,2026 H1,2026-01-01,112.6,No Chinese export controls,,8.44,235.0
+phosphorus,Phosphorus,2022 H1,2022-01-01,81.8,No Chinese export controls,,130.39,128282.4
+phosphorus,Phosphorus,2022 H2,2022-07-01,118.5,No Chinese export controls,,161.04,115634.6
+phosphorus,Phosphorus,2023 H1,2023-01-01,100.7,No Chinese export controls,,130.13,116157.3
+phosphorus,Phosphorus,2023 H2,2023-07-01,90.6,No Chinese export controls,,120.44,143172.8
+phosphorus,Phosphorus,2024 H1,2024-01-01,80.2,No Chinese export controls,,108.95,112444.0
+phosphorus,Phosphorus,2024 H2,2024-07-01,81.8,No Chinese export controls,,108.64,129735.2
+phosphorus,Phosphorus,2025 H1,2025-01-01,75.6,No Chinese export controls,,109.97,130723.8
+phosphorus,Phosphorus,2025 H2,2025-07-01,78.9,No Chinese export controls,,101.61,132091.3
+phosphorus,Phosphorus,2026 H1,2026-01-01,77.2,No Chinese export controls,,113.32,123425.7
+platinum,Platinum,2022 H1,2022-01-01,99.0,No Chinese export controls,,1272.53,1678.6
+platinum,Platinum,2022 H2,2022-07-01,101.9,No Chinese export controls,,1057.09,1782.1
+platinum,Platinum,2023 H1,2023-01-01,98.2,No Chinese export controls,,1358.9,1258.0
+platinum,Platinum,2023 H2,2023-07-01,85.2,No Chinese export controls,,754.43,919.8
+platinum,Platinum,2024 H1,2024-01-01,82.7,No Chinese export controls,,1218.62,1156.0
+platinum,Platinum,2024 H2,2024-07-01,82.2,No Chinese export controls,,780.51,1300.5
+platinum,Platinum,2025 H1,2025-01-01,84.7,No Chinese export controls,,1307.76,1434.6
+platinum,Platinum,2025 H2,2025-07-01,117.6,No Chinese export controls,,1864.13,2134.0
+platinum,Platinum,2026 H1,2026-01-01,158.4,No Chinese export controls,,2546.3,2059.8
+rare_earth_elements,Rare earth elements,2022 H1,2022-01-01,126.2,Chinese export controls,2025-04,6.24,340.9
+rare_earth_elements,Rare earth elements,2022 H2,2022-07-01,90.8,Chinese export controls,2025-04,6.61,431.4
+rare_earth_elements,Rare earth elements,2023 H1,2023-01-01,172.2,Chinese export controls,2025-04,19.04,916.0
+rare_earth_elements,Rare earth elements,2023 H2,2023-07-01,80.0,Chinese export controls,2025-04,15.83,838.2
+rare_earth_elements,Rare earth elements,2024 H1,2024-01-01,62.9,Chinese export controls,2025-04,14.69,1012.1
+rare_earth_elements,Rare earth elements,2024 H2,2024-07-01,90.4,Chinese export controls,2025-04,14.28,927.8
+rare_earth_elements,Rare earth elements,2025 H1,2025-01-01,81.3,Chinese export controls,2025-04,18.88,1649.2
+rare_earth_elements,Rare earth elements,2025 H2,2025-07-01,158.4,Chinese export controls,2025-04,27.01,918.9
+rare_earth_elements,Rare earth elements,2026 H1,2026-01-01,179.1,Chinese export controls,2025-04,30.95,1129.2
+rhenium,Rhenium,2022 H1,2022-01-01,118.0,No Chinese export controls,,0.04,0.1
+rhenium,Rhenium,2022 H2,2022-07-01,101.8,No Chinese export controls,,0.11,0.7
+rhenium,Rhenium,2023 H1,2023-01-01,72.7,No Chinese export controls,,0.58,1.1
+rhenium,Rhenium,2023 H2,2023-07-01,205.7,No Chinese export controls,,0.1,0.1
+rhenium,Rhenium,2024 H1,2024-01-01,410.5,No Chinese export controls,,0.26,0.4
+rhenium,Rhenium,2024 H2,2024-07-01,50.7,No Chinese export controls,,0.37,1.2
+rhenium,Rhenium,2025 H1,2025-01-01,33.9,No Chinese export controls,,0.35,4.1
+rhenium,Rhenium,2025 H2,2025-07-01,301.0,No Chinese export controls,,0.57,0.6
+rhenium,Rhenium,2026 H1,2026-01-01,93.0,No Chinese export controls,,0.82,0.9
+rhodium,Rhodium,2022 H1,2022-01-01,103.6,No Chinese export controls,,1214.91,2.9
+rhodium,Rhodium,2022 H2,2022-07-01,94.2,No Chinese export controls,,702.51,1.9
+rhodium,Rhodium,2023 H1,2023-01-01,59.0,No Chinese export controls,,605.71,2.6
+rhodium,Rhodium,2023 H2,2023-07-01,29.1,No Chinese export controls,,251.68,2.2
+rhodium,Rhodium,2024 H1,2024-01-01,28.7,No Chinese export controls,,331.71,2.9
+rhodium,Rhodium,2024 H2,2024-07-01,29.0,No Chinese export controls,,233.45,2.0
+rhodium,Rhodium,2025 H1,2025-01-01,31.8,No Chinese export controls,,245.42,1.9
+rhodium,Rhodium,2025 H2,2025-07-01,41.3,No Chinese export controls,,361.26,2.2
+rhodium,Rhodium,2026 H1,2026-01-01,59.7,No Chinese export controls,,614.83,2.7
+ruthenium,Ruthenium,2022 H1,2022-01-01,85.4,No Chinese export controls,,71.36,2.4
+ruthenium,Ruthenium,2022 H2,2022-07-01,120.1,No Chinese export controls,,62.8,1.4
+ruthenium,Ruthenium,2023 H1,2023-01-01,85.6,No Chinese export controls,,71.09,2.0
+ruthenium,Ruthenium,2023 H2,2023-07-01,149.7,No Chinese export controls,,61.06,1.1
+ruthenium,Ruthenium,2024 H1,2024-01-01,134.9,No Chinese export controls,,82.47,1.5
+ruthenium,Ruthenium,2024 H2,2024-07-01,135.9,No Chinese export controls,,57.55,1.3
+ruthenium,Ruthenium,2025 H1,2025-01-01,78.7,No Chinese export controls,,52.69,1.4
+ruthenium,Ruthenium,2025 H2,2025-07-01,88.0,No Chinese export controls,,32.55,0.9
+ruthenium,Ruthenium,2026 H1,2026-01-01,139.5,No Chinese export controls,,81.61,1.4
+silicon,Silicon,2022 H1,2022-01-01,93.8,No Chinese export controls,,421.09,108653.4
+silicon,Silicon,2022 H2,2022-07-01,108.7,No Chinese export controls,,303.87,62720.5
+silicon,Silicon,2023 H1,2023-01-01,99.0,No Chinese export controls,,344.19,84576.6
+silicon,Silicon,2023 H2,2023-07-01,81.6,No Chinese export controls,,227.58,65605.8
+silicon,Silicon,2024 H1,2024-01-01,74.6,No Chinese export controls,,273.69,99909.4
+silicon,Silicon,2024 H2,2024-07-01,71.1,No Chinese export controls,,242.42,88255.4
+silicon,Silicon,2025 H1,2025-01-01,71.1,No Chinese export controls,,226.01,78932.2
+silicon,Silicon,2025 H2,2025-07-01,45.4,No Chinese export controls,,197.57,93118.4
+silicon,Silicon,2026 H1,2026-01-01,35.5,No Chinese export controls,,188.48,115010.3
+sodium,Sodium,2022 H1,2022-01-01,83.4,No Chinese export controls,,8.31,7623.8
+sodium,Sodium,2022 H2,2022-07-01,116.7,No Chinese export controls,,11.38,7509.4
+sodium,Sodium,2023 H1,2023-01-01,84.3,No Chinese export controls,,8.51,7765.2
+sodium,Sodium,2023 H2,2023-07-01,64.2,No Chinese export controls,,5.03,5934.0
+sodium,Sodium,2024 H1,2024-01-01,65.0,No Chinese export controls,,5.33,6074.4
+sodium,Sodium,2024 H2,2024-07-01,65.7,No Chinese export controls,,5.82,6880.5
+sodium,Sodium,2025 H1,2025-01-01,66.4,No Chinese export controls,,5.45,6241.1
+sodium,Sodium,2025 H2,2025-07-01,65.4,No Chinese export controls,,4.53,5362.3
+sodium,Sodium,2026 H1,2026-01-01,76.9,No Chinese export controls,,7.23,7006.2
+tantalum,Tantalum,2022 H1,2022-01-01,78.4,No Chinese export controls,,20.72,303.1
+tantalum,Tantalum,2022 H2,2022-07-01,162.4,No Chinese export controls,,23.9,150.2
+tantalum,Tantalum,2023 H1,2023-01-01,216.6,No Chinese export controls,,28.06,122.9
+tantalum,Tantalum,2023 H2,2023-07-01,176.8,No Chinese export controls,,16.12,86.3
+tantalum,Tantalum,2024 H1,2024-01-01,255.9,No Chinese export controls,,22.94,89.1
+tantalum,Tantalum,2024 H2,2024-07-01,271.7,No Chinese export controls,,16.4,63.6
+tantalum,Tantalum,2025 H1,2025-01-01,101.5,No Chinese export controls,,17.03,133.1
+tantalum,Tantalum,2025 H2,2025-07-01,213.7,No Chinese export controls,,21.1,90.5
+tantalum,Tantalum,2026 H1,2026-01-01,189.7,No Chinese export controls,,47.47,195.0
+tellurium,Tellurium,2022 H1,2022-01-01,93.1,Chinese export controls,2025-02,0.18,0.6
+tellurium,Tellurium,2022 H2,2022-07-01,111.8,Chinese export controls,2025-02,0.13,0.3
+tellurium,Tellurium,2023 H1,2023-01-01,52.3,Chinese export controls,2025-02,0.17,1.0
+tellurium,Tellurium,2023 H2,2023-07-01,41.8,Chinese export controls,2025-02,0.35,2.4
+tellurium,Tellurium,2024 H1,2024-01-01,39.8,Chinese export controls,2025-02,0.42,3.1
+tellurium,Tellurium,2024 H2,2024-07-01,50.8,Chinese export controls,2025-02,0.47,2.7
+tellurium,Tellurium,2025 H1,2025-01-01,63.7,Chinese export controls,2025-02,0.15,0.7
+tellurium,Tellurium,2025 H2,2025-07-01,36.4,Chinese export controls,2025-02,0.16,1.2
+tellurium,Tellurium,2026 H1,2026-01-01,80.0,Chinese export controls,2025-02,0.14,0.5
+tin,Tin,2022 H1,2022-01-01,113.1,No Chinese export controls,,79.04,2861.8
+tin,Tin,2022 H2,2022-07-01,83.8,No Chinese export controls,,53.3,2781.9
+tin,Tin,2023 H1,2023-01-01,77.7,No Chinese export controls,,47.94,2490.1
+tin,Tin,2023 H2,2023-07-01,80.1,No Chinese export controls,,44.62,2518.5
+tin,Tin,2024 H1,2024-01-01,77.3,No Chinese export controls,,50.7,3164.9
+tin,Tin,2024 H2,2024-07-01,86.8,No Chinese export controls,,48.8,2625.3
+tin,Tin,2025 H1,2025-01-01,86.5,No Chinese export controls,,62.73,3187.3
+tin,Tin,2025 H2,2025-07-01,83.6,No Chinese export controls,,54.6,3036.5
+tin,Tin,2026 H1,2026-01-01,123.5,No Chinese export controls,,70.02,2262.1
+titanium,Titanium,2022 H1,2022-01-01,89.0,No Chinese export controls,,265.89,187494.4
+titanium,Titanium,2022 H2,2022-07-01,113.3,No Chinese export controls,,318.56,137576.1
+titanium,Titanium,2023 H1,2023-01-01,97.8,No Chinese export controls,,317.01,94213.7
+titanium,Titanium,2023 H2,2023-07-01,94.8,No Chinese export controls,,328.75,107754.8
+titanium,Titanium,2024 H1,2024-01-01,104.6,No Chinese export controls,,340.36,107149.2
+titanium,Titanium,2024 H2,2024-07-01,98.1,No Chinese export controls,,342.26,147073.9
+titanium,Titanium,2025 H1,2025-01-01,102.1,No Chinese export controls,,329.06,96540.3
+titanium,Titanium,2025 H2,2025-07-01,96.3,No Chinese export controls,,283.5,59327.7
+titanium,Titanium,2026 H1,2026-01-01,100.4,No Chinese export controls,,355.09,77187.1
+tungsten,Tungsten,2022 H1,2022-01-01,98.1,Chinese export controls,2025-02,22.34,719.1
+tungsten,Tungsten,2022 H2,2022-07-01,101.9,Chinese export controls,2025-02,24.99,774.7
+tungsten,Tungsten,2023 H1,2023-01-01,101.2,Chinese export controls,2025-02,20.34,611.8
+tungsten,Tungsten,2023 H2,2023-07-01,100.8,Chinese export controls,2025-02,16.74,485.5
+tungsten,Tungsten,2024 H1,2024-01-01,96.3,Chinese export controls,2025-02,23.11,675.6
+tungsten,Tungsten,2024 H2,2024-07-01,99.4,Chinese export controls,2025-02,15.91,435.0
+tungsten,Tungsten,2025 H1,2025-01-01,108.1,Chinese export controls,2025-02,24.63,605.7
+tungsten,Tungsten,2025 H2,2025-07-01,133.3,Chinese export controls,2025-02,31.46,651.1
+tungsten,Tungsten,2026 H1,2026-01-01,324.7,Chinese export controls,2025-02,72.32,669.6
+vanadium,Vanadium,2022 H1,2022-01-01,97.3,No Chinese export controls,,5.6,196.2
+vanadium,Vanadium,2022 H2,2022-07-01,103.5,No Chinese export controls,,5.19,167.6
+vanadium,Vanadium,2023 H1,2023-01-01,98.6,No Chinese export controls,,8.06,272.1
+vanadium,Vanadium,2023 H2,2023-07-01,95.9,No Chinese export controls,,5.31,197.6
+vanadium,Vanadium,2024 H1,2024-01-01,91.7,No Chinese export controls,,5.76,217.2
+vanadium,Vanadium,2024 H2,2024-07-01,87.7,No Chinese export controls,,4.89,179.8
+vanadium,Vanadium,2025 H1,2025-01-01,85.6,No Chinese export controls,,5.53,215.6
+vanadium,Vanadium,2025 H2,2025-07-01,89.7,No Chinese export controls,,6.94,281.3
+vanadium,Vanadium,2026 H1,2026-01-01,89.0,No Chinese export controls,,7.23,263.0
+zinc,Zinc,2022 H1,2022-01-01,94.9,No Chinese export controls,,44.3,16288.0
+zinc,Zinc,2022 H2,2022-07-01,109.0,No Chinese export controls,,42.08,16002.2
+zinc,Zinc,2023 H1,2023-01-01,95.7,No Chinese export controls,,41.41,17108.7
+zinc,Zinc,2023 H2,2023-07-01,87.5,No Chinese export controls,,32.4,14333.5
+zinc,Zinc,2024 H1,2024-01-01,90.3,No Chinese export controls,,42.15,17992.2
+zinc,Zinc,2024 H2,2024-07-01,89.3,No Chinese export controls,,38.03,17540.7
+zinc,Zinc,2025 H1,2025-01-01,91.8,No Chinese export controls,,42.09,17767.2
+zinc,Zinc,2025 H2,2025-07-01,92.4,No Chinese export controls,,44.67,17862.7
+zinc,Zinc,2026 H1,2026-01-01,102.2,No Chinese export controls,,54.49,19026.4

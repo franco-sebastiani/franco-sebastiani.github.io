@@ -20,6 +20,7 @@ INTERIM_FILE = INTERIM_DIR / "ots_minerals.parquet"
 PROVENANCE_FILE = INTERIM_DIR / "ots_minerals_provenance.json"
 ABS_FILE = INTERIM_DIR / "ons_abs.parquet"
 ABS_PROVENANCE_FILE = INTERIM_DIR / "ons_abs_provenance.json"
+USGS_FILE = RAW_DIR / "usgs_mcs2026.csv"   # saved by fetch_usgs_mcs.py
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 MANIFEST_FILE = PROCESSED_DIR / "manifest.json"
 
@@ -63,6 +64,19 @@ def load_interim(columns=None):
 def load_abs(columns=None):
     """Load the interim industry table (ONS Annual Business Survey) built by build_interim.py, in long form."""
     return pd.read_parquet(ABS_FILE, columns=columns)
+
+
+def load_usgs():
+    """Load the USGS Mineral Commodity Summaries data file from data/raw/, one row per published figure.
+
+    The file is Windows-1252 text, not UTF-8. `Value` keeps each figure as published, and `value` holds it
+    as a number: thousands separators are dropped, a dash (zero) becomes 0, and codes (W withheld, NA not
+    available, E net exporter and so on) and ranges such as 500–16,000 become missing.
+    """
+    usgs = pd.read_csv(USGS_FILE, encoding="cp1252", dtype=str)
+    figures = usgs["Value"].str.replace(",", "", regex=False).replace("—", "0")
+    usgs["value"] = pd.to_numeric(figures, errors="coerce")
+    return usgs
 
 
 def load_dataset(source):

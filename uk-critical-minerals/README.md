@@ -9,7 +9,7 @@ https://franco-sebastiani.github.io/project.html.
 
 | Path | Contents |
 | --- | --- |
-| `config/minerals.toml` | The 38 UK critical and growth minerals with their HS (CN8) codes |
+| `config/minerals.toml` | The 38 UK critical and growth minerals with their HS (CN8) codes, and the month China announced export controls on nine of them |
 | `config/sources.toml` | The project's data sources (name, link and licence), for the line under each chart |
 | `config/sectors.toml` | UK industries that depend on critical minerals, with their SIC 2007 codes and three key minerals each |
 | `pipeline/` | Scripts that retrieve and prepare the data, with one script per chart in `pipeline/charts/` |
@@ -34,6 +34,10 @@ https://franco-sebastiani.github.io/project.html.
 - **Critical Minerals Task and Finish Group** report (DBT, December 2023) and the government response (March 2024),
   for the industries that depend on critical minerals and the key minerals of each, transcribed into
   `config/sectors.toml`.
+- **China's export controls** on critical minerals, the month each was announced, from Global Trade Alert (October
+  2025) and S&P Global Commodity Insights (September 2026), recorded in `config/minerals.toml`.
+- **USGS Mineral Commodity Summaries** (2026 data release), downloaded from ScienceBase, for annual market prices
+  that check the import price index (notebook 06). Public domain (CC0 1.0).
 
 Methodological choices, such as why trade data starts in January 2022, are documented in [DATA.md](DATA.md).
 
@@ -45,7 +49,7 @@ folder (`make` on its own lists them, and the `Makefile` shows which script each
 ```
 cd uk-critical-minerals
 make setup    # create the virtual environment (.venv) and install the pinned packages
-make data     # fetch everything from the HMRC API, then build (a full pull takes a while)
+make data     # fetch everything (HMRC API, ONS and USGS files), then build (a full pull takes a while)
 make build    # rebuild from the raw data already fetched, without calling the API
 ```
 

@@ -96,3 +96,39 @@ ONS Annual Business Survey, for the latest year published (2024, in the May 2026
 - **aGVA is an approximation.** It comes from a business survey covering the non-financial business economy, so it
   differs from national accounts GVA and from figures published by industry associations, which define their
   sectors differently.
+
+## Import prices
+
+The price chart follows what UK importers paid for each of the 34 critical minerals, by half-year, as an index with
+2022 = 100. It is built by `pipeline/charts/import_prices_critical_minerals.py`.
+
+- **Fixed 2022 weights.** Each CN8 code's price per kg (value divided by quantity) is compared with its own 2022
+  price, and a mineral's index weights these comparisons by each code's share of the mineral's 2022 import value.
+  Without fixed weights, a shift towards dearer products would look like a price rise. Titanium shows the size of
+  this effect. Its price per kg across all its products rose about 2.5 times between 2022 and the first half of
+  2026, almost entirely because the UK bought more of its dearer products, while its index stays close to 100.
+- **Geometric mean.** The comparisons are averaged geometrically (a geometric Laspeyres index), so one odd price,
+  such as a small consignment declared at an implausible price per kg, cannot dominate a mineral's index. With an
+  arithmetic mean, single consignments pushed manganese, iron and rhenium to between 8 and 78 times their 2022
+  level in one half-year.
+- **Quantities.** Net mass, except for the platinum group metals of HS 7110, which use their supplementary unit
+  (grams), since their net mass is missing or rounded for many shipments.
+- **Coverage.** Complete half-years from January 2022. Codes with no imports in 2022 have no base price and are
+  left out of their mineral's index.
+- **Small volumes are noisy.** Gallium, tellurium and rhenium arrive at around a tonne a year or less, and
+  germanium, iridium, ruthenium and rhodium at a few tonnes, so their indices move with individual shipments.
+  Iridium and ruthenium share their codes, so their indices are identical.
+- **Unit values, not market prices.** The index reflects what UK importers paid per kg, which also depends on
+  quality and on the mix of products within each code.
+- **Export controls.** The nine critical minerals China has put under export control, and the month each control
+  was announced, are recorded in `config/minerals.toml`, from Global Trade Alert and S&P Global Commodity
+  Insights. A price rise after a control is consistent with its effect but does not prove it, since world prices
+  move for many reasons.
+- **Checked against USGS prices.** Notebook 06 compares each mineral's change from 2022 to 2025 with the annual
+  price the USGS Mineral Commodity Summaries publish, for the 31 critical minerals USGS prices (none for helium,
+  magnesite or sodium). The changes correlate at about 0.8 (in logs), and in both sources the minerals under Chinese
+  export controls rose more than the rest. USGS prices are mostly international benchmarks from price agencies and
+  exchanges, in US dollars, annual, and estimated for 2025, so they check the index but cannot replace it: they end
+  in 2025, they are not what the UK paid, and some are US prices. The notebook lists where the two differ and why.
+- **The USGS file.** It is saved as published, in Windows-1252 encoding. Its figures include codes (W withheld,
+  NA not available) and ranges, which `load_usgs()` in `pipeline/processing.py` turns into missing values.

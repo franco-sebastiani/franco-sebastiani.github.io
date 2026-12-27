@@ -1,5 +1,15 @@
 {
   "charts": {
+    "import_prices_critical_minerals": {
+      "coverage": "2022-01/2026-06",
+      "data": "uk-critical-minerals/data/processed/import_prices_critical_minerals.csv",
+      "live": false,
+      "retrieved": "2026-12-23",
+      "sources": [
+        "hmrc_ots",
+        "china_controls"
+      ]
+    },
     "imports_by_country_2025": {
       "coverage": "2025-01/2025-12",
       "data": "uk-critical-minerals/data/processed/imports_by_country_2025.csv",
@@ -48,6 +58,13 @@
     }
   },
   "sources": {
+    "china_controls": {
+      "access": "announcement dates from Global Trade Alert (October 2025) and S&P Global Commodity Insights (September 2026)",
+      "licence": "Dates of public announcements; no data reused",
+      "licence_url": "",
+      "name": "China's export controls on critical minerals",
+      "url": "https://globaltradealert.org/blog/a-short-history-of-chinese-export-controls-on-critical-raw-materials"
+    },
     "dbt_tfg": {
       "access": "report (December 2023) and government response (March 2024), Department for Business and Trade",
       "licence": "Open Government Licence v3.0",
@@ -68,6 +85,13 @@
       "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "name": "ONS Annual Business Survey",
       "url": "https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/datasets/uknonfinancialbusinesseconomyannualbusinesssurveysectionsas"
+    },
+    "usgs_mcs": {
+      "access": "2026 data release, CSV download through the ScienceBase item API",
+      "licence": "Public domain (CC0 1.0)",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "name": "USGS Mineral Commodity Summaries",
+      "url": "https://www.usgs.gov/data/mineral-commodity-summaries-2026-data-release"
     },
     "wb_wdi": {
       "access": "World Bank Indicators API, loaded live in the browser",

@@ -30,3 +30,17 @@ access = "report (December 2023) and government response (March 2024), Departmen
 url = "https://www.gov.uk/government/publications/critical-minerals-task-and-finish-group-government-response"
 licence = "Open Government Licence v3.0"
 licence_url = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+
+[china_controls]
+name = "China's export controls on critical minerals"
+access = "announcement dates from Global Trade Alert (October 2025) and S&P Global Commodity Insights (September 2026)"
+url = "https://globaltradealert.org/blog/a-short-history-of-chinese-export-controls-on-critical-raw-materials"
+licence = "Dates of public announcements; no data reused"
+licence_url = ""
+
+[usgs_mcs]
+name = "USGS Mineral Commodity Summaries"
+access = "2026 data release, CSV download through the ScienceBase item API"
+url = "https://www.usgs.gov/data/mineral-commodity-summaries-2026-data-release"
+licence = "Public domain (CC0 1.0)"
+licence_url = "https://creativecommons.org/publicdomain/zero/1.0/"
