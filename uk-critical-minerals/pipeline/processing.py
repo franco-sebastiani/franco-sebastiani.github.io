@@ -98,6 +98,17 @@ def interim_retrieved(source="hmrc_ots"):
     return dates[0] if len(dates) == 1 else f"{dates[0]}/{dates[-1]}"
 
 
+def period_start(months, size=1):
+    """The first day of the period of `size` months (1, 3 or 6) that each month falls in, as ISO 8601 text.
+
+    Every chart table dates a period by its first day (2022-01-01 for January 2022, and for the first quarter or
+    half of 2022), so the same month has the same date in every table. See DATA.md.
+    """
+    first_month = months.dt.month - (months.dt.month - 1) % size
+    starts = pd.to_datetime(pd.DataFrame({"year": months.dt.year, "month": first_month, "day": 1}))
+    return starts.dt.strftime("%Y-%m-%d")
+
+
 def unique_records(df):
     """Keep one copy of each trade record, so totals across minerals count shared codes once.
 

@@ -9,7 +9,7 @@ Output:    data/processed/imports_total_monthly.csv (date, value_gbp_m)
 Build it on its own from the project folder: python pipeline/build_charts.py imports_total_monthly
 """
 
-from processing import unique_records
+from processing import period_start, unique_records
 
 CHART_ID = "imports_total_monthly"
 SOURCE = "hmrc_ots"  # key in config/sources.toml
@@ -24,5 +24,6 @@ def build(records):
     """The chart table, built from the selected records."""
     imports = unique_records(records)
     table = imports.groupby("month", as_index=False)["Value"].sum()
+    table["date"] = period_start(table["month"])
     table["value_gbp_m"] = (table["Value"] / 1e6).round(2)
-    return table[["month", "value_gbp_m"]].rename(columns={"month": "date"})
+    return table[["date", "value_gbp_m"]]

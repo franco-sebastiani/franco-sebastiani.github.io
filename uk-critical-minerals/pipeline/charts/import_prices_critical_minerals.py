@@ -18,15 +18,14 @@ Decisions: imports of all 34 critical minerals, graphite with its natural graphi
 Output:    data/processed/import_prices_critical_minerals.csv
            (mineral, mineral_name, period, date, price_index, china_controls, controls_announced,
             value_gbp_m, tonnes), one row per mineral and period with an index. period labels the period
-           ('2025-03', '2025 Q1' or '2025 H1') and date is its middle, where the chart draws its point.
+           ('2025-03', '2025 Q1' or '2025 H1') and date is its first day, as in every chart table.
 
 Build it on its own from the project folder: python pipeline/build_charts.py import_prices_critical_minerals
 """
 
 import numpy as np
-import pandas as pd
 
-from processing import load_minerals
+from processing import load_minerals, period_start
 
 CHART_ID = "import_prices_critical_minerals"
 SOURCE = "hmrc_ots"            # key in config/sources.toml, and the interim table select() receives
@@ -50,14 +49,6 @@ def period_of(months):
     return months.dt.year.astype(str) + " H" + (months.dt.month.gt(6) + 1).astype(str)
 
 
-def middle_of(months):
-    """The middle day of the period each month falls in (the 16th of a month, 15 February for a first quarter)."""
-    size = MONTHS_IN[PERIOD]
-    start = pd.to_datetime(pd.DataFrame({"year": months.dt.year,
-                                         "month": months.dt.month - (months.dt.month - 1) % size, "day": 1}))
-    return (start + pd.to_timedelta(size * 365.25 / 24, unit="D")).dt.floor("D")
-
-
 def select(ots):
     """Imports of the critical minerals, in the complete periods from 2022."""
     critical = [key for key, mineral in load_minerals().items() if "critical" in mineral["lists"]]
@@ -75,7 +66,8 @@ def select(ots):
 def build(records):
     """The chart table, built from the selected records."""
     minerals = load_minerals()
-    records = records.assign(period=period_of(records["month"]), date=middle_of(records["month"]))
+    records = records.assign(period=period_of(records["month"]),
+                             date=period_start(records["month"], MONTHS_IN[PERIOD]))
 
     # Quantity in kg: net mass, except for the precious metals of HS 7110 (platinum group), which HMRC
     # records more precisely in grams as their supplementary unit
@@ -106,8 +98,7 @@ def build(records):
     table["mineral_name"] = table["mineral"].map(lambda key: minerals[key]["name"])
     table["controls_announced"] = table["mineral"].map(announced)
     table["china_controls"] = table["controls_announced"].map(lambda month: CONTROLS if month else NO_CONTROLS)
-    middles = records.groupby("period")["date"].first()
-    table["date"] = table["period"].map(middles).dt.strftime("%Y-%m-%d")
+    table["date"] = table["period"].map(records.groupby("period")["date"].first())
 
     columns = ["mineral", "mineral_name", "period", "date", "price_index", "china_controls",
                "controls_announced", "value_gbp_m", "tonnes"]

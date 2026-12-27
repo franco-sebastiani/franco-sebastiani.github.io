@@ -46,6 +46,15 @@ dependence compares with the strategy's targets.
 - **Price effects in 2022.** Russia's invasion of Ukraine in February 2022 pushed up prices for several commodities,
   which affects shares measured by value.
 
+## Dates in the chart tables
+
+Every date in `data/processed/` follows ISO 8601: `YYYY-MM-DD` for a day, `YYYY-MM` or `YYYY` where only a month or
+year is meant (the price table's `period`, the sector table's `year`), and `first/last` for a span (the manifest's
+`coverage`). A date marks the first day of its period, so a month is dated by its 1st and a quarter or half-year by
+the 1st of its first month, in every table. The rule lives in one place, `period_start()` in
+`pipeline/processing.py`, which every chart script that writes dates uses. Where a chart draws a point within its
+period, such as the middle of the month, is set in the chart's spec, not in the data.
+
 ## Suppressed data
 
 HMRC withholds some trade data at the request of businesses or government departments. A suppression applies to one
@@ -116,7 +125,7 @@ months into quarters or half-years instead.
   (grams), since their net mass is missing or rounded for many shipments.
 - **Coverage.** Complete periods from January 2022. Codes with no imports in 2022 have no base price and are
   left out of their mineral's index, and a mineral with no priced imports in a period has no row for it (by month,
-  about 1% of mineral-months). Each period's `date` is its middle, where the chart draws its point.
+  about 1% of mineral-months). Each period's `date` is its first day, as in every chart table.
 - **Small volumes are noisy.** Gallium, tellurium and rhenium arrive at around a tonne a year or less, and
   germanium, iridium, ruthenium and rhodium at a few tonnes, so their indices move with individual shipments.
   Iridium and ruthenium share their codes, so their indices are identical.
