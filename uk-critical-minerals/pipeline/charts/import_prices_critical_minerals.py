@@ -16,9 +16,9 @@ Decisions: imports of all 34 critical minerals, graphite with its natural graphi
            The minerals under Chinese export controls, and the month each control was announced, come from
            china_export_controls in config/minerals.toml.
 Output:    data/processed/import_prices_critical_minerals.csv
-           (mineral, mineral_name, period, date, price_index, china_controls, controls_announced,
-            value_gbp_m, tonnes), one row per mineral and period with an index. period labels the period
-           ('2025-03', '2025 Q1' or '2025 H1') and date is its first day, as in every chart table.
+           (date, mineral, mineral_name, price_index, china_controls, controls_announced, value_gbp_m,
+            tonnes), one row per period and mineral with an index, where date is the period's first day, as
+           in every chart table.
 
 Build it on its own from the project folder: python pipeline/build_charts.py import_prices_critical_minerals
 """
@@ -41,7 +41,7 @@ NO_CONTROLS = "No Chinese export controls"
 
 
 def period_of(months):
-    """The period each month falls in, labelled '2022-01', '2022 Q1' or '2022 H1' as PERIOD sets."""
+    """The period each month falls in, labelled '2022-01', '2022 Q1' or '2022 H1' as PERIOD sets (for grouping)."""
     if PERIOD == "month":
         return months.dt.strftime("%Y-%m")
     if PERIOD == "quarter":
@@ -100,6 +100,6 @@ def build(records):
     table["china_controls"] = table["controls_announced"].map(lambda month: CONTROLS if month else NO_CONTROLS)
     table["date"] = table["period"].map(records.groupby("period")["date"].first())
 
-    columns = ["mineral", "mineral_name", "period", "date", "price_index", "china_controls",
-               "controls_announced", "value_gbp_m", "tonnes"]
-    return table[columns].sort_values(["mineral_name", "date"])
+    columns = ["date", "mineral", "mineral_name", "price_index", "china_controls", "controls_announced",
+               "value_gbp_m", "tonnes"]
+    return table[columns].sort_values(["date", "mineral_name"])

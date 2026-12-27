@@ -1,7 +1,7 @@
-sector,agva_gbp_bn,figure,withheld,minerals,year
-Energy,33.2,Minimum,35.14 Trade of electricity,"Zinc, Borates, Rare earth elements",2024
-Automotive,13.3,Complete,,"Lithium, Graphite, Gallium",2024
-Chemicals,10.9,Complete,,"Silicon, Cobalt, Graphite",2024
-Aerospace and defence,10.3,Minimum,30.4 Manufacture of military fighting vehicles; 25.4 Manufacture of weapons and ammunition,"Cobalt, Tantalum, Gallium",2024
-Electronics,10.3,Complete,,"Silicon, Germanium, Gallium",2024
-Medical technologies,3.7,Complete,,"Cobalt, Tungsten, Silicon",2024
+date,sector,agva_gbp_bn,figure,withheld,minerals
+2024-01-01,Energy,33.2,Minimum,35.14 Trade of electricity,"Zinc, Borates, Rare earth elements"
+2024-01-01,Automotive,13.3,Complete,,"Lithium, Graphite, Gallium"
+2024-01-01,Chemicals,10.9,Complete,,"Silicon, Cobalt, Graphite"
+2024-01-01,Aerospace and defence,10.3,Minimum,30.4 Manufacture of military fighting vehicles; 25.4 Manufacture of weapons and ammunition,"Cobalt, Tantalum, Gallium"
+2024-01-01,Electronics,10.3,Complete,,"Silicon, Germanium, Gallium"
+2024-01-01,Medical technologies,3.7,Complete,,"Cobalt, Tungsten, Silicon"

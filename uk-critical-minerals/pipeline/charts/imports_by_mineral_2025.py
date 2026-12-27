@@ -5,12 +5,13 @@ Question:  which critical and growth minerals does the UK import the most of, by
 Decisions: imports only; calendar year 2025; all partners, including confidential; each mineral's
            own total, so records under shared codes count towards each of their minerals;
            value in GBP million.
-Output:    data/processed/imports_by_mineral_2025.csv (mineral, mineral_name, value_gbp_m)
+Output:    data/processed/imports_by_mineral_2025.csv (date, mineral, mineral_name, value_gbp_m), where date is
+           the year's first day
 
 Build it on its own from the project folder: python pipeline/build_charts.py imports_by_mineral_2025
 """
 
-from processing import load_minerals
+from processing import load_minerals, single_period
 
 CHART_ID = "imports_by_mineral_2025"
 SOURCE = "hmrc_ots"  # key in config/sources.toml
@@ -28,5 +29,6 @@ def build(records):
     table = records.groupby("mineral", as_index=False)["Value"].sum()
     table["mineral_name"] = table["mineral"].map(names)
     table["value_gbp_m"] = (table["Value"] / 1e6).round(2)
-    return (table[["mineral", "mineral_name", "value_gbp_m"]]
+    table["date"] = single_period(records["month"])
+    return (table[["date", "mineral", "mineral_name", "value_gbp_m"]]
             .sort_values("value_gbp_m", ascending=False))

@@ -6,14 +6,15 @@ Decisions: the six sectors, their SIC codes and three key minerals each come fro
            latest year in the table; published figures only, so where ONS withholds part of a sector,
            the sector's value is a minimum and the withheld parts are named; value in GBP billion.
 Output:    data/processed/sector_value_critical_minerals.csv
-           (sector, agva_gbp_bn, figure, withheld, minerals, year), where figure is "Complete" or "Minimum"
+           (date, sector, agva_gbp_bn, figure, withheld, minerals), where date is the first day of the year
+           the figures cover and figure is "Complete" or "Minimum"
 
 Build it on its own from the project folder: python pipeline/build_charts.py sector_value_critical_minerals
 """
 
 import pandas as pd
 
-from processing import load_minerals, load_sectors
+from processing import load_minerals, load_sectors, single_period
 
 CHART_ID = "sector_value_critical_minerals"
 SOURCE = "ons_abs"     # key in config/sources.toml, and the interim table select() receives
@@ -76,6 +77,7 @@ def build(records):
             "figure": "Minimum" if withheld else "Complete",
             "withheld": "; ".join(f"{code} {descriptions[code]}" for code in withheld),
             "minerals": ", ".join(minerals[key]["name"] for key in sector["minerals"]),
-            "year": int(records["year"].iloc[0]),
         })
-    return pd.DataFrame(rows).sort_values("agva_gbp_bn", ascending=False)
+    table = pd.DataFrame(rows)
+    table.insert(0, "date", single_period(pd.to_datetime(records["year"].astype(str), format="%Y")))
+    return table.sort_values("agva_gbp_bn", ascending=False)

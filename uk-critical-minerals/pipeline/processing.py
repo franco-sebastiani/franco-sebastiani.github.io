@@ -99,14 +99,25 @@ def interim_retrieved(source="hmrc_ots"):
 
 
 def period_start(months, size=1):
-    """The first day of the period of `size` months (1, 3 or 6) that each month falls in, as ISO 8601 text.
+    """The first day of the period of `size` months (1, 3, 6 or 12) that each month falls in, as ISO 8601 text.
 
-    Every chart table dates a period by its first day (2022-01-01 for January 2022, and for the first quarter or
-    half of 2022), so the same month has the same date in every table. See DATA.md.
+    Every chart table dates a period by its first day (2022-01-01 for January 2022, and for the first quarter,
+    the first half or the whole of 2022), so the same period has the same date in every table. See DATA.md.
     """
     first_month = months.dt.month - (months.dt.month - 1) % size
     starts = pd.to_datetime(pd.DataFrame({"year": months.dt.year, "month": first_month, "day": 1}))
     return starts.dt.strftime("%Y-%m-%d")
+
+
+def single_period(months, size=12):
+    """The date of the one period (a year, by default) that all these months fall in, for tables covering one.
+
+    Raises ValueError if the months fall in more than one period.
+    """
+    starts = period_start(months, size).unique()
+    if len(starts) != 1:
+        raise ValueError(f"the records fall in {len(starts)} periods, not one")
+    return starts[0]
 
 
 def unique_records(df):

@@ -48,12 +48,13 @@ dependence compares with the strategy's targets.
 
 ## Dates in the chart tables
 
-Every date in `data/processed/` follows ISO 8601: `YYYY-MM-DD` for a day, `YYYY-MM` or `YYYY` where only a month or
-year is meant (the price table's `period`, the sector table's `year`), and `first/last` for a span (the manifest's
-`coverage`). A date marks the first day of its period, so a month is dated by its 1st and a quarter or half-year by
-the 1st of its first month, in every table. The rule lives in one place, `period_start()` in
-`pipeline/processing.py`, which every chart script that writes dates uses. Where a chart draws a point within its
-period, such as the middle of the month, is set in the chart's spec, not in the data.
+Every chart table in `data/processed/` has a `date` column, placed first, as a tidy table places its index. Dates
+follow ISO 8601 (`YYYY-MM-DD`) and mark the first day of the period a row covers: a month is dated by its 1st, a
+quarter or half-year by the 1st of its first month, and a year by 1 January. A table that covers a single period (the
+imports of 2025, the industries in 2024) has the same date on every row, so the file states its own period. The rule
+lives in `period_start()` and `single_period()` in `pipeline/processing.py`, which every chart script uses for its
+dates. The only other ISO form is the manifest's `coverage`, a span written `first/last`. Where a chart draws a point
+within its period, such as the middle of the month, is set in the chart's spec, not in the data.
 
 ## Suppressed data
 

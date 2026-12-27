@@ -1,151 +1,151 @@
-country_name,country_iso2,partner_group,value_gbp_m,minerals_supplied
-Germany,DE,EU,1656.56,38
-United States,US,non-EU,1619.0,38
-South Africa,ZA,non-EU,1017.48,19
-China,CN,non-EU,938.73,36
-Switzerland,CH,non-EU,856.48,26
-Belgium,BE,EU,825.98,30
-Netherlands,NL,EU,795.74,33
-Japan,JP,non-EU,775.65,25
-France,FR,EU,707.63,36
-Italy,IT,EU,545.61,27
-Norway,NO,non-EU,372.24,19
-Spain,ES,EU,354.18,25
-Turkey,TR,non-EU,295.28,20
-Ireland,IE,EU,212.89,28
-Poland,PL,EU,201.4,27
-Hong Kong,HK,non-EU,166.26,24
-Greece,GR,EU,165.34,10
-Austria,AT,EU,163.77,24
-UAE,AE,non-EU,143.71,18
-Brazil,BR,non-EU,141.15,15
-India,IN,non-EU,134.85,23
-Sweden,SE,EU,131.34,21
-Canada,CA,non-EU,112.92,25
-South Korea,KR,non-EU,98.16,20
-Czechia,CZ,EU,86.25,26
-Vietnam,VN,non-EU,68.56,12
-Finland,FI,EU,62.62,15
-Australia,AU,non-EU,61.25,16
-Israel,IL,non-EU,58.33,15
-Taiwan,TW,non-EU,57.59,22
-Denmark,DK,EU,55.66,18
-Iceland,IS,non-EU,54.77,4
-Singapore,SG,non-EU,49.07,18
-Hungary,HU,EU,46.17,17
-Saudi Arabia,SA,non-EU,43.99,9
-Malaysia,MY,non-EU,40.76,13
-Romania,RO,EU,37.51,13
-Oman,OM,non-EU,35.0,5
-Thailand,TH,non-EU,33.52,16
-Peru,PE,non-EU,28.49,3
-Morocco,MA,non-EU,27.56,9
-Mauritania,MR,non-EU,25.39,1
-Russia,RU,non-EU,24.33,2
-Estonia,EE,EU,21.5,14
-Portugal,PT,EU,21.31,16
-Egypt,EG,non-EU,19.79,7
-Bulgaria,BG,EU,15.58,8
-Qatar,QA,non-EU,15.52,6
-Lithuania,LT,EU,15.06,13
-Kazakhstan,KZ,non-EU,14.65,6
-Slovenia,SI,EU,14.08,11
-Indonesia,ID,non-EU,12.0,9
-Chile,CL,non-EU,10.24,10
-Mexico,MX,non-EU,9.39,16
-New Zealand,NZ,non-EU,9.08,8
-Slovakia,SK,EU,8.49,13
-Bosnia & Herz.,BA,non-EU,7.65,5
-Serbia,XS,non-EU,7.28,9
-Luxembourg,LU,EU,5.43,12
-Georgia,GE,non-EU,5.32,2
-Latvia,LV,EU,4.11,6
-Uruguay,UY,non-EU,3.35,4
-Sri Lanka,LK,non-EU,3.34,7
-Tunisia,TN,non-EU,3.3,7
-Senegal,SN,non-EU,3.08,5
-Bahrain,BH,non-EU,2.98,3
-Ukraine,UA,non-EU,2.39,8
-Kenya,KE,non-EU,2.18,6
-Faroe Islands,FO,non-EU,1.89,4
-Colombia,CO,non-EU,1.68,4
-Croatia,HR,EU,1.6,6
-Guyana,GY,non-EU,1.58,3
-Cyprus,CY,EU,1.47,4
-Malta,MT,EU,1.44,9
-Philippines,PH,non-EU,1.3,7
-Uzbekistan,UZ,non-EU,0.94,1
-Nigeria,NG,non-EU,0.84,6
-Jordan,JO,non-EU,0.83,2
-Albania,AL,non-EU,0.82,3
-Argentina,AR,non-EU,0.82,4
-Liechtenstein,LI,non-EU,0.79,7
-Pakistan,PK,non-EU,0.52,6
-Trinidad:Tobago,TT,non-EU,0.38,3
-Mozambique,MZ,non-EU,0.36,2
-Algeria,DZ,non-EU,0.32,2
-Bangladesh,BD,non-EU,0.3,3
-Madagascar,MG,non-EU,0.28,1
-Kuwait,KW,non-EU,0.22,2
-Barbados,BB,non-EU,0.21,1
-Nicaragua,NI,non-EU,0.2,1
-Dominica,DM,non-EU,0.18,1
-Equat Guinea,GQ,non-EU,0.14,1
-French Polynesia,PF,non-EU,0.14,1
-Saint Barthelemy,BL,non-EU,0.12,1
-Lebanon,LB,non-EU,0.11,3
-San Marino,SM,non-EU,0.11,1
-Azerbaijan,AZ,non-EU,0.1,5
-Angola,AO,non-EU,0.1,2
-Laos,LA,non-EU,0.09,1
-Falkland Islands,FK,non-EU,0.09,3
-Paraguay,PY,non-EU,0.09,2
-Bolivia,BO,non-EU,0.08,2
-Cook Islands,CK,non-EU,0.08,1
-Ivory Coast,CI,non-EU,0.07,1
-Montenegro,ME,non-EU,0.07,1
-Sierra Leone,SL,non-EU,0.06,3
-Br Ind Oc Terr,IO,non-EU,0.06,1
-Andorra,AD,non-EU,0.05,1
-Ghana,GH,non-EU,0.05,2
-North Macedonia,MK,non-EU,0.05,5
-Zambia,ZM,non-EU,0.03,2
-Gambia,GM,non-EU,0.03,1
-Panama,PA,non-EU,0.03,3
-Papua New Guinea,PG,non-EU,0.03,2
-Cambodia,KH,non-EU,0.03,3
-Nepal,NP,non-EU,0.02,2
-Niue Island,NU,non-EU,0.02,1
-Armenia,AM,non-EU,0.02,2
-Costa Rica,CR,non-EU,0.02,5
-Liberia,LR,non-EU,0.01,1
-Maldives,MV,non-EU,0.01,3
-Iraq,IQ,non-EU,0.01,2
-Cent Afr Rep,CF,non-EU,0.01,1
-Cameroon,CM,non-EU,0.01,2
-Congo (Republic),CG,non-EU,0.01,1
-Kosovo,XK,non-EU,0.01,1
-Dominican Rep,DO,non-EU,0.01,1
-El Salvador,SV,non-EU,0.01,2
-Djibouti,DJ,non-EU,0.01,2
-Ecuador,EC,non-EU,0.01,2
-Gabon,GA,non-EU,0.01,2
-Iran,IR,non-EU,0.01,2
-Jamaica,JM,non-EU,0.01,1
-Guam,GU,non-EU,0.01,1
-Brunei,BN,non-EU,0.0,1
-Bermuda,BM,non-EU,0.0,1
-Belize,BZ,non-EU,0.0,1
-Honduras,HN,non-EU,0.0,1
-Congo (Dem. Rep),CD,non-EU,0.0,1
-Haiti,HT,non-EU,0.0,1
-Comoros,KM,non-EU,0.0,1
-Eswatini,SZ,non-EU,0.0,1
-Mauritius,MU,non-EU,0.0,1
-Mali,ML,non-EU,0.0,1
-Moldova,MD,non-EU,0.0,1
-Macao,MO,non-EU,0.0,1
-Namibia,NA,non-EU,0.0,2
-Somalia,SO,non-EU,0.0,1
-St Lucia,LC,non-EU,0.0,1
-Turkmenistan,TM,non-EU,0.0,1
+date,country_name,country_iso2,partner_group,value_gbp_m,minerals_supplied
+2025-01-01,Germany,DE,EU,1656.56,38
+2025-01-01,United States,US,non-EU,1619.0,38
+2025-01-01,South Africa,ZA,non-EU,1017.48,19
+2025-01-01,China,CN,non-EU,938.73,36
+2025-01-01,Switzerland,CH,non-EU,856.48,26
+2025-01-01,Belgium,BE,EU,825.98,30
+2025-01-01,Netherlands,NL,EU,795.74,33
+2025-01-01,Japan,JP,non-EU,775.65,25
+2025-01-01,France,FR,EU,707.63,36
+2025-01-01,Italy,IT,EU,545.61,27
+2025-01-01,Norway,NO,non-EU,372.24,19
+2025-01-01,Spain,ES,EU,354.18,25
+2025-01-01,Turkey,TR,non-EU,295.28,20
+2025-01-01,Ireland,IE,EU,212.89,28
+2025-01-01,Poland,PL,EU,201.4,27
+2025-01-01,Hong Kong,HK,non-EU,166.26,24
+2025-01-01,Greece,GR,EU,165.34,10
+2025-01-01,Austria,AT,EU,163.77,24
+2025-01-01,UAE,AE,non-EU,143.71,18
+2025-01-01,Brazil,BR,non-EU,141.15,15
+2025-01-01,India,IN,non-EU,134.85,23
+2025-01-01,Sweden,SE,EU,131.34,21
+2025-01-01,Canada,CA,non-EU,112.92,25
+2025-01-01,South Korea,KR,non-EU,98.16,20
+2025-01-01,Czechia,CZ,EU,86.25,26
+2025-01-01,Vietnam,VN,non-EU,68.56,12
+2025-01-01,Finland,FI,EU,62.62,15
+2025-01-01,Australia,AU,non-EU,61.25,16
+2025-01-01,Israel,IL,non-EU,58.33,15
+2025-01-01,Taiwan,TW,non-EU,57.59,22
+2025-01-01,Denmark,DK,EU,55.66,18
+2025-01-01,Iceland,IS,non-EU,54.77,4
+2025-01-01,Singapore,SG,non-EU,49.07,18
+2025-01-01,Hungary,HU,EU,46.17,17
+2025-01-01,Saudi Arabia,SA,non-EU,43.99,9
+2025-01-01,Malaysia,MY,non-EU,40.76,13
+2025-01-01,Romania,RO,EU,37.51,13
+2025-01-01,Oman,OM,non-EU,35.0,5
+2025-01-01,Thailand,TH,non-EU,33.52,16
+2025-01-01,Peru,PE,non-EU,28.49,3
+2025-01-01,Morocco,MA,non-EU,27.56,9
+2025-01-01,Mauritania,MR,non-EU,25.39,1
+2025-01-01,Russia,RU,non-EU,24.33,2
+2025-01-01,Estonia,EE,EU,21.5,14
+2025-01-01,Portugal,PT,EU,21.31,16
+2025-01-01,Egypt,EG,non-EU,19.79,7
+2025-01-01,Bulgaria,BG,EU,15.58,8
+2025-01-01,Qatar,QA,non-EU,15.52,6
+2025-01-01,Lithuania,LT,EU,15.06,13
+2025-01-01,Kazakhstan,KZ,non-EU,14.65,6
+2025-01-01,Slovenia,SI,EU,14.08,11
+2025-01-01,Indonesia,ID,non-EU,12.0,9
+2025-01-01,Chile,CL,non-EU,10.24,10
+2025-01-01,Mexico,MX,non-EU,9.39,16
+2025-01-01,New Zealand,NZ,non-EU,9.08,8
+2025-01-01,Slovakia,SK,EU,8.49,13
+2025-01-01,Bosnia & Herz.,BA,non-EU,7.65,5
+2025-01-01,Serbia,XS,non-EU,7.28,9
+2025-01-01,Luxembourg,LU,EU,5.43,12
+2025-01-01,Georgia,GE,non-EU,5.32,2
+2025-01-01,Latvia,LV,EU,4.11,6
+2025-01-01,Uruguay,UY,non-EU,3.35,4
+2025-01-01,Sri Lanka,LK,non-EU,3.34,7
+2025-01-01,Tunisia,TN,non-EU,3.3,7
+2025-01-01,Senegal,SN,non-EU,3.08,5
+2025-01-01,Bahrain,BH,non-EU,2.98,3
+2025-01-01,Ukraine,UA,non-EU,2.39,8
+2025-01-01,Kenya,KE,non-EU,2.18,6
+2025-01-01,Faroe Islands,FO,non-EU,1.89,4
+2025-01-01,Colombia,CO,non-EU,1.68,4
+2025-01-01,Croatia,HR,EU,1.6,6
+2025-01-01,Guyana,GY,non-EU,1.58,3
+2025-01-01,Cyprus,CY,EU,1.47,4
+2025-01-01,Malta,MT,EU,1.44,9
+2025-01-01,Philippines,PH,non-EU,1.3,7
+2025-01-01,Uzbekistan,UZ,non-EU,0.94,1
+2025-01-01,Nigeria,NG,non-EU,0.84,6
+2025-01-01,Jordan,JO,non-EU,0.83,2
+2025-01-01,Albania,AL,non-EU,0.82,3
+2025-01-01,Argentina,AR,non-EU,0.82,4
+2025-01-01,Liechtenstein,LI,non-EU,0.79,7
+2025-01-01,Pakistan,PK,non-EU,0.52,6
+2025-01-01,Trinidad:Tobago,TT,non-EU,0.38,3
+2025-01-01,Mozambique,MZ,non-EU,0.36,2
+2025-01-01,Algeria,DZ,non-EU,0.32,2
+2025-01-01,Bangladesh,BD,non-EU,0.3,3
+2025-01-01,Madagascar,MG,non-EU,0.28,1
+2025-01-01,Kuwait,KW,non-EU,0.22,2
+2025-01-01,Barbados,BB,non-EU,0.21,1
+2025-01-01,Nicaragua,NI,non-EU,0.2,1
+2025-01-01,Dominica,DM,non-EU,0.18,1
+2025-01-01,Equat Guinea,GQ,non-EU,0.14,1
+2025-01-01,French Polynesia,PF,non-EU,0.14,1
+2025-01-01,Saint Barthelemy,BL,non-EU,0.12,1
+2025-01-01,Lebanon,LB,non-EU,0.11,3
+2025-01-01,San Marino,SM,non-EU,0.11,1
+2025-01-01,Azerbaijan,AZ,non-EU,0.1,5
+2025-01-01,Angola,AO,non-EU,0.1,2
+2025-01-01,Laos,LA,non-EU,0.09,1
+2025-01-01,Falkland Islands,FK,non-EU,0.09,3
+2025-01-01,Paraguay,PY,non-EU,0.09,2
+2025-01-01,Bolivia,BO,non-EU,0.08,2
+2025-01-01,Cook Islands,CK,non-EU,0.08,1
+2025-01-01,Ivory Coast,CI,non-EU,0.07,1
+2025-01-01,Montenegro,ME,non-EU,0.07,1
+2025-01-01,Sierra Leone,SL,non-EU,0.06,3
+2025-01-01,Br Ind Oc Terr,IO,non-EU,0.06,1
+2025-01-01,Andorra,AD,non-EU,0.05,1
+2025-01-01,Ghana,GH,non-EU,0.05,2
+2025-01-01,North Macedonia,MK,non-EU,0.05,5
+2025-01-01,Zambia,ZM,non-EU,0.03,2
+2025-01-01,Gambia,GM,non-EU,0.03,1
+2025-01-01,Panama,PA,non-EU,0.03,3
+2025-01-01,Papua New Guinea,PG,non-EU,0.03,2
+2025-01-01,Cambodia,KH,non-EU,0.03,3
+2025-01-01,Nepal,NP,non-EU,0.02,2
+2025-01-01,Niue Island,NU,non-EU,0.02,1
+2025-01-01,Armenia,AM,non-EU,0.02,2
+2025-01-01,Costa Rica,CR,non-EU,0.02,5
+2025-01-01,Liberia,LR,non-EU,0.01,1
+2025-01-01,Maldives,MV,non-EU,0.01,3
+2025-01-01,Iraq,IQ,non-EU,0.01,2
+2025-01-01,Cent Afr Rep,CF,non-EU,0.01,1
+2025-01-01,Cameroon,CM,non-EU,0.01,2
+2025-01-01,Congo (Republic),CG,non-EU,0.01,1
+2025-01-01,Kosovo,XK,non-EU,0.01,1
+2025-01-01,Dominican Rep,DO,non-EU,0.01,1
+2025-01-01,El Salvador,SV,non-EU,0.01,2
+2025-01-01,Djibouti,DJ,non-EU,0.01,2
+2025-01-01,Ecuador,EC,non-EU,0.01,2
+2025-01-01,Gabon,GA,non-EU,0.01,2
+2025-01-01,Iran,IR,non-EU,0.01,2
+2025-01-01,Jamaica,JM,non-EU,0.01,1
+2025-01-01,Guam,GU,non-EU,0.01,1
+2025-01-01,Brunei,BN,non-EU,0.0,1
+2025-01-01,Bermuda,BM,non-EU,0.0,1
+2025-01-01,Belize,BZ,non-EU,0.0,1
+2025-01-01,Honduras,HN,non-EU,0.0,1
+2025-01-01,Congo (Dem. Rep),CD,non-EU,0.0,1
+2025-01-01,Haiti,HT,non-EU,0.0,1
+2025-01-01,Comoros,KM,non-EU,0.0,1
+2025-01-01,Eswatini,SZ,non-EU,0.0,1
+2025-01-01,Mauritius,MU,non-EU,0.0,1
+2025-01-01,Mali,ML,non-EU,0.0,1
+2025-01-01,Moldova,MD,non-EU,0.0,1
+2025-01-01,Macao,MO,non-EU,0.0,1
+2025-01-01,Namibia,NA,non-EU,0.0,2
+2025-01-01,Somalia,SO,non-EU,0.0,1
+2025-01-01,St Lucia,LC,non-EU,0.0,1
+2025-01-01,Turkmenistan,TM,non-EU,0.0,1

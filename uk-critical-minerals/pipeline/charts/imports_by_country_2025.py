@@ -8,12 +8,13 @@ Decisions: imports only; calendar year 2025; real countries only (no confidentia
            minerals with positive imports, so a shared code counts for each of its minerals;
            partner_group (EU or non-EU) comes from the flow type; value in GBP million.
 Output:    data/processed/imports_by_country_2025.csv
-           (country_name, country_iso2, partner_group, value_gbp_m, minerals_supplied)
+           (date, country_name, country_iso2, partner_group, value_gbp_m, minerals_supplied), where date
+           is the year's first day
 
 Build it on its own from the project folder: python pipeline/build_charts.py imports_by_country_2025
 """
 
-from processing import unique_records
+from processing import single_period, unique_records
 
 CHART_ID = "imports_by_country_2025"
 SOURCE = "hmrc_ots"  # key in config/sources.toml
@@ -36,5 +37,6 @@ def build(records):
     table = value.merge(minerals, on="country_name", how="left")
     table["minerals_supplied"] = table["minerals_supplied"].fillna(0).astype(int)
     table["value_gbp_m"] = (table["Value"] / 1e6).round(2)
-    return (table[["country_name", "country_iso2", "partner_group", "value_gbp_m", "minerals_supplied"]]
+    table["date"] = single_period(records["month"])
+    return (table[["date", "country_name", "country_iso2", "partner_group", "value_gbp_m", "minerals_supplied"]]
             .sort_values("value_gbp_m", ascending=False))
