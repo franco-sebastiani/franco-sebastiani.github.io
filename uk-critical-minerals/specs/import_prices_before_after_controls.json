@@ -22,7 +22,14 @@
     "x": {
       "field": "median_price_change",
       "type": "quantitative",
-      "axis": {"title": "Median monthly % change since 2022", "titleColor": "#122B39", "grid": false}
+      "axis": {
+        "title": "Median monthly % change since 2022",
+        "titleColor": "#122B39",
+        "tickCount": 6,
+        "grid": true,
+        "gridColor": "#555555",
+        "gridOpacity": {"condition": {"test": "datum.value === 0", "value": 1}, "value": 0}
+      }
     },
     "y": {
       "field": "mineral_name",
