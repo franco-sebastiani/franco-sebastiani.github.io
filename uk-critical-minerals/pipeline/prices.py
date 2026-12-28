@@ -21,8 +21,7 @@ from processing import load_minerals
 BASE_YEAR = 2022
 NATURAL_GRAPHITE = 25          # HS chapter of natural graphite, the only graphite on the critical list
 PRECIOUS_METALS = 7110         # HS heading of platinum group metals, whose supplementary unit is grams
-CONTROLS = "Chinese export controls"
-NO_CONTROLS = "No Chinese export controls"
+CONTROLS, NO_CONTROLS = "Yes", "No"   # china_export_controls: is the mineral under Chinese export controls?
 
 
 def critical_imports(ots):
@@ -66,11 +65,12 @@ def price_index(records):
 
 
 def add_mineral_labels(table):
-    """Add mineral_name, controls_announced and the readable china_controls group to a table with `mineral`."""
+    """Add mineral_name, china_export_controls ("Yes" if the mineral is under Chinese export controls, "No" if not)
+    and china_controls_announced (the date they were announced) to a table with `mineral`."""
     minerals = load_minerals()
-    announced = {key: mineral.get("china_export_controls", "") for key, mineral in minerals.items()}
+    announced = {key: mineral.get("china_controls_announced", "") for key, mineral in minerals.items()}
     return table.assign(
         mineral_name=table["mineral"].map(lambda key: minerals[key]["name"]),
-        controls_announced=table["mineral"].map(announced),
-        china_controls=table["mineral"].map(lambda key: CONTROLS if announced[key] else NO_CONTROLS),
+        china_export_controls=table["mineral"].map(lambda key: CONTROLS if announced[key] else NO_CONTROLS),
+        china_controls_announced=table["mineral"].map(announced),
     )

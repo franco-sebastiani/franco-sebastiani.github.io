@@ -33,7 +33,7 @@ licence_url = "https://www.nationalarchives.gov.uk/doc/open-government-licence/v
 
 [china_controls]
 name = "China's export controls on critical minerals"
-access = "announcement dates from Global Trade Alert (October 2025) and S&P Global Commodity Insights (September 2026)"
+access = "announcement dates from the Ministry of Commerce and General Administration of Customs announcements, as recorded by Global Trade Alert"
 url = "https://globaltradealert.org/blog/a-short-history-of-chinese-export-controls-on-critical-raw-materials"
 licence = "Dates of public announcements; no data reused"
 licence_url = ""

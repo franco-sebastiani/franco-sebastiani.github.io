@@ -1,35 +1,35 @@
-date,mineral,mineral_name,change_pct,china_controls,controls_announced,value_gbp_m,tonnes
-2026-10-01,germanium,Germanium,1400.0,Chinese export controls,2023-07,4.4,0.8
-2026-10-01,indium,Indium,347.8,Chinese export controls,2025-02,0.34,0.6
-2026-10-01,hafnium,Hafnium,329.0,No Chinese export controls,,23.62,7.1
-2026-10-01,bismuth,Bismuth,300.6,Chinese export controls,2025-02,0.67,16.5
-2026-10-01,tungsten,Tungsten,183.7,Chinese export controls,2025-02,10.26,109.8
-2026-10-01,rare_earth_elements,Rare earth elements,164.7,Chinese export controls,2025-04,5.88,145.4
-2026-10-01,iridium,Iridium,126.9,No Chinese export controls,,12.11,0.1
-2026-10-01,ruthenium,Ruthenium,126.9,No Chinese export controls,,12.11,0.1
-2026-10-01,antimony,Antimony,123.3,Chinese export controls,2024-08,1.59,115.6
-2026-10-01,graphite,Graphite,110.0,Chinese export controls,2023-10,0.55,275.4
-2026-10-01,gallium,Gallium,109.3,Chinese export controls,2023-07,0.04,0.0
-2026-10-01,tantalum,Tantalum,82.2,No Chinese export controls,,15.23,45.9
-2026-10-01,borates,Borates,55.4,No Chinese export controls,,0.2,175.9
-2026-10-01,tin,Tin,41.5,No Chinese export controls,,9.43,335.0
-2026-10-01,platinum,Platinum,40.7,No Chinese export controls,,387.94,451.2
-2026-10-01,magnesite,Magnesite,39.8,No Chinese export controls,,2.24,6347.3
-2026-10-01,niobium,Niobium,22.9,No Chinese export controls,,2.33,69.6
-2026-10-01,zinc,Zinc,15.6,No Chinese export controls,,9.22,2791.1
-2026-10-01,aluminium,Aluminium,8.4,No Chinese export controls,,280.16,91251.0
-2026-10-01,cobalt,Cobalt,6.7,No Chinese export controls,,12.95,408.3
-2026-10-01,titanium,Titanium,4.6,No Chinese export controls,,56.16,11771.3
-2026-10-01,nickel,Nickel,0.9,No Chinese export controls,,128.86,9017.2
-2026-10-01,phosphorus,Phosphorus,0.3,No Chinese export controls,,21.43,20049.0
-2026-10-01,magnesium,Magnesium,-1.0,No Chinese export controls,,3.63,3766.1
-2026-10-01,helium,Helium,-7.1,No Chinese export controls,,8.03,206.6
-2026-10-01,iron,Iron,-10.4,No Chinese export controls,,141.55,412985.7
-2026-10-01,sodium,Sodium,-13.2,No Chinese export controls,,0.76,881.3
-2026-10-01,tellurium,Tellurium,-16.8,Chinese export controls,2025-02,0.0,0.0
-2026-10-01,vanadium,Vanadium,-23.3,No Chinese export controls,,0.77,35.4
-2026-10-01,silicon,Silicon,-33.3,No Chinese export controls,,26.79,8614.7
-2026-10-01,manganese,Manganese,-35.3,No Chinese export controls,,2.08,2348.3
-2026-10-01,rhodium,Rhodium,-52.5,No Chinese export controls,,88.54,0.5
-2026-10-01,lithium,Lithium,-57.8,No Chinese export controls,,1.18,81.8
-2026-10-01,rhenium,Rhenium,-63.4,No Chinese export controls,,0.07,0.2
+date,mineral,mineral_name,price_change,china_export_controls,china_controls_announced,value_gbp_m,net_mass_tonnes
+2026-10-01,germanium,Germanium,1400.0,Yes,2023-07-03,4.4,0.8
+2026-10-01,indium,Indium,347.8,Yes,2025-02-04,0.34,0.6
+2026-10-01,hafnium,Hafnium,329.0,No,,23.62,7.1
+2026-10-01,bismuth,Bismuth,300.6,Yes,2025-02-04,0.67,16.5
+2026-10-01,tungsten,Tungsten,183.7,Yes,2025-02-04,10.26,109.8
+2026-10-01,rare_earth_elements,Rare earth elements,164.7,Yes,2025-04-04,5.88,145.4
+2026-10-01,iridium,Iridium,126.9,No,,12.11,0.1
+2026-10-01,ruthenium,Ruthenium,126.9,No,,12.11,0.1
+2026-10-01,antimony,Antimony,123.3,Yes,2024-08-15,1.59,115.6
+2026-10-01,graphite,Graphite,110.0,Yes,2023-10-20,0.55,275.4
+2026-10-01,gallium,Gallium,109.3,Yes,2023-07-03,0.04,0.0
+2026-10-01,tantalum,Tantalum,82.2,No,,15.23,45.9
+2026-10-01,borates,Borates,55.4,No,,0.2,175.9
+2026-10-01,tin,Tin,41.5,No,,9.43,335.0
+2026-10-01,platinum,Platinum,40.7,No,,387.94,451.2
+2026-10-01,magnesite,Magnesite,39.8,No,,2.24,6347.3
+2026-10-01,niobium,Niobium,22.9,No,,2.33,69.6
+2026-10-01,zinc,Zinc,15.6,No,,9.22,2791.1
+2026-10-01,aluminium,Aluminium,8.4,No,,280.16,91251.0
+2026-10-01,cobalt,Cobalt,6.7,No,,12.95,408.3
+2026-10-01,titanium,Titanium,4.6,No,,56.16,11771.3
+2026-10-01,nickel,Nickel,0.9,No,,128.86,9017.2
+2026-10-01,phosphorus,Phosphorus,0.3,No,,21.43,20049.0
+2026-10-01,magnesium,Magnesium,-1.0,No,,3.63,3766.1
+2026-10-01,helium,Helium,-7.1,No,,8.03,206.6
+2026-10-01,iron,Iron,-10.4,No,,141.55,412985.7
+2026-10-01,sodium,Sodium,-13.2,No,,0.76,881.3
+2026-10-01,tellurium,Tellurium,-16.8,Yes,2025-02-04,0.0,0.0
+2026-10-01,vanadium,Vanadium,-23.3,No,,0.77,35.4
+2026-10-01,silicon,Silicon,-33.3,No,,26.79,8614.7
+2026-10-01,manganese,Manganese,-35.3,No,,2.08,2348.3
+2026-10-01,rhodium,Rhodium,-52.5,No,,88.54,0.5
+2026-10-01,lithium,Lithium,-57.8,No,,1.18,81.8
+2026-10-01,rhenium,Rhenium,-63.4,No,,0.07,0.2

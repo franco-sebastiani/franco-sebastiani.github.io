@@ -53,8 +53,10 @@ follow ISO 8601 (`YYYY-MM-DD`) and mark the first day of the period a row covers
 quarter or half-year by the 1st of its first month, and a year by 1 January. A table that covers a single period (the
 imports of 2025, the industries in 2024) has the same date on every row, so the file states its own period. The rule
 lives in `period_start()` and `single_period()` in `pipeline/processing.py`, which every chart script uses for its
-dates. The only other ISO form is the manifest's `coverage`, a span written `first/last`. Where a chart draws a point
-within its period, such as the middle of the month, is set in the chart's spec, not in the data.
+dates. Other date columns hold an exact day in the same form, such as `china_controls_announced`, the day China
+announced export controls on a mineral. The only other ISO form is the manifest's `coverage`, a span written
+`first/last`. Where a chart draws a point within its period, such as the middle of the month, is set in the chart's
+spec, not in the data.
 
 ## Suppressed data
 
@@ -136,10 +138,12 @@ whose `PERIOD` setting can group the months into quarters or half-years) is kept
   these minerals the latest month can rest on a few kilograms.
 - **Unit values, not market prices.** The index reflects what UK importers paid per kg, which also depends on
   quality and on the mix of products within each code.
-- **Export controls.** The nine critical minerals China has put under export control, and the month each control
-  was announced, are recorded in `config/minerals.toml`, from Global Trade Alert and S&P Global Commodity
-  Insights. A price rise after a control is consistent with its effect but does not prove it, since world prices
-  move for many reasons.
+- **Export controls.** The nine critical minerals China has put under export control, and the day each control was
+  announced, are recorded in `config/minerals.toml` (`china_controls_announced`), from the announcements of China's
+  Ministry of Commerce and General Administration of Customs as recorded by Global Trade Alert. The controls
+  announced in 2023 and 2024 came into force later (gallium and germanium on 1 August 2023, graphite on 1 December
+  2023, antimony on 15 September 2024); those of 2025 took effect on the day. A price rise after a control is
+  consistent with its effect but does not prove it, since world prices move for many reasons.
 - **Checked against USGS prices.** Notebook 06 compares each mineral's change from 2022 to 2025 with the annual
   price the USGS Mineral Commodity Summaries publish, for the 31 critical minerals USGS prices (none for helium,
   magnesite or sodium). The changes correlate at about 0.8 (in logs), and in both sources the minerals under Chinese

@@ -69,7 +69,7 @@
   },
   "sources": {
     "china_controls": {
-      "access": "announcement dates from Global Trade Alert (October 2025) and S&P Global Commodity Insights (September 2026)",
+      "access": "announcement dates from the Ministry of Commerce and General Administration of Customs announcements, as recorded by Global Trade Alert",
       "licence": "Dates of public announcements; no data reused",
       "licence_url": "",
       "name": "China's export controls on critical minerals",
