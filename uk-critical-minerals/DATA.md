@@ -113,10 +113,13 @@ ONS Annual Business Survey, for the latest year published (2024, in the May 2026
 
 The price index follows what UK importers paid for each of the 34 critical minerals, month by month, with 2022 =
 100. Its selection and method live in one place, `pipeline/prices.py`, which both price chart scripts and notebook
-06 use. The price chart (`import_price_change_critical_minerals`) shows each mineral's change from its 2022 average
-price to the latest month. A mineral with no imports in the latest month takes its own latest month with imports,
-and the table's `date` says which month each row compares. The monthly index table (`import_prices_critical_minerals`,
-whose `PERIOD` setting can group the months into quarters or half-years) is kept for now but no longer drawn.
+06 use. The price chart draws `import_prices_critical_minerals` as one box plot per mineral: each mineral's monthly
+change from its 2022 average price (`price_change`, in percent), every month since 2022, so a box spans the months
+before and after the export controls. The table's `PERIOD` setting can group the months into quarters or
+half-years. Vega-Lite drops a median sort for box plots, so each row also carries its mineral's median
+(`median_price_change`), which the spec sorts by. The latest-month table (`import_price_change_critical_minerals`)
+is kept for now but no longer drawn; there, a mineral with no imports in the latest month takes its own latest
+month with imports, and the table's `date` says which month each row compares.
 
 - **Fixed 2022 weights.** Each CN8 code's price per kg (value divided by quantity) is compared with its own 2022
   price, and a mineral's index weights these comparisons by each code's share of the mineral's 2022 import value.
