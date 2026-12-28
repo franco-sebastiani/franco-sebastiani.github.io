@@ -10,6 +10,16 @@
         "china_controls"
       ]
     },
+    "import_prices_before_after_controls": {
+      "coverage": "2022-01/2026-10",
+      "data": "uk-critical-minerals/data/processed/import_prices_before_after_controls.csv",
+      "live": false,
+      "retrieved": "2026-12-23",
+      "sources": [
+        "hmrc_ots",
+        "china_controls"
+      ]
+    },
     "import_prices_benchmark": {
       "coverage": "2022-01/2026-10",
       "data": "uk-critical-minerals/data/processed/import_prices_benchmark.csv",

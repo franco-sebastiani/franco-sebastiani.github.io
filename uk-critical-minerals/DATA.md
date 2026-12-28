@@ -112,16 +112,17 @@ ONS Annual Business Survey, for the latest year published (2024, in the May 2026
 ## Import prices
 
 The price index follows what UK importers paid for each of the 34 critical minerals, month by month, with 2022 =
-100. Its selection and method live in one place, `pipeline/prices.py`, which both price chart scripts and notebook
-06 use. The price chart draws `import_prices_critical_minerals` as box plots: each mineral's monthly change from
-its 2022 average price (`price_change`, in percent), every month since 2022. A mineral under Chinese export
-controls gets two boxes, its months before and after the controls (`china_controls_period`), so the two periods
-are not blended; a month counts as after only if it starts on or after the announcement day, so the month of the
-announcement counts as before. The table's `PERIOD` setting can group the months into quarters or
-half-years. Vega-Lite drops a median sort for box plots, so each row also carries its mineral's median
-(`median_price_change`), which the spec sorts by. The latest-month table (`import_price_change_critical_minerals`)
-is kept for now but no longer drawn; there, a mineral with no imports in the latest month takes its own latest
-month with imports, and the table's `date` says which month each row compares.
+100. Its selection and method live in one place, `pipeline/prices.py`, which the price chart scripts and notebook
+06 use. The price chart draws `import_prices_before_after_controls` as a dumbbell chart: for each mineral under
+Chinese export controls, the median of its monthly changes from its 2022 average before and after the controls
+(`china_controls_period`), joined by a line; for each mineral without controls, the median of all its months since
+2022. A month counts as after only if it starts on or after the announcement day, so the month of the announcement
+counts as before. Medians show the typical month and leave out volatility, which the monthly table
+(`import_prices_critical_minerals`, every month, kept for now but no longer drawn) still holds. That table's
+`PERIOD` setting can group the months into quarters or half-years, and it carries each mineral's median
+(`median_price_change`) because Vega-Lite drops a median sort for box plots. The latest-month table
+(`import_price_change_critical_minerals`) is also kept but not drawn; there, a mineral with no imports in the latest
+month takes its own latest month with imports, and the table's `date` says which month each row compares.
 
 - **Fixed 2022 weights.** Each CN8 code's price per kg (value divided by quantity) is compared with its own 2022
   price, and a mineral's index weights these comparisons by each code's share of the mineral's 2022 import value.

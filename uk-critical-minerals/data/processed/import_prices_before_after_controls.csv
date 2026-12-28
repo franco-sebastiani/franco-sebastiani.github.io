@@ -1,0 +1,44 @@
+date,mineral,mineral_name,china_export_controls,china_controls_announced,china_controls_period,median_price_change,months
+2022-01-01,aluminium,Aluminium,No,,No controls,-1.8,58
+2022-01-01,antimony,Antimony,Yes,2024-08-15,Before controls,19.3,32
+2024-09-01,antimony,Antimony,Yes,2024-08-15,After controls,195.5,26
+2022-01-01,bismuth,Bismuth,Yes,2025-02-04,Before controls,35.9,38
+2025-03-01,bismuth,Bismuth,Yes,2025-02-04,After controls,309.2,20
+2022-01-01,borates,Borates,No,,No controls,23.2,58
+2022-01-01,cobalt,Cobalt,No,,No controls,-21.8,58
+2022-01-01,gallium,Gallium,Yes,2023-07-03,Before controls,-42.6,12
+2023-08-01,gallium,Gallium,Yes,2023-07-03,After controls,11.8,34
+2022-01-01,germanium,Germanium,Yes,2023-07-03,Before controls,109.4,19
+2023-08-01,germanium,Germanium,Yes,2023-07-03,After controls,453.6,39
+2022-01-01,graphite,Graphite,Yes,2023-10-20,Before controls,30.4,22
+2023-11-01,graphite,Graphite,Yes,2023-10-20,After controls,19.0,36
+2022-01-01,hafnium,Hafnium,No,,No controls,110.6,58
+2022-01-01,helium,Helium,No,,No controls,-5.3,58
+2022-01-01,indium,Indium,Yes,2025-02-04,Before controls,55.3,38
+2025-03-01,indium,Indium,Yes,2025-02-04,After controls,111.3,20
+2022-01-01,iridium,Iridium,No,,No controls,15.6,58
+2022-01-01,iron,Iron,No,,No controls,1.6,58
+2022-01-01,lithium,Lithium,No,,No controls,-58.0,58
+2022-01-01,magnesite,Magnesite,No,,No controls,16.4,58
+2022-01-01,magnesium,Magnesium,No,,No controls,-13.2,58
+2022-01-01,manganese,Manganese,No,,No controls,-35.2,58
+2022-01-01,nickel,Nickel,No,,No controls,-2.0,58
+2022-01-01,niobium,Niobium,No,,No controls,24.2,58
+2022-01-01,phosphorus,Phosphorus,No,,No controls,-12.2,58
+2022-01-01,platinum,Platinum,No,,No controls,-2.8,58
+2022-01-01,rare_earth_elements,Rare earth elements,Yes,2025-04-04,Before controls,48.0,40
+2025-05-01,rare_earth_elements,Rare earth elements,Yes,2025-04-04,After controls,227.8,18
+2022-02-01,rhenium,Rhenium,No,,No controls,-13.2,54
+2022-01-01,rhodium,Rhodium,No,,No controls,-54.3,58
+2022-01-01,ruthenium,Ruthenium,No,,No controls,15.6,58
+2022-01-01,silicon,Silicon,No,,No controls,-24.3,58
+2022-01-01,sodium,Sodium,No,,No controls,-29.3,58
+2022-01-01,tantalum,Tantalum,No,,No controls,115.8,58
+2022-01-01,tellurium,Tellurium,Yes,2025-02-04,Before controls,-51.5,37
+2025-04-01,tellurium,Tellurium,Yes,2025-02-04,After controls,40.3,11
+2022-01-01,tin,Tin,No,,No controls,-11.7,58
+2022-01-01,titanium,Titanium,No,,No controls,2.0,58
+2022-01-01,tungsten,Tungsten,Yes,2025-02-04,Before controls,4.2,38
+2025-03-01,tungsten,Tungsten,Yes,2025-02-04,After controls,59.6,20
+2022-01-01,vanadium,Vanadium,No,,No controls,-7.1,58
+2022-01-01,zinc,Zinc,No,,No controls,-4.4,58
