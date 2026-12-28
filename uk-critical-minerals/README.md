@@ -12,7 +12,7 @@ https://franco-sebastiani.github.io/project.html.
 | `config/minerals.toml` | The 38 UK critical and growth minerals with their HS (CN8) codes, and the month China announced export controls on nine of them |
 | `config/sources.toml` | The project's data sources (name, link and licence), for the line under each chart |
 | `config/sectors.toml` | UK industries that depend on critical minerals, with their SIC 2007 codes and three key minerals each |
-| `pipeline/` | Scripts that retrieve and prepare the data, with one script per chart in `pipeline/charts/` |
+| `pipeline/` | Scripts that retrieve and prepare the data; shared modules (`processing.py` for loaders and shared rules, `prices.py` for the import price index); and one script per chart in `pipeline/charts/` |
 | `data/raw/` | Raw data as retrieved (kept local, not committed) and the retrieval log |
 | `data/interim/` | One labelled table per source (HMRC trade records, the ONS industry table), each with the retrievals behind it (kept local, not committed) |
 | `data/processed/` | The chart tables the project page loads, and `manifest.json` with each chart's sources, coverage and retrieval date |

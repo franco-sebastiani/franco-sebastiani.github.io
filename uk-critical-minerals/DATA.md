@@ -109,9 +109,12 @@ ONS Annual Business Survey, for the latest year published (2024, in the May 2026
 
 ## Import prices
 
-The price chart follows what UK importers paid for each of the 34 critical minerals, by month, as an index with
-2022 = 100. It is built by `pipeline/charts/import_prices_critical_minerals.py`, whose `PERIOD` setting groups the
-months into quarters or half-years instead.
+The price index follows what UK importers paid for each of the 34 critical minerals, month by month, with 2022 =
+100. Its selection and method live in one place, `pipeline/prices.py`, which both price chart scripts and notebook
+06 use. The price chart (`import_price_change_critical_minerals`) shows each mineral's change from its 2022 average
+price to the latest month. A mineral with no imports in the latest month takes its own latest month with imports,
+and the table's `date` says which month each row compares. The monthly index table (`import_prices_critical_minerals`,
+whose `PERIOD` setting can group the months into quarters or half-years) is kept for now but no longer drawn.
 
 - **Fixed 2022 weights.** Each CN8 code's price per kg (value divided by quantity) is compared with its own 2022
   price, and a mineral's index weights these comparisons by each code's share of the mineral's 2022 import value.
@@ -129,7 +132,8 @@ months into quarters or half-years instead.
   about 1% of mineral-months). Each period's `date` is its first day, as in every chart table.
 - **Small volumes are noisy.** Gallium, tellurium and rhenium arrive at around a tonne a year or less, and
   germanium, iridium, ruthenium and rhodium at a few tonnes, so their indices move with individual shipments.
-  Iridium and ruthenium share their codes, so their indices are identical.
+  Iridium and ruthenium share their codes, so their indices are identical. A single month is noisier still, and for
+  these minerals the latest month can rest on a few kilograms.
 - **Unit values, not market prices.** The index reflects what UK importers paid per kg, which also depends on
   quality and on the mix of products within each code.
 - **Export controls.** The nine critical minerals China has put under export control, and the month each control

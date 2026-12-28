@@ -1,5 +1,15 @@
 {
   "charts": {
+    "import_price_change_critical_minerals": {
+      "coverage": "2022-01/2026-10",
+      "data": "uk-critical-minerals/data/processed/import_price_change_critical_minerals.csv",
+      "live": false,
+      "retrieved": "2026-12-23",
+      "sources": [
+        "hmrc_ots",
+        "china_controls"
+      ]
+    },
     "import_prices_critical_minerals": {
       "coverage": "2022-01/2026-10",
       "data": "uk-critical-minerals/data/processed/import_prices_critical_minerals.csv",
