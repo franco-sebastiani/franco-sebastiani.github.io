@@ -39,6 +39,8 @@ https://franco-sebastiani.github.io/project.html.
   `config/minerals.toml`.
 - **USGS Mineral Commodity Summaries** (2026 data release), downloaded from ScienceBase, for annual market prices
   that check the import price index (notebook 06). Public domain (CC0 1.0).
+- **ONS price indices**, monthly series downloaded from the ONS website, for the price chart's benchmark: the prices
+  of imported materials and fuels bought by UK manufacturers (GD74). Open Government Licence v3.0.
 
 Methodological choices, such as why trade data starts in January 2022, are documented in [DATA.md](DATA.md).
 

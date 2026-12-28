@@ -10,6 +10,15 @@
         "china_controls"
       ]
     },
+    "import_prices_benchmark": {
+      "coverage": "2022-01/2026-10",
+      "data": "uk-critical-minerals/data/processed/import_prices_benchmark.csv",
+      "live": false,
+      "retrieved": "2026-12-28",
+      "sources": [
+        "ons_prices"
+      ]
+    },
     "import_prices_critical_minerals": {
       "coverage": "2022-01/2026-10",
       "data": "uk-critical-minerals/data/processed/import_prices_critical_minerals.csv",
@@ -95,6 +104,13 @@
       "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "name": "ONS Annual Business Survey",
       "url": "https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/datasets/uknonfinancialbusinesseconomyannualbusinesssurveysectionsas"
+    },
+    "ons_prices": {
+      "access": "monthly series through the JSON version of each series page; the price chart's benchmark is GD74, imported materials and fuels purchased by UK manufacturing",
+      "licence": "Open Government Licence v3.0",
+      "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "name": "ONS price indices",
+      "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/gd74/ppi"
     },
     "usgs_mcs": {
       "access": "2026 data release, CSV download through the ScienceBase item API",

@@ -20,12 +20,15 @@ INTERIM_FILE = INTERIM_DIR / "ots_minerals.parquet"
 PROVENANCE_FILE = INTERIM_DIR / "ots_minerals_provenance.json"
 ABS_FILE = INTERIM_DIR / "ons_abs.parquet"
 ABS_PROVENANCE_FILE = INTERIM_DIR / "ons_abs_provenance.json"
+ONS_PRICES_FILE = INTERIM_DIR / "ons_prices.parquet"
+ONS_PRICES_PROVENANCE_FILE = INTERIM_DIR / "ons_prices_provenance.json"
 USGS_FILE = RAW_DIR / "usgs_mcs2026.csv"   # saved by fetch_usgs_mcs.py
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 MANIFEST_FILE = PROCESSED_DIR / "manifest.json"
 
 # The provenance file build_interim.py writes beside each source's interim table
-PROVENANCE = {"hmrc_ots": PROVENANCE_FILE, "ons_abs": ABS_PROVENANCE_FILE}
+PROVENANCE = {"hmrc_ots": PROVENANCE_FILE, "ons_abs": ABS_PROVENANCE_FILE,
+              "ons_prices": ONS_PRICES_PROVENANCE_FILE}
 
 # The original HMRC fields that identify one trade record
 RECORD_COLUMNS = ["MonthId", "FlowTypeId", "SuppressionIndex", "CommodityId", "CommoditySitcId",
@@ -66,6 +69,11 @@ def load_abs(columns=None):
     return pd.read_parquet(ABS_FILE, columns=columns)
 
 
+def load_ons_prices(columns=None):
+    """Load the interim table of ONS price index series (data/interim/), one row per series and month."""
+    return pd.read_parquet(ONS_PRICES_FILE, columns=columns)
+
+
 def load_usgs():
     """Load the USGS Mineral Commodity Summaries data file from data/raw/, one row per published figure.
 
@@ -81,7 +89,7 @@ def load_usgs():
 
 def load_dataset(source):
     """The interim table for a data source, as chart scripts receive it in select()."""
-    loaders = {"hmrc_ots": load_interim, "ons_abs": load_abs}
+    loaders = {"hmrc_ots": load_interim, "ons_abs": load_abs, "ons_prices": load_ons_prices}
     if source not in loaders:
         raise ValueError(f"no interim table for source {source!r}")
     return loaders[source]()

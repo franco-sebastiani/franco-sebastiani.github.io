@@ -155,3 +155,11 @@ month with imports, and the table's `date` says which month each row compares.
   in 2025, they are not what the UK paid, and some are US prices. The notebook lists where the two differ and why.
 - **The USGS file.** It is saved as published, in Windows-1252 encoding. Its figures include codes (W withheld,
   NA not available) and ranges, which `load_usgs()` in `pipeline/processing.py` turns into missing values.
+- **Benchmark.** The vertical line on the price chart (`import_prices_benchmark`) is the typical change in the
+  prices of all imported materials and fuels bought by UK manufacturers, ONS series GD74: the median of its monthly
+  changes from its 2022 average, over the same months as the minerals. It is the closest official match to the
+  minerals' import prices (in pounds, at the border), but it includes fuels, whose prices spiked in 2022, the base
+  year, so against 2022 it shows smaller rises than consumer prices do. ONS paused its producer price publications
+  after the January 2025 figures, and since resuming publishes the series in its PPI dataset, with revisions
+  mostly to 2022 and 2023; an older copy in dataset MM22 stops at January 2025. Consumer prices (CPI, D7BT) and all
+  materials and fuels purchased (GHIP) are fetched too but not drawn.

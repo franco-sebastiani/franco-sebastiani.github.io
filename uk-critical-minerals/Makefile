@@ -11,13 +11,13 @@ PYTHON ?= .venv/bin/python
 # goes through a pipe, as it does when run.sh copies it into output.txt.
 export PYTHONUNBUFFERED := 1
 
-.PHONY: help setup data fetch build lookups ots abs usgs interim charts live
+.PHONY: help setup data fetch build lookups ots abs usgs prices interim charts live
 .NOTPARALLEL:
 
 help:
 	@echo "make setup     create the virtual environment (.venv) and install the pinned packages"
 	@echo "make data      fetch everything from HMRC, the ONS and USGS, then build (a full pull takes a while)"
-	@echo "make fetch     fetch the HMRC lookups and trade data, the ONS industry table and the USGS prices into data/raw/"
+	@echo "make fetch     fetch the HMRC lookups and trade data, the ONS industry table, the USGS prices and the ONS price indices into data/raw/"
 	@echo "make build     rebuild the interim table, chart tables, manifest and live specs from data/raw/"
 	@echo ""
 	@echo "One stage at a time, in pipeline order:"
@@ -25,6 +25,7 @@ help:
 	@echo "make ots       pipeline/fetch_ots.py"
 	@echo "make abs       pipeline/fetch_ons_abs.py"
 	@echo "make usgs      pipeline/fetch_usgs_mcs.py"
+	@echo "make prices    pipeline/fetch_ons_prices.py"
 	@echo "make interim   pipeline/build_interim.py"
 	@echo "make charts    pipeline/build_charts.py (every chart; to build one, run the script with its chart ID)"
 	@echo "make live      pipeline/update_live_specs.py"
@@ -35,7 +36,7 @@ setup:
 
 data: fetch build
 
-fetch: lookups ots abs usgs
+fetch: lookups ots abs usgs prices
 
 build: interim charts live
 
@@ -50,6 +51,9 @@ abs:
 
 usgs:
 	$(PYTHON) pipeline/fetch_usgs_mcs.py
+
+prices:
+	$(PYTHON) pipeline/fetch_ons_prices.py
 
 interim:
 	$(PYTHON) pipeline/build_interim.py
