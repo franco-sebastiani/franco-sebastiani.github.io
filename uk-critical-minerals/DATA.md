@@ -109,6 +109,25 @@ ONS Annual Business Survey, for the latest year published (2024, in the May 2026
   differs from national accounts GVA and from figures published by industry associations, which define their
   sectors differently.
 
+### Working notes: the six sectors and the Industrial Strategy (to tidy)
+
+- The six sectors and their three key minerals each come from the Critical Minerals Task and Finish Group
+  report (December 2023) and the government's response (March 2024), the only published source that pairs
+  sectors with specific critical minerals. They are not taken from Vision 2035.
+- Vision 2035 links critical mineral demand to the Industrial Strategy's growth sectors, "including Advanced
+  Manufacturing, Clean Energy Industries, Digital and Technologies, Defence and Life Sciences" (p. 6).
+- Our mapping of the six to those sectors: automotive, aerospace and chemicals to Advanced Manufacturing;
+  electronics to Digital and Technologies; defence to Defence; medical technologies to Life Sciences; energy to
+  Clean Energy Industries.
+- Caveat: the energy figure is ONS electricity supply (SIC 35.1: generation, transmission, distribution and
+  trade), a stand-in. Clean Energy Industries centres on making and deploying clean energy technologies.
+- The technical annex maps the 23 growth minerals to Industrial Strategy sectors in Annex 4, Table 2 (sector
+  abbreviations such as AM, DT, CE, LS and EV within each mineral's calculation method). It covers growth minerals
+  only, so critical minerals outside that list, such as bismuth, indium, tellurium, zinc and iron, are not mapped,
+  and it excludes Defence demand, which it says is partly captured within Advanced Manufacturing. It serves as a
+  cross-check on the Task and Finish Group pairings: gallium and germanium, for example, sit under Digital and
+  Technologies, matching the electronics pairing.
+
 ## The 60% test
 
 The strategy's diversification target is that no more than 60% of the UK's annual demand for any critical mineral
@@ -188,8 +207,9 @@ month takes its own latest month with imports, and the table's `date` says which
   in 2025, they are not what the UK paid, and some are US prices. The notebook lists where the two differ and why.
 - **The USGS file.** It is saved as published, in Windows-1252 encoding. Its figures include codes (W withheld,
   NA not available) and ranges, which `load_usgs()` in `pipeline/processing.py` turns into missing values.
-- **Benchmark.** The vertical line on the price chart (`import_prices_benchmark`) is the typical change in the
-  prices of all imported materials and fuels bought by UK manufacturers, ONS series GD74: the median of its monthly
+- **Benchmark.** `import_prices_benchmark` holds the typical change in the prices of all imported materials and
+  fuels bought by UK manufacturers, ONS series GD74, kept for the figures in the text (the chart does not draw it):
+  the median of its monthly
   changes from its 2022 average, over the same months as the minerals. It is the closest official match to the
   minerals' import prices (in pounds, at the border), but it includes fuels, whose prices spiked in 2022, the base
   year, so against 2022 it shows smaller rises than consumer prices do. ONS paused its producer price publications
