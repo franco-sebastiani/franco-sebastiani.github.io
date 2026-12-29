@@ -2,10 +2,10 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
     "anchor": "start",
-    "text": "UK's largest supplier share per critical mineral",
+    "text": "UK critical mineral country suppliers",
     "color": "#000000",
     "fontSize": 14,
-    "subtitle": ["Total imports supply of the last 3 years", "Source: HMRC Overseas Trade Statistics"],
+    "subtitle": ["Imports supply of the last 3 years", "Source: HMRC Overseas Trade Statistics"],
     "subtitleFontSize": 12,
     "subtitleColor": "#00000099"
   },
@@ -19,23 +19,25 @@
   {"calculate": "datum.shares ? toNumber(datum.shares[mineral]) : 0", "as": "share"}
   ],
   "hconcat": [
-    {"width": 560,
+    {"title": {"text": "World", "anchor": "middle", "fontSize": 12}, "width": 560,
     "height": 300,
     "projection": {"type": "naturalEarth1"},
     "mark": {"type": "geoshape"},
     "encoding": {"color": {"condition": {"test": "datum.share === 0", "value": "#eeeeee"},
           "field": "share",
           "type": "quantitative",
-          "legend": {"title": "..."},
+          "legend": {"title": "% Share"},
           "scale": {"domain": [0, 60, 60.05, 100],
           "range": ["#c6dbef", "#08306b", "#cb181d", "#cb181d"]}},"tooltip": [{"field": "shares.country_name", "title": "Country"}, {"field": "share", "title": "Share of UK imports (%)"}]
           }},
-          {"width": 260, "height": 300, "projection": {"type": "mercator", "center": [8, 50], "scale": 500, "translate": [130, 150]},
+          {"title": {"text": "Europe, zoomed in", "anchor": "middle", "fontSize": 12}, "view": {"stroke": "#cccccc", "strokeOpacity": 1}, "width": 260, "height": 300, "projection": {"type": "mercator", "center": [9, 51], "scale": 300, "translate": [130, 150]},
           "mark": {"type": "geoshape"},
           "encoding": {"color": {"condition": {"test": "datum.share === 0", "value": "#eeeeee"},
-          "field": "share", "type": "quantitative", "legend": {"title": "..."},
+          "field": "share", "type": "quantitative", "legend": {"title": "% Share"},
           "scale": {"domain": [0, 60, 60.05, 100], "range": ["#c6dbef", "#08306b", "#cb181d", "#cb181d"]}},
-  "tooltip": [{"field": "shares.country_name", "title": "Country"}, {"field": "share", "title": "Share of UK imports (%)"}]
-  }}],
+          "tooltip": [{"field": "shares.country_name", "title": "Country"}, {"field": "share", "title": "Share of UK imports (%)"}]
+        }
+      }
+    ],
   "config": {"view": {"fill": "#ffffff", "strokeOpacity": 0}}
 }
