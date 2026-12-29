@@ -1,0 +1,19 @@
+date,sector,agva_gbp_bn,mineral,mineral_name,top_supplier,top_supplier_share,china_export_controls
+2023-01-01,Energy,33.2,borates,Borates,Turkey,50.6,No
+2023-01-01,Energy,33.2,rare_earth_elements,Rare earth elements,China,47.0,Yes
+2023-01-01,Energy,33.2,zinc,Zinc,Norway,20.8,No
+2023-01-01,Automotive,13.3,gallium,Gallium,Netherlands,30.4,Yes
+2023-01-01,Automotive,13.3,graphite,Graphite,China,22.6,Yes
+2023-01-01,Automotive,13.3,lithium,Lithium,Belgium,66.4,No
+2023-01-01,Chemicals,10.9,cobalt,Cobalt,Netherlands,24.9,No
+2023-01-01,Chemicals,10.9,graphite,Graphite,China,22.6,Yes
+2023-01-01,Chemicals,10.9,silicon,Silicon,United States,15.5,No
+2023-01-01,Aerospace and defence,10.3,cobalt,Cobalt,Netherlands,24.9,No
+2023-01-01,Aerospace and defence,10.3,gallium,Gallium,Netherlands,30.4,Yes
+2023-01-01,Electronics,10.3,gallium,Gallium,Netherlands,30.4,Yes
+2023-01-01,Electronics,10.3,germanium,Germanium,Germany,42.6,Yes
+2023-01-01,Electronics,10.3,silicon,Silicon,United States,15.5,No
+2023-01-01,Aerospace and defence,10.3,tantalum,Tantalum,China,36.3,No
+2023-01-01,Medical technologies,3.7,cobalt,Cobalt,Netherlands,24.9,No
+2023-01-01,Medical technologies,3.7,silicon,Silicon,United States,15.5,No
+2023-01-01,Medical technologies,3.7,tungsten,Tungsten,China,31.9,Yes

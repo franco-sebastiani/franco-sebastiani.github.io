@@ -66,6 +66,28 @@
         "hmrc_ots"
       ]
     },
+    "sector_mineral_exposure": {
+      "coverage": "2023-01/2025-12",
+      "data": "uk-critical-minerals/data/processed/sector_mineral_exposure.csv",
+      "live": false,
+      "retrieved": "2026-12-23",
+      "sources": [
+        "hmrc_ots",
+        "ons_abs",
+        "dbt_tfg"
+      ]
+    },
+    "sector_value_and_mineral_imports": {
+      "coverage": "2024",
+      "data": "uk-critical-minerals/data/processed/sector_value_and_mineral_imports.csv",
+      "live": false,
+      "retrieved": "2026-12-24",
+      "sources": [
+        "ons_abs",
+        "hmrc_ots",
+        "dbt_tfg"
+      ]
+    },
     "sector_value_critical_minerals": {
       "coverage": "2024",
       "data": "uk-critical-minerals/data/processed/sector_value_critical_minerals.csv",

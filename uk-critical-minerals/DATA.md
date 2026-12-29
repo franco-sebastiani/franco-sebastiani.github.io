@@ -96,7 +96,11 @@ Sources: HMRC, [Suppressions policy](https://www.uktradeinfo.com/trade-data/supp
 ## Industries that depend on critical minerals
 
 The sector chart measures the six sectors in `config/sectors.toml` by approximate gross value added (aGVA) from the
-ONS Annual Business Survey, for the latest year published (2024, in the May 2026 release).
+ONS Annual Business Survey, for 2024 (in the May 2026 release). The year is pinned: 2024 is the starting year of the
+strategy's demand estimates (technical annex, Annex 2, Table 1), and the chart is a snapshot of the industries at the
+strategy's starting point, so later years do not replace it when ONS publishes them. ONS can still revise 2024 figures
+in later editions, and it decides confidentiality edition by edition, so which industries are withheld (below) can
+change after a new download.
 
 - **SIC codes are a stand-in.** Defence and energy technologies have no SIC codes of their own, so the closest codes
   represent them (the notes in `config/sectors.toml` give each choice). Energy uses electric power generation,
@@ -108,6 +112,15 @@ ONS Annual Business Survey, for the latest year published (2024, in the May 2026
 - **aGVA is an approximation.** It comes from a business survey covering the non-financial business economy, so it
   differs from national accounts GVA and from figures published by industry associations, which define their
   sectors differently.
+- **Shared calculation.** The industries' figures come from `pipeline/sectors.py`, which every industry chart
+  script uses, so the three industry tables always agree.
+- **The exposure matrix (draft).** `sector_mineral_exposure` pairs each industry with its three key minerals (18
+  pairs, 11 distinct minerals) and gives each mineral's largest supplier and share of UK imports over the latest
+  three complete years, as in the 60% chart, with the industry's 2024 aGVA for the stakes.
+- **The leverage comparison (draft).** `sector_value_and_mineral_imports` adds one row to the six industries: UK
+  imports of all 34 critical minerals in 2024, by value (£10.7bn). Value added and the value of goods are
+  different measures, and the imports also serve other users, such as steelmaking, so the comparison shows scale,
+  not a link from inputs to outputs.
 
 ### Working notes: the six sectors and the Industrial Strategy (to tidy)
 
