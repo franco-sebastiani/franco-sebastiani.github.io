@@ -51,10 +51,9 @@
         <p>
             Placeholder text for the first chart. [THIS IS A PLACEHOLDER TEXT, WILL REPLACE WITH ACTUAL CONTENT LATER]
         </p>
-
         <div id="price-chart"></div>
         <script>
-        vegaEmbed("#price-chart", "/uk-critical-minerals/specs/import_prices_before_after_controls.json");
+            vegaEmbed("#price-chart", "/uk-critical-minerals/specs/import_prices_before_after_controls.json");
         </script>
 
         <p>
@@ -62,7 +61,15 @@
         </p>
         <div id="supplier-share-chart"></div>
         <script>
-        vegaEmbed("#supplier-share-chart", "/uk-critical-minerals/specs/top_supplier_share_3_years.json");
+            vegaEmbed("#supplier-share-chart", "/uk-critical-minerals/specs/top_supplier_share_3_years.json");
+        </script>
+
+        <p>
+            Placeholder text for the third chart. [THIS IS A PLACEHOLDER TEXT, WILL REPLACE WITH ACTUAL CONTENT LATER]
+        </p>
+        <div id="supplier-map" style="aspect-ratio: 2 / 1;"></div>
+        <script>
+            vegaEmbed("#supplier-map", "/uk-critical-minerals/specs/supplier_shares_3_years.json");
         </script>
     </body>
 </html>
