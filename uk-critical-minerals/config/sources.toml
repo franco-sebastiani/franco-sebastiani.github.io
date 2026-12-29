@@ -51,3 +51,10 @@ access = "monthly series through the JSON version of each series page; the price
 url = "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/gd74/ppi"
 licence = "Open Government Licence v3.0"
 licence_url = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+
+[world_atlas]
+name = "World Atlas TopoJSON (from Natural Earth)"
+access = "the world map at 110m resolution (countries identified by ISO 3166-1 numeric codes), linked from the PP434 course library"
+url = "https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/main/charts/maps/geoWorld.json"
+licence = "ISC; map data from Natural Earth, public domain"
+licence_url = "https://github.com/topojson/world-atlas/blob/master/LICENSE.md"

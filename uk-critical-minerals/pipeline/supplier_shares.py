@@ -1,6 +1,7 @@
 """The largest supplier's share of UK imports of each critical mineral, against the Vision 2035 cap.
 
-Used by the 60% test chart scripts, so both charts come from the same calculation (see DATA.md, The 60% test).
+Used by the 60% test and supplier map chart scripts, so they come from the same calculation (see DATA.md, The
+60% test).
 
 Target:    no more than 60% of the UK's annual demand for any critical mineral imported from any one country by
            2035 (Vision 2035, p. 12), measured with HMRC country of origin import data (endnote 5).
@@ -20,6 +21,23 @@ CAP = 60   # percent
 ABOVE, UNCERTAIN, BELOW = "Above 60%", "Uncertain", "Below 60%"
 
 
+def supplier_shares(records, period):
+    """Every named supplier country's share of each mineral's imports, per value of the `period` column.
+
+    Returns one row per mineral, period and country: mineral, the period, country_name, country_iso2, country_gbp
+    (the country's imports), imports_gbp (all the mineral's imports, confidential ones included) and share
+    (percent, unrounded).
+    """
+    keys = ["mineral", period]
+    total = records.groupby(keys)["Value"].sum().rename("imports_gbp")
+    countries = (records[records["partner_type"] == "country"]
+                 .groupby(keys + ["country_name", "country_iso2"], as_index=False)["Value"].sum()
+                 .rename(columns={"Value": "country_gbp"})
+                 .join(total, on=keys))
+    countries["share"] = countries["country_gbp"] / countries["imports_gbp"] * 100
+    return countries
+
+
 def top_supplier_shares(records, period):
     """Each mineral's largest supplier and its share, per value of the records' `period` column.
 
@@ -30,11 +48,10 @@ def top_supplier_shares(records, period):
     total = records.groupby(keys)["Value"].sum().rename("imports_gbp")
     confidential = (records[records["partner_type"] == "confidential"]
                     .groupby(keys)["Value"].sum().rename("confidential_gbp"))
-    countries = (records[records["partner_type"] == "country"]
-                 .groupby(keys + ["country_name"], as_index=False)["Value"].sum()
-                 .sort_values(["Value", "country_name"], ascending=[False, True]))
-    top = (countries.drop_duplicates(keys).set_index(keys)
-           .rename(columns={"country_name": "top_supplier", "Value": "top_gbp"}))
+    countries = (supplier_shares(records, period)
+                 .sort_values(["country_gbp", "country_name"], ascending=[False, True]))
+    top = (countries.drop_duplicates(keys).set_index(keys)[["country_name", "country_gbp"]]
+           .rename(columns={"country_name": "top_supplier", "country_gbp": "top_gbp"}))
 
     shares = pd.concat([total, confidential, top], axis=1).fillna({"confidential_gbp": 0}).reset_index()
     shares["top_supplier_share"] = shares["top_gbp"] / shares["imports_gbp"] * 100

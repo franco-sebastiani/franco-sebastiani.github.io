@@ -41,6 +41,8 @@ https://franco-sebastiani.github.io/project.html.
   that check the import price index (notebook 06). Public domain (CC0 1.0).
 - **ONS price indices**, monthly series downloaded from the ONS website, for the price chart's benchmark: the prices
   of imported materials and fuels bought by UK manufacturers (GD74). Open Government Licence v3.0.
+- **World Atlas TopoJSON**, the world map for the supplier map, linked from the PP434 course library. ISC licence,
+  with map data from Natural Earth (public domain).
 
 Methodological choices, such as why trade data starts in January 2022, are documented in [DATA.md](DATA.md).
 

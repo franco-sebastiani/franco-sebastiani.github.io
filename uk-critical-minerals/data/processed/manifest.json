@@ -76,6 +76,16 @@
         "dbt_tfg"
       ]
     },
+    "supplier_shares_3_years": {
+      "coverage": "2023-01/2025-12",
+      "data": "uk-critical-minerals/data/processed/supplier_shares_3_years.csv",
+      "live": false,
+      "retrieved": "2026-12-23",
+      "sources": [
+        "hmrc_ots",
+        "world_atlas"
+      ]
+    },
     "top_supplier_share_3_years": {
       "coverage": "2023-01/2025-12",
       "data": "uk-critical-minerals/data/processed/top_supplier_share_3_years.csv",
@@ -153,6 +163,13 @@
       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
       "name": "World Bank World Development Indicators",
       "url": "https://datatopics.worldbank.org/world-development-indicators/"
+    },
+    "world_atlas": {
+      "access": "the world map at 110m resolution (countries identified by ISO 3166-1 numeric codes), linked from the PP434 course library",
+      "licence": "ISC; map data from Natural Earth, public domain",
+      "licence_url": "https://github.com/topojson/world-atlas/blob/master/LICENSE.md",
+      "name": "World Atlas TopoJSON (from Natural Earth)",
+      "url": "https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/main/charts/maps/geoWorld.json"
     }
   }
 }

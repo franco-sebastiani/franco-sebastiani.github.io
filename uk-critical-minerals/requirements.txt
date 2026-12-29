@@ -7,3 +7,4 @@ pyarrow==26.0.0  # reads and writes Parquet files (data/interim/)
 openpyxl==3.1.5  # reads Excel files, such as the ONS Annual Business Survey
 ipykernel==7.4.0  # lets VS Code run notebooks with this environment
 nbconvert==7.17.2  # lets run.sh execute notebooks from the terminal
+pycountry==26.2.16  # ISO country codes, to join HMRC's countries to the world map

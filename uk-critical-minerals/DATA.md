@@ -123,14 +123,21 @@ follows notebook 05.
   is its imports over all the mineral's imports, confidential ones included.
 - **Uncertain.** Confidential imports cannot be credited to any country, so a mineral is marked "Uncertain" when
   its share is within 60% but would exceed it if every confidential import had come from the largest supplier.
-- **Periods.** Each complete calendar year from 2022 (`top_supplier_share_by_year`), since the target is set on
-  annual demand, and the latest three complete calendar years together (`top_supplier_share_3_years`), since the
-  annex estimates current consumption from a 3-year average of UK imports. The three years move forward as each
-  year completes.
+- **Periods.** Each complete calendar year from 2022 (`top_supplier_share_by_year`, kept for the figures in the
+  text, not drawn), since the target is set on annual demand, and the latest three complete calendar years together
+  (`top_supplier_share_3_years`), since the annex estimates current consumption from a 3-year average of UK imports.
+  The three years move forward as each year completes.
 - **No floor.** The strategy sets no minimum, so minerals imported in small amounts are tested like the rest.
   Their import values are in the tables (`imports_gbp_m`), since a few shipments can decide their largest
   supplier.
 - **Shared codes.** Iridium and ruthenium share their codes, so their results are identical.
+- **The supplier map.** `supplier_shares_3_years` holds every supplier country's share of each mineral over the
+  same three years, calculated the same way, in wide form for the dropdown map (one row per country, one column
+  per mineral, 0 where a country supplied none of it). The map joins it to the World Atlas world map, linked from
+  the course library, by the ISO 3166-1 numeric code, which comes from HMRC's two-letter codes through `pycountry`.
+  HMRC codes Serbia XS, the pre-ISO code, so it is converted to RS; Kosovo (XK) has no ISO code and cannot be
+  drawn. Confidential imports count in each share's total but belong to no country, so they never appear on the
+  map.
 
 ## Import prices
 
