@@ -76,6 +76,24 @@
         "dbt_tfg"
       ]
     },
+    "top_supplier_share_3_years": {
+      "coverage": "2023-01/2025-12",
+      "data": "uk-critical-minerals/data/processed/top_supplier_share_3_years.csv",
+      "live": false,
+      "retrieved": "2026-12-23",
+      "sources": [
+        "hmrc_ots"
+      ]
+    },
+    "top_supplier_share_by_year": {
+      "coverage": "2022-01/2025-12",
+      "data": "uk-critical-minerals/data/processed/top_supplier_share_by_year.csv",
+      "live": false,
+      "retrieved": "2026-12-23",
+      "sources": [
+        "hmrc_ots"
+      ]
+    },
     "wb_ores_exports_by_country_latest": {
       "data": "https://api.worldbank.org/v2/country/DE;US;ZA;CN;CH;BE;NL;JP;FR;IT;NO;ES;TR;IE;PL/indicator/TX.VAL.MMTL.ZS.UN?format=json&date=2000:2026&per_page=405",
       "indicator": "TX.VAL.MMTL.ZS.UN",

@@ -16,20 +16,11 @@ Method:    a geometric Laspeyres index, 2022 = 100. Each CN8 code's price per kg
 
 import numpy as np
 
-from processing import load_minerals
+from processing import critical_imports, load_minerals   # critical_imports: the shared selection
 
 BASE_YEAR = 2022
-NATURAL_GRAPHITE = 25          # HS chapter of natural graphite, the only graphite on the critical list
 PRECIOUS_METALS = 7110         # HS heading of platinum group metals, whose supplementary unit is grams
 CONTROLS, NO_CONTROLS = "Yes", "No"   # china_export_controls: is the mineral under Chinese export controls?
-
-
-def critical_imports(ots):
-    """Imports of the critical minerals from BASE_YEAR on, graphite with its natural graphite codes only."""
-    critical = [key for key, mineral in load_minerals().items() if "critical" in mineral["lists"]]
-    imports = ots[(ots["direction"] == "import") & ots["mineral"].isin(critical) & (ots["year"] >= BASE_YEAR)]
-    return imports[(imports["mineral"] != "graphite")
-                   | (imports["CommodityId"] // 1_000_000 == NATURAL_GRAPHITE)]
 
 
 def price_index(records):

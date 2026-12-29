@@ -106,6 +106,23 @@ def interim_retrieved(source="hmrc_ots"):
     return dates[0] if len(dates) == 1 else f"{dates[0]}/{dates[-1]}"
 
 
+def critical_imports(ots, from_year=2022):
+    """Imports of the 34 critical minerals from from_year on, graphite with its natural graphite codes only.
+
+    The critical list (technical annex, Annex 1) names natural graphite alone, whose codes are in HS chapter 25.
+    """
+    critical = [key for key, mineral in load_minerals().items() if "critical" in mineral["lists"]]
+    imports = ots[(ots["direction"] == "import") & ots["mineral"].isin(critical) & (ots["year"] >= from_year)]
+    return imports[(imports["mineral"] != "graphite") | (imports["CommodityId"] // 1_000_000 == 25)]
+
+
+def complete_years(ots):
+    """The calendar years for which the trade data holds all twelve months."""
+    months = ots["month"].drop_duplicates()
+    per_year = months.groupby(months.dt.year).size()
+    return sorted(per_year[per_year == 12].index)
+
+
 def period_start(months, size=1):
     """The first day of the period of `size` months (1, 3, 6 or 12) that each month falls in, as ISO 8601 text.
 

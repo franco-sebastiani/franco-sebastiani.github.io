@@ -1,0 +1,35 @@
+date,mineral,mineral_name,imports_gbp_m,top_supplier,top_supplier_share,confidential_share,cap_test
+2023-01-01,lithium,Lithium,165.04,Belgium,66.4,0.0,Above 60%
+2023-01-01,vanadium,Vanadium,36.49,Germany,63.2,0.0,Above 60%
+2023-01-01,niobium,Niobium,79.21,Netherlands,52.7,0.0,Below 60%
+2023-01-01,iridium,Iridium,357.41,South Africa,51.3,0.0,Below 60%
+2023-01-01,ruthenium,Ruthenium,357.41,South Africa,51.3,0.0,Below 60%
+2023-01-01,borates,Borates,21.03,Turkey,50.6,0.0,Below 60%
+2023-01-01,antimony,Antimony,52.89,France,50.2,0.0,Below 60%
+2023-01-01,rare_earth_elements,Rare earth elements,109.73,China,47.0,0.0,Below 60%
+2023-01-01,helium,Helium,361.69,Germany,46.4,0.0,Below 60%
+2023-01-01,germanium,Germanium,10.35,Germany,42.6,0.0,Below 60%
+2023-01-01,rhodium,Rhodium,2029.23,South Africa,41.6,0.0,Below 60%
+2023-01-01,bismuth,Bismuth,8.34,Netherlands,39.4,0.0,Below 60%
+2023-01-01,titanium,Titanium,1940.94,United States,39.3,0.0,Below 60%
+2023-01-01,manganese,Manganese,134.65,Norway,38.3,0.0,Below 60%
+2023-01-01,rhenium,Rhenium,2.21,Canada,37.6,0.0,Below 60%
+2023-01-01,tantalum,Tantalum,121.65,China,36.3,0.0,Below 60%
+2023-01-01,indium,Indium,3.47,Taiwan,33.7,0.0,Below 60%
+2023-01-01,platinum,Platinum,7284.35,South Africa,31.9,0.0,Below 60%
+2023-01-01,tungsten,Tungsten,132.2,China,31.9,0.0,Below 60%
+2023-01-01,gallium,Gallium,1.0,Netherlands,30.4,0.0,Below 60%
+2023-01-01,hafnium,Hafnium,127.23,China,30.1,0.0,Below 60%
+2023-01-01,magnesium,Magnesium,172.26,China,26.2,0.0,Below 60%
+2023-01-01,phosphorus,Phosphorus,679.74,Israel,26.0,0.0,Below 60%
+2023-01-01,sodium,Sodium,34.67,France,26.0,0.0,Below 60%
+2023-01-01,cobalt,Cobalt,386.49,Netherlands,24.9,0.0,Below 60%
+2023-01-01,nickel,Nickel,4402.98,United States,24.1,0.0,Below 60%
+2023-01-01,graphite,Graphite,14.88,China,22.6,0.0,Below 60%
+2023-01-01,tin,Tin,309.4,Netherlands,21.0,0.0,Below 60%
+2023-01-01,zinc,Zinc,240.75,Norway,20.8,33.7,Below 60%
+2023-01-01,magnesite,Magnesite,60.16,Spain,20.4,0.0,Below 60%
+2023-01-01,tellurium,Tellurium,1.72,Canada,19.3,0.0,Below 60%
+2023-01-01,aluminium,Aluminium,7793.41,Germany,18.5,0.0,Below 60%
+2023-01-01,silicon,Silicon,1511.46,United States,15.5,4.5,Below 60%
+2023-01-01,iron,Iron,4868.02,China,12.5,0.0,Below 60%

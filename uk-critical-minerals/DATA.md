@@ -109,6 +109,29 @@ ONS Annual Business Survey, for the latest year published (2024, in the May 2026
   differs from national accounts GVA and from figures published by industry associations, which define their
   sectors differently.
 
+## The 60% test
+
+The strategy's diversification target is that no more than 60% of the UK's annual demand for any critical mineral
+is imported from any one country by 2035 (Vision 2035, p. 12), measured with HMRC country of origin import data
+(endnote 5). The method lives in `pipeline/supplier_shares.py`, which both 60% test chart scripts use, and
+follows notebook 05.
+
+- **Demand.** UK imports, which the technical annex also uses to estimate current consumption (Annex 4), by value
+  in pounds, with all of a mineral's Annex 5 codes together, for the 34 critical minerals (graphite with its natural
+  graphite codes only).
+- **Largest supplier.** The named country of origin with the most imports of the mineral in the period. Its share
+  is its imports over all the mineral's imports, confidential ones included.
+- **Uncertain.** Confidential imports cannot be credited to any country, so a mineral is marked "Uncertain" when
+  its share is within 60% but would exceed it if every confidential import had come from the largest supplier.
+- **Periods.** Each complete calendar year from 2022 (`top_supplier_share_by_year`), since the target is set on
+  annual demand, and the latest three complete calendar years together (`top_supplier_share_3_years`), since the
+  annex estimates current consumption from a 3-year average of UK imports. The three years move forward as each
+  year completes.
+- **No floor.** The strategy sets no minimum, so minerals imported in small amounts are tested like the rest.
+  Their import values are in the tables (`imports_gbp_m`), since a few shipments can decide their largest
+  supplier.
+- **Shared codes.** Iridium and ruthenium share their codes, so their results are identical.
+
 ## Import prices
 
 The price index follows what UK importers paid for each of the 34 critical minerals, month by month, with 2022 =
