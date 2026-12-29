@@ -1,0 +1,41 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "anchor": "start",
+    "text": "UK's industries supported by critical mineral",
+    "color": "#000000",
+    "fontSize": 14,
+    "subtitle": ["* Industries where ONS ommits some sub industries, so the figures are higher", "Source: ONS Annual Business Survey; Critical Minerals Task and Finish Group"],
+    "subtitleFontSize": 12,
+    "subtitleColor": "#00000099"
+  },
+  "height": {"step": 32},
+  "width": {"step": 32},
+  "background": "#ffffff",
+  "view": {"fill": "#ffffff", "strokeOpacity": 0},
+  "data": {
+    "url": "https://raw.githubusercontent.com/franco-sebastiani/franco-sebastiani.github.io/main/uk-critical-minerals/data/processed/sector_mineral_exposure.csv",
+    "format": {"type": "csv", "parse": {"top_supplier_share": "number", "agva_gbp_bn": "number"}}
+  },
+  "mark": {"type": "rect", "stroke": "white", "strokeWidth": 2},
+  "transform": [{"calculate": "(datum.china_export_controls === 'Yes' ? '0 ' : '1 ') + datum.mineral_name", "as": "order_key"}],
+  "encoding": {
+    "x": {
+      "field": "mineral_name",
+      "type": "nominal",
+      "axis": {"title": null, "labelAngle": -40},
+      "sort": {"field": "order_key", "op": "min"}
+      },
+    "y": {
+      "field": "sector_label",
+      "type": "nominal",
+      "axis": {"title": "", "titleColor": "#122B39", "grid": false},
+      "sort": {"field": "agva_gbp_bn", "op": "max", "order": "descending"}
+      },
+    "color": {
+      "field": "china_export_controls",
+      "type": "nominal",
+      "legend": {"title": "Export controls by China", "labelExpr": "datum.label === 'Yes' ? 'Restricted' : 'Not restricted'"},"scale": {"domain": ["Yes", "No"], "range": ["#000000", "#d3d3d3"]}}
+  },
+  "config": {}
+}
