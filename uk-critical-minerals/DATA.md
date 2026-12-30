@@ -293,6 +293,28 @@ UK's supply looks more diversified than the world's production behind it.
   world totals, and "Other countries" is never taken as the largest producer. The chart shows a gap between the two
   measures, not a traced supply chain: it cannot show where a supplier's own material came from.
 
+## Supplier stability (live)
+
+The supplier stability chart (`specs/supplier_stability.json`) shows, for each critical mineral, the political
+stability of its largest UK supplier, the one in the 60% test. It is the project's live chart: it reads the 60%
+table (`top_supplier_share_3_years`) and, every time the page loads, fetches each country's latest score from the
+World Bank API in the browser, so new World Bank releases appear without running the pipeline.
+
+- **The score.** The Worldwide Governance Indicators' political stability estimate (`GOV_WGI_PV_EST`, in the World
+  Development Indicators since the 2025 revision of the WGI methodology), which captures perceptions of how likely
+  power is to be destabilised, including by politically motivated violence. Estimates are in standard units, about
+  −2.5 to +2.5, scaled so that the average country scores 0, which the chart marks as the world average. The
+  request asks for each country's most recent value (`mrnev=1`).
+- **The join.** The browser matches each mineral's `top_supplier_iso2` to the World Bank's two-letter country code.
+  The World Bank publishes no figures for Taiwan, indium's largest supplier, so indium has no score.
+- **The UK line.** The UK's own score, from the same request, as a second reference: suppliers to its left are less
+  stable than the UK.
+- **Caveats.** The scores rest on perceptions (surveys and expert assessments), and political stability is one
+  dimension of supply risk, not all of it. The Vision 2035 target counts shares, not who the supplier is, so this
+  chart adds a dimension the target leaves out.
+- **In the manifest.** `pipeline/update_live_specs.py` records the chart, with its World Bank address and sources,
+  and stops if the spec no longer requests that address.
+
 ## Import prices
 
 The price index follows what UK importers paid for each of the 34 critical minerals, month by month, with 2022 =

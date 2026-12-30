@@ -1,13 +1,13 @@
-"""Point the live World Bank specs at the current top partners in the HMRC chart tables.
+"""Point the live World Bank specs at the current top partners in the HMRC chart tables, and record them all.
 
 Run from the project folder, after build_charts.py:  python pipeline/update_live_specs.py
 
-Live specs (prefixed wb_) load their data straight from the World Bank API in the browser, so no chart
-table sits behind them. What the pipeline decides is which countries they request: the largest partners
-in an HMRC chart table. This script recomputes that list and rewrites only the spec's data URL, leaving
-the rest of the spec (styling, transforms, titles) as edited by hand. It makes no API calls itself.
-It also records each live spec in data/processed/manifest.json (source, indicator and data URL), for the
-line under the chart on the project page.
+Live specs load data straight from the World Bank API in the browser. For LIVE_SPECS, what the pipeline decides
+is which countries they request: the largest partners in an HMRC chart table. This script recomputes that list
+and rewrites only the spec's data URL, leaving the rest of the spec (styling, transforms, titles) as edited by
+hand. FIXED_LIVE_SPECS request a URL that never changes (every country's latest value), so the script only
+checks that the spec still uses it. It makes no API calls itself. It records every live spec in
+data/processed/manifest.json (sources, indicator and data URL), for the line under the chart on the project page.
 """
 
 import json
@@ -43,6 +43,18 @@ LIVE_SPECS = [
         "indicator": "TX.VAL.MMTL.ZS.UN",
         "start_year": 2000,
         "extra_codes": [],  # requested after the partners, e.g. ["WLD"] for a world benchmark
+    },
+]
+
+# Live specs whose World Bank URL never changes: every country's most recent value (mrnev=1), joined in the
+# browser to an HMRC chart table, which is credited too
+FIXED_LIVE_SPECS = [
+    {
+        "spec": "supplier_stability",
+        "sources": ["wb_wdi", "hmrc_ots"],   # keys in config/sources.toml
+        "indicator": "GOV_WGI_PV_EST",      # Worldwide Governance Indicators: political stability estimate
+        "url": f"{WB_BASE}/country/all/indicator/GOV_WGI_PV_EST?format=json&mrnev=1&per_page=300",
+        "table": "top_supplier_share_3_years",
     },
 ]
 
@@ -110,6 +122,24 @@ def main():
         }
         print(f"{live['spec']}: {'updated' if changed else 'unchanged'}, "
               f"{len(codes)} countries ({';'.join(codes)})")
+
+    for live in FIXED_LIVE_SPECS:
+        missing = [source for source in live["sources"] if source not in sources]
+        if missing:
+            raise SystemExit(f"{live['spec']}: sources {missing} are not in config/sources.toml")
+        path = SPECS_DIR / f"{live['spec']}.json"
+        if not path.exists():
+            raise SystemExit(f"{live['spec']}: no spec at {path.relative_to(PROJECT_ROOT)}")
+        if live["url"] not in path.read_text(encoding="utf-8"):
+            raise SystemExit(f"{live['spec']}: the spec no longer requests {live['url']}")
+        entries[live["spec"]] = {
+            "sources": live["sources"],
+            "data": live["url"],
+            "table": f"uk-critical-minerals/data/processed/{live['table']}.csv",
+            "indicator": live["indicator"],
+            "indicator_url": f"{WB_INDICATOR_PAGE}/{live['indicator']}",
+        }
+        print(f"{live['spec']}: recorded, every country's latest {live['indicator']}")
 
     manifest = update_manifest(entries, live=True, replace_all=True)
     print(f"manifest: {len(entries)} live spec(s) -> {manifest.relative_to(PROJECT_ROOT)}")

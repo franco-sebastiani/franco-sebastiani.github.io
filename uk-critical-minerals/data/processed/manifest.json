@@ -128,6 +128,17 @@
         "world_atlas"
       ]
     },
+    "supplier_stability": {
+      "data": "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_PV_EST?format=json&mrnev=1&per_page=300",
+      "indicator": "GOV_WGI_PV_EST",
+      "indicator_url": "https://data.worldbank.org/indicator/GOV_WGI_PV_EST",
+      "live": true,
+      "sources": [
+        "wb_wdi",
+        "hmrc_ots"
+      ],
+      "table": "uk-critical-minerals/data/processed/top_supplier_share_3_years.csv"
+    },
     "top_supplier_share_3_years": {
       "coverage": "2023-01/2025-12",
       "data": "uk-critical-minerals/data/processed/top_supplier_share_3_years.csv",
@@ -217,7 +228,7 @@
       "url": "https://www.usgs.gov/data/mineral-commodity-summaries-2026-data-release"
     },
     "wb_wdi": {
-      "access": "World Bank Indicators API, loaded live in the browser",
+      "access": "World Bank Indicators API, loaded live in the browser, including the Worldwide Governance Indicators' political stability estimate (GOV_WGI_PV_EST)",
       "licence": "CC BY 4.0",
       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
       "name": "World Bank World Development Indicators",

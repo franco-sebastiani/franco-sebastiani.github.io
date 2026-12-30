@@ -29,7 +29,9 @@ https://franco-sebastiani.github.io/project.html.
 - **HMRC Overseas Trade Statistics**, via the [uktradeinfo API](https://www.uktradeinfo.com/api-documentation/).
 - **Critical Minerals technical annex** (Department for Business and Trade). Mineral lists from Annex 1 and HS code
   definitions from Annex 5, Table 3, transcribed into `config/minerals.toml`. Open Government Licence v3.0.
-- **World Bank World Development Indicators**, via the World Bank Indicators API, loaded live in the browser.
+- **World Bank World Development Indicators**, via the World Bank Indicators API, loaded live in the browser,
+  including the Worldwide Governance Indicators' political stability estimate for the supplier stability chart.
+  CC BY 4.0.
 - **ONS Annual Business Survey** (Non-financial business economy, UK: Sections A to S), downloaded as a spreadsheet,
   for the size of each industry by SIC 2007 class. Open Government Licence v3.0.
 - **Critical Minerals Task and Finish Group** report (DBT, December 2023) and the government response (March 2024),
@@ -67,8 +69,9 @@ command's output in `output.txt`, run it through `run.sh`, for example `./run.sh
 
 `build_charts.py` saves each chart's table to `data/processed/` and records in `data/processed/manifest.json` the
 chart's sources, the period its data covers and when that data was retrieved, which the project page shows under each
-chart. `update_live_specs.py` points the live World Bank chart at the current top suppliers in the HMRC chart tables
-and adds it to the manifest. It makes no API calls itself, since the chart loads its data in the browser.
+chart. `update_live_specs.py` points the live World Bank chart at the current top suppliers in the HMRC chart
+tables, checks that the supplier stability chart still requests its fixed World Bank address, and adds both to the
+manifest. It makes no API calls itself, since the charts load their World Bank data in the browser.
 
 Every pipeline retrieval appends a line to `data/raw/retrieval_log.jsonl` (committed) with the timestamp, source,
 query URL, row and page counts, and a SHA-256 hash of the saved file. The API returns rows in no guaranteed order, so

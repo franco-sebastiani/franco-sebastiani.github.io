@@ -12,7 +12,7 @@ licence_url = "https://www.nationalarchives.gov.uk/doc/open-government-licence/v
 
 [wb_wdi]
 name = "World Bank World Development Indicators"
-access = "World Bank Indicators API, loaded live in the browser"
+access = "World Bank Indicators API, loaded live in the browser, including the Worldwide Governance Indicators' political stability estimate (GOV_WGI_PV_EST)"
 url = "https://datatopics.worldbank.org/world-development-indicators/"
 licence = "CC BY 4.0"
 licence_url = "https://creativecommons.org/licenses/by/4.0/"
