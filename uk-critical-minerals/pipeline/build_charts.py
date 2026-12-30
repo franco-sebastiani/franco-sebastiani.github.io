@@ -7,6 +7,7 @@ Each script in pipeline/charts/ is named after its chart ID and defines
   CHART_ID         the chart ID, the same as the file name
   SOURCE           its data source, a key in config/sources.toml, whose interim table select() receives
   CREDITS          (optional) other sources the caption credits, also keys in config/sources.toml
+  DATASET          (optional) the interim table select() receives, when it is not the source's main one
   select(data)     the records the chart uses
   build(records)   the chart table, built from those records
 This loads each interim table once, saves each chart table to data/processed/<CHART_ID>.csv, and records in
@@ -60,10 +61,11 @@ def main(chart_ids):
         unknown = [key for key in keys if key not in sources]
         if unknown:
             raise SystemExit(f"{chart_id}: {', '.join(unknown)} not in config/sources.toml")
-        if chart.SOURCE not in data:
-            data[chart.SOURCE] = load_dataset(chart.SOURCE)
-            retrieved[chart.SOURCE] = interim_retrieved(chart.SOURCE)
-        records = chart.select(data[chart.SOURCE])
+        dataset = getattr(chart, "DATASET", chart.SOURCE)
+        if dataset not in data:
+            data[dataset] = load_dataset(dataset)
+            retrieved[dataset] = interim_retrieved(dataset)
+        records = chart.select(data[dataset])
         if records.empty:
             raise SystemExit(f"{chart_id}: select() found no records")
         table = chart.build(records)
@@ -72,7 +74,7 @@ def main(chart_ids):
             "sources": keys,
             "data": path.relative_to(SITE_ROOT).as_posix(),  # as the project page requests it
             "coverage": coverage(records),
-            "retrieved": retrieved[chart.SOURCE],
+            "retrieved": retrieved[dataset],
         }
         print(f"{chart_id}: {len(table):,} rows, {entries[chart_id]['coverage']}, retrieved "
               f"{entries[chart_id]['retrieved']} -> {entries[chart_id]['data']}")

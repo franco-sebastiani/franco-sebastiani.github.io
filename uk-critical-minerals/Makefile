@@ -11,18 +11,19 @@ PYTHON ?= .venv/bin/python
 # goes through a pipe, as it does when run.sh copies it into output.txt.
 export PYTHONUNBUFFERED := 1
 
-.PHONY: help setup data fetch build lookups ots abs usgs prices interim charts live
+.PHONY: help setup data fetch build lookups ots recyclable abs usgs prices interim charts live
 .NOTPARALLEL:
 
 help:
 	@echo "make setup     create the virtual environment (.venv) and install the pinned packages"
 	@echo "make data      fetch everything from HMRC, the ONS and USGS, then build (a full pull takes a while)"
-	@echo "make fetch     fetch the HMRC lookups and trade data, the ONS industry table, the USGS prices and the ONS price indices into data/raw/"
+	@echo "make fetch     fetch the HMRC lookups, trade data and recyclable waste trade, the ONS industry table, the USGS prices and the ONS price indices into data/raw/"
 	@echo "make build     rebuild the interim table, chart tables, manifest and live specs from data/raw/"
 	@echo ""
 	@echo "One stage at a time, in pipeline order:"
 	@echo "make lookups   pipeline/fetch_lookups.py"
 	@echo "make ots       pipeline/fetch_ots.py"
+	@echo "make recyclable pipeline/fetch_ots_recyclable.py"
 	@echo "make abs       pipeline/fetch_ons_abs.py"
 	@echo "make usgs      pipeline/fetch_usgs_mcs.py"
 	@echo "make prices    pipeline/fetch_ons_prices.py"
@@ -36,7 +37,7 @@ setup:
 
 data: fetch build
 
-fetch: lookups ots abs usgs prices
+fetch: lookups ots recyclable abs usgs prices
 
 build: interim charts live
 
@@ -45,6 +46,9 @@ lookups:
 
 ots:
 	$(PYTHON) pipeline/fetch_ots.py
+
+recyclable:
+	$(PYTHON) pipeline/fetch_ots_recyclable.py
 
 abs:
 	$(PYTHON) pipeline/fetch_ons_abs.py

@@ -4,6 +4,7 @@ Run from the project folder:  python pipeline/build_interim.py
 Output (local, not committed; overwritten on each run), each beside a provenance file naming the logged
 retrieval behind every raw file it uses:
   data/interim/ots_minerals.parquet  every mineral's HMRC OTS trade records, labelled
+  data/interim/ots_recyclable.parquet  the HMRC trade records of the recyclable waste streams, labelled alike
   data/interim/ons_abs.parquet       the ONS Annual Business Survey industry table, in long form
   data/interim/ons_prices.parquet    the ONS price index series (data/raw/ons_<cdid>.json), monthly values
 
@@ -21,13 +22,15 @@ import json
 import pandas as pd
 
 from processing import (ABS_FILE, ABS_PROVENANCE_FILE, INTERIM_FILE, ONS_PRICES_FILE, ONS_PRICES_PROVENANCE_FILE,
-                        PROVENANCE_FILE, interim_retrieved, load_minerals, load_raw)
+                        PROVENANCE_FILE, RECYCLABLE_FILE, RECYCLABLE_PROVENANCE_FILE, interim_retrieved,
+                        load_minerals, load_raw, load_recyclable)
 from retrieval import PROJECT_ROOT, RAW_DIR, logged_retrieval, read_log
 
 # Partners that are not foreign countries, by CountryId in the HMRC Country lookup (see DATA.md)
 SPECIAL_PARTNERS = {977: "confidential", 951: "stores_provisions", 952: "stores_provisions", 6: "uk"}
 
 ABS_RAW = "ons_abs_sections_a_to_s.xlsx"
+RECYCLABLE_RAW = "hmrc_ots_recyclable.json"
 # The ABS tables' column headings, and the short measure names used in the interim table
 ABS_MEASURES = {
     "Number of enterprises": "enterprises",
@@ -60,17 +63,8 @@ def save(table, path, provenance, provenance_path):
         json.dump(provenance, f, indent=1)
 
 
-def build_ots(log):
-    """Every mineral's OTS trade records in one labelled table."""
-    minerals = load_minerals()
-    # Provenance first, so a raw file that no longer matches the log stops the build before anything is written
-    provenance = provenance_of({key: RAW_DIR / f"hmrc_ots_{key}.json" for key in minerals}, log)
-
-    # 1. All trade records, tagged with their mineral
-    frames = [load_raw(f"hmrc_ots_{key}.json").assign(mineral=key) for key in minerals]
-    raw_rows = sum(len(frame) for frame in frames)
-    ots = pd.concat(frames, ignore_index=True)
-
+def label_ots(ots, raw_rows):
+    """OTS trade records labelled with commodity descriptions, partner countries, flows and dates."""
     # 2. Commodity descriptions
     commodity = load_raw("hmrc_commodity_lookup.json")[["CommodityId", "Cn8LongDescription"]]
     commodity = commodity.rename(columns={"Cn8LongDescription": "cn8_description"})
@@ -100,12 +94,45 @@ def build_ots(log):
     for column in ["cn8_description", "country_name", "flow"]:
         missing = ots[column].isna().sum()
         assert missing == 0, f"{missing:,} rows without {column}"
+    return ots
+
+
+def build_ots(log):
+    """Every mineral's OTS trade records in one labelled table."""
+    minerals = load_minerals()
+    # Provenance first, so a raw file that no longer matches the log stops the build before anything is written
+    provenance = provenance_of({key: RAW_DIR / f"hmrc_ots_{key}.json" for key in minerals}, log)
+
+    # 1. All trade records, tagged with their mineral
+    frames = [load_raw(f"hmrc_ots_{key}.json").assign(mineral=key) for key in minerals]
+    raw_rows = sum(len(frame) for frame in frames)
+    ots = pd.concat(frames, ignore_index=True)
+
+    ots = label_ots(ots, raw_rows)
 
     save(ots, INTERIM_FILE, provenance, PROVENANCE_FILE)
     print(f"OTS: {len(ots):,} rows, {ots['mineral'].nunique()} minerals, "
           f"{ots['MonthId'].min()} to {ots['MonthId'].max()} -> {INTERIM_FILE.relative_to(PROJECT_ROOT)}")
     print(f"     retrieved {interim_retrieved('hmrc_ots')}")
     print(ots["partner_type"].value_counts().to_string())
+
+
+def build_recyclable(log):
+    """The trade records of the recyclable waste streams (config/recyclable.toml), labelled like the minerals'."""
+    provenance = provenance_of({RECYCLABLE_RAW: RAW_DIR / RECYCLABLE_RAW}, log)
+    streams = load_recyclable()
+    stream_of = {int(code): key for key, stream in streams.items() for code in stream["cn8"]}
+
+    ots = load_raw(RECYCLABLE_RAW)
+    ots["stream"] = ots["CommodityId"].map(stream_of)
+    unmatched = ots["stream"].isna().sum()
+    assert unmatched == 0, f"{unmatched:,} records with a code that is in no stream"
+    ots = label_ots(ots, len(ots))
+
+    save(ots, RECYCLABLE_FILE, provenance, RECYCLABLE_PROVENANCE_FILE)
+    print(f"Recyclable streams: {len(ots):,} rows, {ots['stream'].nunique()} streams with trade, "
+          f"{ots['MonthId'].min()} to {ots['MonthId'].max()} -> {RECYCLABLE_FILE.relative_to(PROJECT_ROOT)}")
+    print(f"     retrieved {interim_retrieved('hmrc_ots_recyclable')}")
 
 
 def build_abs(log):
@@ -186,6 +213,7 @@ def build_ons_prices(log):
 def main():
     log = read_log()
     build_ots(log)
+    build_recyclable(log)
     build_abs(log)
     build_ons_prices(log)
 

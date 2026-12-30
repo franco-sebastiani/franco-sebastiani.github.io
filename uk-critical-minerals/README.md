@@ -12,6 +12,7 @@ https://franco-sebastiani.github.io/project.html.
 | `config/minerals.toml` | The 38 UK critical and growth minerals with their HS (CN8) codes, and the date China announced export controls on nine of them |
 | `config/sources.toml` | The project's data sources (name, link and licence), for the line under each chart |
 | `config/sectors.toml` | UK industries that depend on critical minerals, with their SIC 2007 codes and three key minerals each |
+| `config/recyclable.toml` | Recyclable waste streams that carry critical minerals, with their CN8 codes from Eurostat's list of recyclable raw materials |
 | `pipeline/` | Scripts that retrieve and prepare the data; shared modules (`processing.py` for loaders and shared rules, `prices.py` for the import price index, `supplier_shares.py` for the 60% test, `sectors.py` for the industries); and one script per chart in `pipeline/charts/` |
 | `data/raw/` | Raw data as retrieved (kept local, not committed) and the retrieval log |
 | `data/interim/` | One labelled table per source (HMRC trade records, the ONS industry table), each with the retrievals behind it (kept local, not committed) |
@@ -43,6 +44,8 @@ https://franco-sebastiani.github.io/project.html.
   of imported materials and fuels bought by UK manufacturers (GD74). Open Government Licence v3.0.
 - **World Atlas TopoJSON**, the world map for the supplier map, linked from the PP434 course library. ISC licence,
   with map data from Natural Earth (public domain).
+- **Eurostat, Trade in recyclable raw materials**, the official list of trade codes that sets which waste streams
+  the recycling chart covers. Free re-use with acknowledgement (Eurostat copyright policy).
 
 Methodological choices, such as why trade data starts in January 2022, are documented in [DATA.md](DATA.md).
 

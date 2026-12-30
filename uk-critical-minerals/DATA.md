@@ -173,6 +173,37 @@ follows notebook 05.
   drawn. Confidential imports count in each share's total but belong to no country, so they never appear on the
   map.
 
+## Recycling
+
+Vision 2035 aims for 20% of total annual UK industrial demand for critical minerals to be met through recycling of
+products by 2035 (p. 12). Unlike the 60% target, the strategy gives no measure for it, and no published statistic
+reports how much UK demand UK recycling meets. The recycling chart (`scrap_trade_balance`) therefore uses a proxy:
+whether recyclable waste that carries critical minerals leaves the UK or stays, since material that leaves cannot
+count towards the target. The strategy itself names waste exports as a policy area for the forthcoming Circular
+Economy Growth Plan for England.
+
+- **Which codes.** `config/recyclable.toml` lists the streams and their CN8 codes. The codes come from Eurostat's
+  list for its indicator "Trade in recyclable raw materials" (last updated October 2024). A code on that list is
+  used when it also contains critical minerals (it names one, Eurostat classes it as ferrous metal, or it is spent
+  batteries other than lead-acid or electrical and electronic waste), comes from products rather than production
+  (slag, ash and residues are left out, including steelmaking waste for recovering iron, manganese or vanadium),
+  and covers waste and scrap only (codes that combine scrap with unwrought metal or powders, for bismuth, hafnium
+  and vanadium, are left out).
+- **Beyond Annex 5.** Annex 5 defines each mineral for measuring supply and includes only some scrap codes, so
+  the streams use Eurostat's codes whether or not Annex 5 lists them. They are fetched separately, by
+  `pipeline/fetch_ots_recyclable.py`.
+- **Streams, not minerals.** Some codes cover several metals (one covers niobium, rhenium, gallium, indium, vanadium
+  and germanium), and batteries and electronic waste carry many, so the chart shows streams. In 2023 to 2025 the
+  six-metal code carries the UK's trade in those metals' scrap, while the separate codes for gallium and indium,
+  germanium, and niobium and rhenium have none. Retired codes stay in the list and have no trade after they were
+  retired; streams with no trade in the period are left out of the chart.
+- **The balance.** For each stream over the latest three complete years, by value, with every partner:
+  (exports − imports) / (exports + imports), in percent, from +100 (the UK only exports it) to −100 (it only
+  imports it).
+- **Limits.** Trade is not recycling: exported scrap is likely recycled abroad, and imported scrap may be processed
+  and re-exported. Iron, steel and aluminium dominate the values. Eurostat calls its list an approximation, and its
+  codes mix scrap from production with scrap from products.
+
 ## Import prices
 
 The price index follows what UK importers paid for each of the 34 critical minerals, month by month, with 2022 =

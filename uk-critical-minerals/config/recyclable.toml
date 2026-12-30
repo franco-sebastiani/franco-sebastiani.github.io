@@ -1,0 +1,146 @@
+# Recyclable waste streams that contain critical minerals, for the recycling chart (scrap_trade_balance).
+#
+# The codes come from Eurostat's list of CN codes for its indicator "Trade in recyclable raw materials"
+# (env_trdrrm and cei_srm020, the EU's circular economy monitoring), last updated October 2024. A code on that
+# list is used here when it also meets three rules, which DATA.md explains (Recycling):
+#   1. It contains critical minerals: its description names a critical mineral, Eurostat classes it as ferrous
+#      metal (iron and steel), or it is spent batteries (other than lead-acid) or electrical and electronic waste.
+#   2. It comes from products, not production: slag, ash and residues are left out.
+#   3. It covers waste and scrap only: codes that combine scrap with unwrought metal or powders are left out.
+# Codes retired from the nomenclature are kept, so the list holds for every year; they return no trade after
+# they were retired. Each code belongs to one stream.
+
+[source]
+name = "Eurostat, Trade in recyclable raw materials: list of CN codes used for the indicator"
+url = "https://ec.europa.eu/eurostat/cache/metadata/Annexes/env_trdrrm_esms_an_1.pdf"
+updated = "October 2024"
+retrieved = "2026-12-29"
+
+[streams.iron_steel]
+name = "Iron and steel scrap"
+kind = "Metal scrap"
+minerals = ["iron"]
+cn8 = ["72041000", "72042110", "72042190", "72042900", "72043000", "72044110", "72044191", "72044199",
+       "72044910", "72044930", "72044990", "72045000", "89080000"]
+notes = "Includes stainless and alloy steel scrap, which also carry nickel and chromium, remelting scrap ingots, and vessels for breaking up, which Eurostat classes as ferrous metal"
+
+[streams.aluminium]
+name = "Aluminium scrap"
+kind = "Metal scrap"
+minerals = ["aluminium"]
+cn8 = ["76020011", "76020019", "76020090"]
+
+[streams.nickel]
+name = "Nickel scrap"
+kind = "Metal scrap"
+minerals = ["nickel"]
+cn8 = ["75030010", "75030090"]
+
+[streams.platinum]
+name = "Platinum scrap"
+kind = "Metal scrap"
+minerals = ["platinum"]
+cn8 = ["71129200"]
+notes = "Waste and scrap of platinum, and other waste and scrap containing platinum, of a kind used principally for recovering precious metal"
+
+[streams.zinc]
+name = "Zinc scrap"
+kind = "Metal scrap"
+minerals = ["zinc"]
+cn8 = ["79020000"]
+
+[streams.tin]
+name = "Tin scrap"
+kind = "Metal scrap"
+minerals = ["tin"]
+cn8 = ["80020000"]
+
+[streams.tungsten]
+name = "Tungsten scrap"
+kind = "Metal scrap"
+minerals = ["tungsten"]
+cn8 = ["81019700"]
+
+[streams.tantalum]
+name = "Tantalum scrap"
+kind = "Metal scrap"
+minerals = ["tantalum"]
+cn8 = ["81033000"]
+
+[streams.magnesium]
+name = "Magnesium scrap"
+kind = "Metal scrap"
+minerals = ["magnesium"]
+cn8 = ["81042000"]
+
+[streams.cobalt]
+name = "Cobalt scrap"
+kind = "Metal scrap"
+minerals = ["cobalt"]
+cn8 = ["81053000"]
+
+[streams.titanium]
+name = "Titanium scrap"
+kind = "Metal scrap"
+minerals = ["titanium"]
+cn8 = ["81083000"]
+
+[streams.antimony]
+name = "Antimony scrap"
+kind = "Metal scrap"
+minerals = ["antimony"]
+cn8 = ["81102000"]
+
+[streams.manganese]
+name = "Manganese scrap"
+kind = "Metal scrap"
+minerals = ["manganese"]
+cn8 = ["81110019"]
+
+[streams.germanium]
+name = "Germanium scrap"
+kind = "Metal scrap"
+minerals = ["germanium"]
+cn8 = ["81123040"]
+
+[streams.rhenium]
+name = "Rhenium scrap"
+kind = "Metal scrap"
+minerals = ["rhenium"]
+cn8 = ["81124110"]
+
+[streams.gallium_indium]
+name = "Gallium and indium scrap"
+kind = "Metal scrap"
+minerals = ["gallium", "indium"]
+cn8 = ["81129250"]
+notes = "One code for both metals, so they cannot be shown apart"
+
+[streams.niobium_rhenium]
+name = "Niobium and rhenium scrap"
+kind = "Metal scrap"
+minerals = ["niobium", "rhenium"]
+cn8 = ["81129239"]
+notes = "One code for both metals"
+
+[streams.minor_metals]
+name = "Minor metal scrap (six metals)"
+kind = "Metal scrap"
+minerals = ["niobium", "rhenium", "gallium", "indium", "vanadium", "germanium"]
+cn8 = ["81129221"]
+notes = "One code for six metals together; in 2023 to 2025 it carries the UK's trade in these metals' scrap, while the separate codes for gallium and indium, germanium, and niobium and rhenium have none"
+
+[streams.batteries]
+name = "Spent batteries"
+kind = "Product waste"
+minerals = []
+cn8 = ["85481010", "85481029", "85481099", "85491210", "85491220", "85491290", "85491310", "85491320",
+       "85491390", "85491410", "85491420", "85491490", "85491910", "85491920", "85491990"]
+notes = "Spent cells, batteries and accumulators and their waste and scrap, other than lead-acid: lithium-ion, nickel-based and others, which carry lithium, cobalt, nickel, manganese and graphite"
+
+[streams.electronic_waste]
+name = "Electrical and electronic waste"
+kind = "Product waste"
+minerals = []
+cn8 = ["85492100", "85492900", "85493100", "85493900", "85499100", "85499900"]
+notes = "Electrical and electronic waste and scrap, incl. circuit boards and waste for recovering precious metal, which carry gallium, tantalum, rare earths and the platinum group metals"
