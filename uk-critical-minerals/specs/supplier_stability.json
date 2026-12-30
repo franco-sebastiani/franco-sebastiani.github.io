@@ -41,7 +41,7 @@
      "x": {"field": "stability", "type": "quantitative"},
      "y": {"field": "mineral_name", "type": "nominal", "sort": {"field": "stability", "op": "max", "order": "descending"}},
      "text": {"field": "top_supplier"}}},
-  {"mark": {"type": "rule", "strokeDash": [2, 2], "color": "#888888"}, "encoding": {"x": {"datum": 0}}},
+  {"mark": {"type": "rule", "strokeDash": [2, 2], "color": "#888888"}, "encoding": {"x": {"datum": 0}}}
 ],
   "config": {}
 }
