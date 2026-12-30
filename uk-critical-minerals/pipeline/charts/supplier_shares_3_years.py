@@ -19,13 +19,12 @@ Build it on its own from the project folder: python pipeline/build_charts.py sup
 import pycountry
 
 from processing import complete_years, critical_imports, load_minerals, period_start
-from supplier_shares import supplier_shares
+from supplier_shares import HMRC_CODES, supplier_shares
 
 CHART_ID = "supplier_shares_3_years"
 SOURCE = "hmrc_ots"            # key in config/sources.toml, and the interim table select() receives
 CREDITS = ["world_atlas"]      # also credited in the caption, as the source of the base map
 YEARS = 3
-HMRC_CODES = {"XS": "RS"}      # HMRC's pre-ISO code for Serbia, and the ISO code
 
 
 def iso_numeric(alpha_2):

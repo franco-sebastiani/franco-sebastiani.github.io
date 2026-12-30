@@ -185,6 +185,9 @@ chart scripts use. Notebook 05 first explored the test by value; the charts now 
   world mine output of the order of 170 tonnes of platinum a year), so its weight shares mostly reflect those flows;
   its 2022 result above 60% by weight is likely an artefact of this, and its value shares are the better guide.
 - **Shared codes.** Iridium and ruthenium share their codes, so their results are identical.
+- **Supplier codes.** The 60% tables also carry the largest supplier's ISO two-letter code (`top_supplier_iso2`;
+  Serbia's pre-ISO HMRC code XS becomes RS), which the supplier stability chart uses to look up each supplier's
+  World Bank governance score live, in the browser.
 - **The supplier map.** `supplier_shares_3_years` holds every supplier country's share of each mineral by weight
   over the same three years, calculated the same way, in wide form for the dropdown map (one row per country, one
   column per mineral, 0 where a country supplied none of it). The map joins it to the World Atlas world map, linked

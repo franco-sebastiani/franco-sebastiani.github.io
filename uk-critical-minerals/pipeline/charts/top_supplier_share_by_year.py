@@ -5,10 +5,11 @@ Question:  in each year, how close did each critical mineral come to the Vision 
 Decisions: the method of pipeline/supplier_shares.py (see DATA.md, The 60% test), per complete calendar year from
            2022, as the target is set on annual demand.
 Output:    data/processed/top_supplier_share_by_year.csv
-           (date, mineral, mineral_name, imports_tonnes, imports_gbp_m, top_supplier, top_supplier_share,
-            confidential_share, cap_test, top_supplier_by_value, top_supplier_share_by_value), one row per critical
-           mineral and year, where date is the year's first day, the test is by weight (the last two columns give
-           it by value, as a check), shares are in percent, and cap_test is "Above 60%", "Uncertain" or "Below 60%"
+           (date, mineral, mineral_name, imports_tonnes, imports_gbp_m, top_supplier, top_supplier_iso2,
+            top_supplier_share, confidential_share, cap_test, top_supplier_by_value, top_supplier_share_by_value),
+           one row per critical mineral and year, where date is the year's first day, top_supplier_iso2 is the
+           largest supplier's ISO two-letter code, the test is by weight (the last two columns give it by value, as
+           a check), shares are in percent, and cap_test is "Above 60%", "Uncertain" or "Below 60%"
 
 Build it on its own from the project folder: python pipeline/build_charts.py top_supplier_share_by_year
 """
@@ -33,6 +34,6 @@ def build(records):
     table["date"] = period_start(table["year"].map(starts), 12)
 
     columns = ["date", "mineral", "mineral_name", "imports_tonnes", "imports_gbp_m", "top_supplier",
-               "top_supplier_share", "confidential_share", "cap_test", "top_supplier_by_value",
-               "top_supplier_share_by_value"]
+               "top_supplier_iso2", "top_supplier_share", "confidential_share", "cap_test",
+               "top_supplier_by_value", "top_supplier_share_by_value"]
     return table[columns].sort_values(["date", "top_supplier_share"], ascending=[True, False])

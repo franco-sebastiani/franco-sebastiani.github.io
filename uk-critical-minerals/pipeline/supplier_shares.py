@@ -24,6 +24,7 @@ from processing import quantity_kg
 CAP = 60   # percent
 ABOVE, UNCERTAIN, BELOW = "Above 60%", "Uncertain", "Below 60%"
 MEASURES = {"weight": "kg", "value": "Value"}   # what the shares are measured in, and its column
+HMRC_CODES = {"XS": "RS"}   # HMRC's pre-ISO two-letter code for Serbia, and the ISO code
 
 
 def supplier_shares(records, period, measure="weight"):
@@ -49,7 +50,8 @@ def top_supplier_shares(records, period, measure="weight"):
     """Each mineral's largest supplier and its share, per value of the records' `period` column.
 
     measure is "weight" (kg) or "value" (GBP). Returns one row per mineral and period: mineral, the period, total
-    (all imports), top_supplier, top_supplier_share and confidential_share (percent, unrounded), and cap_test.
+    (all imports), top_supplier, top_supplier_iso2 (its ISO two-letter code), top_supplier_share and
+    confidential_share (percent, unrounded), and cap_test.
     """
     column = MEASURES[measure]
     keys = ["mineral", period]
@@ -59,23 +61,26 @@ def top_supplier_shares(records, period, measure="weight"):
                     .groupby(keys)[column].sum().rename("confidential"))
     countries = (supplier_shares(records, period, measure)
                  .sort_values(["country_amount", "country_name"], ascending=[False, True]))
-    top = (countries.drop_duplicates(keys).set_index(keys)[["country_name", "country_amount"]]
-           .rename(columns={"country_name": "top_supplier", "country_amount": "top_amount"}))
+    top = (countries.drop_duplicates(keys).set_index(keys)[["country_name", "country_iso2", "country_amount"]]
+           .rename(columns={"country_name": "top_supplier", "country_iso2": "top_supplier_iso2",
+                            "country_amount": "top_amount"}))
+    top["top_supplier_iso2"] = top["top_supplier_iso2"].replace(HMRC_CODES)
 
     shares = pd.concat([total, confidential, top], axis=1).fillna({"confidential": 0}).reset_index()
     shares["top_supplier_share"] = shares["top_amount"] / shares["total"] * 100
     shares["confidential_share"] = shares["confidential"] / shares["total"] * 100
     could_exceed = shares["top_supplier_share"] + shares["confidential_share"] > CAP
     shares["cap_test"] = np.select([shares["top_supplier_share"] > CAP, could_exceed], [ABOVE, UNCERTAIN], BELOW)
-    return shares[keys + ["total", "top_supplier", "top_supplier_share", "confidential_share", "cap_test"]]
+    return shares[keys + ["total", "top_supplier", "top_supplier_iso2", "top_supplier_share", "confidential_share",
+                          "cap_test"]]
 
 
 def test_table(records, period, minerals):
     """The 60% test by weight for a chart table, with the same test by value beside it as a sensitivity check.
 
     Returns one row per mineral and period: mineral, the period, mineral_name, imports_tonnes, imports_gbp_m,
-    top_supplier, top_supplier_share, confidential_share, cap_test (all by weight), and top_supplier_by_value and
-    top_supplier_share_by_value. Shares are in percent, rounded to 0.1.
+    top_supplier, top_supplier_iso2, top_supplier_share, confidential_share, cap_test (all by weight), and
+    top_supplier_by_value and top_supplier_share_by_value. Shares are in percent, rounded to 0.1.
     """
     keys = ["mineral", period]
     weight = top_supplier_shares(records, period, "weight")
