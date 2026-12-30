@@ -1,0 +1,44 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "anchor": "start",
+    "text": "Trade of potential critical mineral scrap sources in the UK",
+    "color": "#000000",
+    "fontSize": 14,
+    "subtitle": ["Metal scrap amd product waste", "Source: HMRC Overseas Trade Statistics; Eurostat"],
+    "subtitleFontSize": 12,
+    "subtitleColor": "#00000099"
+  },
+  "height": {"step": 32},
+  "width": "container",
+  "autosize": {"type": "fit-x", "contains": "padding"},
+  "background": "#ffffff",
+  "view": {"fill": "#ffffff", "strokeOpacity": 0},
+  "data": {
+    "url": "https://raw.githubusercontent.com/franco-sebastiani/franco-sebastiani.github.io/main/uk-critical-minerals/data/processed/world_vs_uk_concentration.csv",
+    "format": {"type": "csv", "parse": {"uk_top_supplier_share": "number", "world_top_producer_share": "number"}}
+  },
+  "layer": [
+  {"mark": {"type": "rule", "color": "#888888"}, "encoding": {"x": {"datum": 60}}},
+  {"mark": {"type": "rule", "color": "#888888"}, "encoding": {"y": {"datum": 60}}},
+  {"mark": {"type": "circle", "size": 70, "opacity": 1},
+   "encoding": {
+     "x": {"field": "uk_top_supplier_share", "type": "quantitative", "scale": {"domain": [0, 100]},
+           "title": "Largest supplier's share of UK imports (%)"},
+     "y": {"field": "world_top_producer_share", "type": "quantitative", "scale": {"domain": [0, 100]},
+           "title": "Largest producer's share of world production (%)"},
+     "tooltip": [{"field": "mineral_name", "title": "Mineral"},
+                 {"field": "uk_top_supplier", "title": "Largest UK supplier"},
+                 {"field": "world_top_producer", "title": "Largest world producer"}]
+   }},
+   {"data": {"values": [{"x": 0, "y": 0}, {"x": 100, "y": 100}]},
+ "mark": {"type": "line", "color": "#bbbbbb", "strokeDash": [4, 4]},
+ "encoding": {"x": {"field": "x", "type": "quantitative"}, "y": {"field": "y", "type": "quantitative"}}},
+ {"mark": {"type": "text", "align": "left", "dx": 6, "fontSize": 10},
+ "encoding": {
+   "x": {"field": "uk_top_supplier_share", "type": "quantitative"},
+   "y": {"field": "world_top_producer_share", "type": "quantitative"},
+   "text": {"field": "mineral_name"}}}
+],
+  "config": {}
+}
