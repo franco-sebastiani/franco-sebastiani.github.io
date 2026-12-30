@@ -202,7 +202,23 @@ strategy itself names waste exports as a policy area for the forthcoming Circula
   products whose tonnes do not measure their mineral content).
 - **Caveats for the share.** Tonnes of scrap are not tonnes of metal (scrap carries other material), so the share is
   an upper bound. Records without a net mass are left out (13% of zinc scrap imports by value). The iron and steel
-  stream includes stainless and alloy steel scrap, whose nickel is not counted under nickel.
+  stream includes stainless and alloy steel scrap, whose nickel is not counted under nickel. The share describes how
+  much scrap leaves the UK relative to demand; whether that scrap should be recycled in the UK is a policy question
+  the data does not settle (exporting scrap can be efficient, and industry stakeholders have opposed caps on waste
+  exports).
+- **Reference points (Frazer-Nash, for DBT, March 2025).** The UK Critical Minerals Recycling and Midstream
+  Processing Capability Assessment (Frazer-Nash Consultancy with the Critical Minerals Association and the
+  Materials Processing Institute) gives three:
+  - A consistency check. Its scrap exports for 2022, from the British Geological Survey's Minerals Yearbook (iron,
+    steel and ferro-alloy scrap 8.8 million tonnes, nickel scrap 13,782 tonnes, zinc scrap 7,075 tonnes), are of the
+    same order as this table's 2023 to 2025 averages. BGS compiles its trade figures from HMRC data, so this checks
+    the processing, not the data itself.
+  - An independent test, for steel. Existing UK steel plants can process about 3.3 million tonnes of scrap a year
+    (its Table 13, from UK Steel and Make UK), well below the 7.6 to 8.8 million tonnes of iron and steel scrap
+    exported a year, which supports reading exported scrap as scrap the UK does not currently process. There is no
+    such capacity figure for the other metals.
+  - Context for the seven metals. It lists 12 critical minerals not recycled in the UK at all: bismuth, borates,
+    gallium, germanium, helium, hafnium, indium, sodium, rhenium, antimony, tantalum and tellurium.
 - **Which codes.** `config/recyclable.toml` lists the streams and their CN8 codes. The codes come from Eurostat's
   list for its indicator "Trade in recyclable raw materials" (last updated October 2024). A code on that list is
   used when it also contains critical minerals (it names one, Eurostat classes it as ferrous metal, or it is spent
