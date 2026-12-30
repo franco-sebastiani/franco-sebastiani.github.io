@@ -6,16 +6,17 @@ Decisions: the method of pipeline/supplier_shares.py (see DATA.md, The 60% test)
            three complete calendar years added together, as the technical annex estimates current consumption from
            a 3-year average of UK imports (Annex 4). The three years move forward as each year completes.
 Output:    data/processed/top_supplier_share_3_years.csv
-           (date, mineral, mineral_name, imports_gbp_m, top_supplier, top_supplier_share, confidential_share,
-            cap_test), one row per critical mineral, where date is the first day of the three years,
-           imports_gbp_m is the three years' total, shares are in percent, and cap_test is "Above 60%",
-           "Uncertain" or "Below 60%"
+           (date, mineral, mineral_name, imports_tonnes, imports_gbp_m, top_supplier, top_supplier_share,
+            confidential_share, cap_test, top_supplier_by_value, top_supplier_share_by_value), one row per critical
+           mineral, where date is the first day of the three years, imports are the three years' totals, the test
+           is by weight (the last two columns give it by value, as a check), shares are in percent, and cap_test is
+           "Above 60%", "Uncertain" or "Below 60%"
 
 Build it on its own from the project folder: python pipeline/build_charts.py top_supplier_share_3_years
 """
 
 from processing import complete_years, critical_imports, load_minerals, period_start
-from supplier_shares import readable, top_supplier_shares
+from supplier_shares import test_table
 
 CHART_ID = "top_supplier_share_3_years"
 SOURCE = "hmrc_ots"            # key in config/sources.toml, and the interim table select() receives
@@ -30,9 +31,10 @@ def select(ots):
 
 def build(records):
     """The chart table, built from the selected records."""
-    table = readable(top_supplier_shares(records.assign(window="latest years"), "window"), load_minerals())
+    table = test_table(records.assign(window="latest years"), "window", load_minerals())
     table["date"] = period_start(records["month"]).min()   # the first day of the three years
 
-    columns = ["date", "mineral", "mineral_name", "imports_gbp_m", "top_supplier", "top_supplier_share",
-               "confidential_share", "cap_test"]
+    columns = ["date", "mineral", "mineral_name", "imports_tonnes", "imports_gbp_m", "top_supplier",
+               "top_supplier_share", "confidential_share", "cap_test", "top_supplier_by_value",
+               "top_supplier_share_by_value"]
     return table[columns].sort_values("top_supplier_share", ascending=False)

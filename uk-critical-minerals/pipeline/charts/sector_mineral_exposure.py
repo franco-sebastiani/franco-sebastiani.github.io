@@ -3,8 +3,8 @@
 Question:  which of the industries that depend on critical minerals rely on minerals whose UK supply is
            concentrated in one country?
 Decisions: the industries, their key minerals and their size (aGVA in 2024) from pipeline/sectors.py; each
-           mineral's largest supplier and its share of UK imports over the latest three complete calendar years, by
-           the method of pipeline/supplier_shares.py, as in the 60% chart.
+           mineral's largest supplier and its share of UK imports by weight over the latest three complete calendar
+           years, by the method of pipeline/supplier_shares.py, as in the 60% chart.
 Output:    data/processed/sector_mineral_exposure.csv
            (date, sector, sector_label, agva_gbp_bn, mineral, mineral_name, top_supplier, top_supplier_share,
             china_export_controls), one row per industry and key mineral, where date is the first day of the three

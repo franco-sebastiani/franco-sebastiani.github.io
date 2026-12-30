@@ -147,12 +147,21 @@ change after a new download.
 
 The strategy's diversification target is that no more than 60% of the UK's annual demand for any critical mineral
 is imported from any one country by 2035 (Vision 2035, p. 12), measured with HMRC country of origin import data
-(endnote 5). The method lives in `pipeline/supplier_shares.py`, which both 60% test chart scripts use, and
-follows notebook 05.
+(endnote 5). The method lives in `pipeline/supplier_shares.py`, which the 60% test, supplier map and exposure matrix
+chart scripts use. Notebook 05 first explored the test by value; the charts now measure it by weight.
 
-- **Demand.** UK imports, which the technical annex also uses to estimate current consumption (Annex 4), by value
-  in pounds, with all of a mineral's Annex 5 codes together, for the 34 critical minerals (graphite with its natural
-  graphite codes only).
+- **Demand, by weight.** UK imports of all of a mineral's Annex 5 codes together, for the 34 critical minerals
+  (graphite with its natural graphite codes only), in tonnes. Weight is the strategy's own unit: the technical annex
+  estimates current consumption as a 3-year average of UK imports of the Annex 5 codes in tonnes (Annex 4), and its
+  demand estimates are in tonnes (Annex 2). Each record's weight is its net mass, except for the platinum group
+  metals, which HMRC records in grams as a supplementary unit (`processing.quantity_kg`, also used by the price
+  index). Like the annex for most minerals, demand counts imports only; for aluminium the annex also adds UK
+  production, which would lower its share.
+- **Value as a check.** The 60% tables also give the test by value (`top_supplier_by_value`,
+  `top_supplier_share_by_value`), as notebook 05 did. The two can differ a lot: value weights each shipment by
+  price, so refined products from processing hubs count for more, while weight counts bulky raw forms for more.
+  Over 2023 to 2025, three minerals are above 60% by weight (borates, bismuth and niobium) and two by value (lithium
+  and vanadium). Lithium sits right at the line by weight (59.4% from Belgium, against 66.4% by value).
 - **Largest supplier.** The named country of origin with the most imports of the mineral in the period. Its share
   is its imports over all the mineral's imports, confidential ones included.
 - **Uncertain.** Confidential imports cannot be credited to any country, so a mineral is marked "Uncertain" when
@@ -162,16 +171,27 @@ follows notebook 05.
   (`top_supplier_share_3_years`), since the annex estimates current consumption from a 3-year average of UK imports.
   The three years move forward as each year completes.
 - **No floor.** The strategy sets no minimum, so minerals imported in small amounts are tested like the rest.
-  Their import values are in the tables (`imports_gbp_m`), since a few shipments can decide their largest
-  supplier.
+  Their imports are in the tables (`imports_tonnes`, `imports_gbp_m`), since a few shipments can decide their
+  largest supplier.
+- **The weight check.** Imported records were checked over 2023 to 2025 for implausible prices per tonne, against
+  the typical (median) record of the same CN8 code, since products within a mineral differ in price; a record under
+  a quarter or over four times the typical price counts as an outlier. Setting the outliers aside changes no
+  mineral's verdict, so every record is kept. It does change the largest supplier of rhenium, germanium, hafnium,
+  magnesite, cobalt, tin, helium and silicon, and outliers carry most of the weight of rare earths, helium, graphite,
+  rhenium, cobalt and germanium, whose prices vary widely within a code; for these minerals the named supplier is
+  less certain than the verdict. Records with a value but no weight are at most 3.4% of a mineral's import value
+  (helium). Platinum's weight is mostly not platinum: its Annex 5 codes include waste and scrap, such as spent
+  catalysts, whose weight is mostly carrier material (its imports weigh 8,203 tonnes over 2023 to 2025, against a
+  world mine output of the order of 170 tonnes of platinum a year), so its weight shares mostly reflect those flows;
+  its 2022 result above 60% by weight is likely an artefact of this, and its value shares are the better guide.
 - **Shared codes.** Iridium and ruthenium share their codes, so their results are identical.
-- **The supplier map.** `supplier_shares_3_years` holds every supplier country's share of each mineral over the
-  same three years, calculated the same way, in wide form for the dropdown map (one row per country, one column
-  per mineral, 0 where a country supplied none of it). The map joins it to the World Atlas world map, linked from
-  the course library, by the ISO 3166-1 numeric code, which comes from HMRC's two-letter codes through `pycountry`.
-  HMRC codes Serbia XS, the pre-ISO code, so it is converted to RS; Kosovo (XK) has no ISO code and cannot be
-  drawn. Confidential imports count in each share's total but belong to no country, so they never appear on the
-  map.
+- **The supplier map.** `supplier_shares_3_years` holds every supplier country's share of each mineral by weight
+  over the same three years, calculated the same way, in wide form for the dropdown map (one row per country, one
+  column per mineral, 0 where a country supplied none of it). The map joins it to the World Atlas world map, linked
+  from the course library, by the ISO 3166-1 numeric code, which comes from HMRC's two-letter codes through
+  `pycountry`. HMRC codes Serbia XS, the pre-ISO code, so it is converted to RS; Kosovo (XK) has no ISO code and
+  cannot be drawn. Confidential imports count in each share's total but belong to no country, so they never appear
+  on the map.
 
 ## Recycling
 
@@ -240,6 +260,35 @@ strategy itself names waste exports as a policy area for the forthcoming Circula
 - **Limits.** Trade is not recycling: exported scrap is likely recycled abroad, and imported scrap may be processed
   and re-exported. Iron, steel and aluminium dominate the values. Eurostat calls its list an approximation, and its
   codes mix scrap from production with scrap from products.
+
+## World production
+
+The world comparison chart (`world_vs_uk_concentration`) sets each mineral's 60% test result beside the share of
+its world production that comes from the largest producing country, both over 2023 to 2025. The 60% test measures
+the country of origin of UK imports, often the last country to process them, so the comparison shows where the
+UK's supply looks more diversified than the world's production behind it.
+
+- **UK side.** The largest supplier's share of UK imports by weight, exactly as in the 60% chart.
+- **World side.** USGS Mineral Commodity Summaries world production by country: 2023 from the 2025 edition's world
+  data file, and 2024 and 2025 from the 2026 edition, whose 2025 figures are estimates (each edition gives the
+  previous year as final and the latest as estimated). Each country's production is added up over the three years
+  and divided by the three years' world totals. `USGS_SERIES` in the chart script names each mineral's series in
+  both editions.
+- **Stage of production.** Mining where USGS reports it; otherwise the one stage it reports: refining for bismuth,
+  indium and tellurium (by-products USGS records once refined), primary production for gallium, smelting for
+  aluminium and magnesium, and silicon metal for silicon. Titanium adds ilmenite and rutile, and helium adds the
+  two United States rows of the 2025 edition.
+- **Left out (7).** Germanium, hafnium, iridium, rhodium, ruthenium and sodium, which have no world figures by
+  country in both editions, and borates, which USGS reports in forms that differ from country to country.
+- **Checks.** The build stops if the UK years are not 2023 to 2025, or if a mineral's world total changes more than
+  twofold between years, which would show a change of unit between editions. Units agree across the editions; the
+  2025 edition labels titanium concentrates in metric tons, but its figures match the 2026 edition's thousand metric
+  tons, so it is a labelling slip, not a different unit.
+- **Caveats.** The two sides measure different things: the UK side is the weight of every product in a mineral's
+  Annex 5 codes, by country of origin, and the world side is output at one stage, by producing country. Figures
+  USGS withholds (W, for some United States production) are missing from the country sums but can be part of the
+  world totals, and "Other countries" is never taken as the largest producer. The chart shows a gap between the two
+  measures, not a traced supply chain: it cannot show where a supplier's own material came from.
 
 ## Import prices
 

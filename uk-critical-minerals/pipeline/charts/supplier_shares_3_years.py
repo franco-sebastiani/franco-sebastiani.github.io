@@ -1,13 +1,14 @@
 """Chart table: each country's share of UK imports of each critical mineral, latest three years, for a map.
 
 Question:  where do UK imports of each critical mineral come from, and how concentrated are they?
-Decisions: the method of pipeline/supplier_shares.py (see DATA.md, The 60% test): each named country of origin's
-           imports of a mineral over all of its imports, confidential ones included, with the imports of the latest
-           three complete calendar years added together, as for the 60% test chart. Wide, as the course's dropdown
-           map (Lecture 9): one row per supplier country and one column per mineral, 0 where the country supplied
-           none of it. country_iso_numeric is the country's ISO 3166-1 numeric code as three digits, the id the
-           world map uses: from HMRC's two-letter code with pycountry, except Serbia, which HMRC codes XS, the
-           pre-ISO code, where ISO uses RS; Kosovo (XK) has no ISO code, so it has no id and cannot be drawn.
+Decisions: the method of pipeline/supplier_shares.py (see DATA.md, The 60% test): each named country of
+           origin's imports of a mineral over all of its imports, by weight, confidential ones included, with the
+           imports of the latest three complete calendar years added together, as for the 60% test chart. Wide, as
+           the course's dropdown map (Lecture 9): one row per supplier country and one column per mineral, 0 where
+           the country supplied none of it. country_iso_numeric is the country's ISO 3166-1 numeric code as three
+           digits, the id the world map uses: from HMRC's two-letter code with pycountry, except Serbia, which HMRC
+           codes XS, the pre-ISO code, where ISO uses RS; Kosovo (XK) has no ISO code, so it has no id and cannot
+           be drawn.
 Output:    data/processed/supplier_shares_3_years.csv
            (date, country_name, country_iso_numeric, then one column per critical mineral, by name, with the
             country's share in percent), where date is the first day of the three years

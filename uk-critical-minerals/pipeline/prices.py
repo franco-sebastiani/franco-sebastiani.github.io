@@ -16,10 +16,9 @@ Method:    a geometric Laspeyres index, 2022 = 100. Each CN8 code's price per kg
 
 import numpy as np
 
-from processing import critical_imports, load_minerals   # critical_imports: the shared selection
+from processing import critical_imports, load_minerals, quantity_kg   # the shared selection and weights
 
 BASE_YEAR = 2022
-PRECIOUS_METALS = 7110         # HS heading of platinum group metals, whose supplementary unit is grams
 CONTROLS, NO_CONTROLS = "Yes", "No"   # china_export_controls: is the mineral under Chinese export controls?
 
 
@@ -30,10 +29,8 @@ def price_index(records):
     lies behind it, value_gbp (the period's import value, all records) and kg (the quantity of the records in
     the index).
     """
-    # Quantity in kg: net mass, except for the precious metals of HS 7110 (platinum group), which HMRC
-    # records more precisely in grams as their supplementary unit
-    precious = records["CommodityId"] // 10_000 == PRECIOUS_METALS
-    records = records.assign(kg=records["NetMass"].where(~precious, records["SuppUnit"] / 1000))
+    # Quantity in kg: net mass, except for the platinum group metals, recorded in grams (processing.quantity_kg)
+    records = records.assign(kg=quantity_kg(records))
     priced = records[(records["kg"] > 0) & (records["Value"] > 0)]
 
     # Each code's 2022 price per kg, and its share of its mineral's 2022 import value

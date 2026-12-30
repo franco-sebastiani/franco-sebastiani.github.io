@@ -25,7 +25,7 @@ help:
 	@echo "make ots       pipeline/fetch_ots.py"
 	@echo "make recyclable pipeline/fetch_ots_recyclable.py"
 	@echo "make abs       pipeline/fetch_ons_abs.py"
-	@echo "make usgs      pipeline/fetch_usgs_mcs.py"
+	@echo "make usgs      pipeline/fetch_usgs_mcs.py and fetch_usgs_mcs2025_world.py"
 	@echo "make prices    pipeline/fetch_ons_prices.py"
 	@echo "make interim   pipeline/build_interim.py"
 	@echo "make charts    pipeline/build_charts.py (every chart; to build one, run the script with its chart ID)"
@@ -55,6 +55,7 @@ abs:
 
 usgs:
 	$(PYTHON) pipeline/fetch_usgs_mcs.py
+	$(PYTHON) pipeline/fetch_usgs_mcs2025_world.py
 
 prices:
 	$(PYTHON) pipeline/fetch_ons_prices.py

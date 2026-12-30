@@ -154,6 +154,16 @@
       "sources": [
         "wb_wdi"
       ]
+    },
+    "world_vs_uk_concentration": {
+      "coverage": "2023-01/2025-12",
+      "data": "uk-critical-minerals/data/processed/world_vs_uk_concentration.csv",
+      "live": false,
+      "retrieved": "2026-12-23",
+      "sources": [
+        "hmrc_ots",
+        "usgs_mcs"
+      ]
     }
   },
   "sources": {
@@ -200,7 +210,7 @@
       "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/gd74/ppi"
     },
     "usgs_mcs": {
-      "access": "2026 data release, CSV download through the ScienceBase item API",
+      "access": "the 2026 and 2025 data releases, through the ScienceBase item API: the 2026 file (prices, and world production for 2024 and 2025, the latter estimated) and the 2025 world production file (for 2023)",
       "licence": "Public domain (CC0 1.0)",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "name": "USGS Mineral Commodity Summaries",

@@ -7,6 +7,7 @@ manifest (data/processed/manifest.json), which the project page reads for the li
 
 import json
 import tomllib
+import zipfile
 
 import pandas as pd
 
@@ -26,6 +27,7 @@ RECYCLABLE_PROVENANCE_FILE = INTERIM_DIR / "ots_recyclable_provenance.json"
 ONS_PRICES_FILE = INTERIM_DIR / "ons_prices.parquet"
 ONS_PRICES_PROVENANCE_FILE = INTERIM_DIR / "ons_prices_provenance.json"
 USGS_FILE = RAW_DIR / "usgs_mcs2026.csv"   # saved by fetch_usgs_mcs.py
+USGS_2025_WORLD_FILE = RAW_DIR / "usgs_mcs2025_world.zip"   # saved by fetch_usgs_mcs2025_world.py
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 MANIFEST_FILE = PROCESSED_DIR / "manifest.json"
 
@@ -101,6 +103,22 @@ def load_usgs():
     return usgs
 
 
+def load_usgs_world_2025():
+    """Load the world production table of the USGS Mineral Commodity Summaries 2025 (data/raw/, inside its zip).
+
+    One row per commodity, country and type of production, with production in PROD_2023 and PROD_EST_ 2024 as
+    published. Text is stripped of the stray spaces the file has, and prod_2023 holds 2023 production as a number
+    (codes such as W, withheld, become missing).
+    """
+    with zipfile.ZipFile(USGS_2025_WORLD_FILE) as archive:
+        with archive.open("MCS2025_World_Data.csv") as f:
+            world = pd.read_csv(f, dtype=str)
+    for column in ["COMMODITY", "COUNTRY", "TYPE", "UNIT_MEAS"]:
+        world[column] = world[column].str.strip()
+    world["prod_2023"] = pd.to_numeric(world["PROD_2023"].str.replace(",", "", regex=False), errors="coerce")
+    return world
+
+
 def load_dataset(source):
     """The interim table for a data source, as chart scripts receive it in select()."""
     loaders = {"hmrc_ots": load_interim, "hmrc_ots_recyclable": load_recyclable_trade, "ons_abs": load_abs,
@@ -119,6 +137,16 @@ def interim_retrieved(source="hmrc_ots"):
         provenance = json.load(f)
     dates = sorted({entry["retrieved"][:10] for entry in provenance.values()})
     return dates[0] if len(dates) == 1 else f"{dates[0]}/{dates[-1]}"
+
+
+PRECIOUS_METALS = 7110   # HS heading of the platinum group metals, whose supplementary unit is grams
+
+
+def quantity_kg(records):
+    """Each OTS record's quantity in kg: its net mass, except for the platinum group metals of HS 7110, whose
+    quantity HMRC records in grams, as a supplementary unit."""
+    precious = records["CommodityId"] // 10_000 == PRECIOUS_METALS
+    return records["NetMass"].where(~precious, records["SuppUnit"] / 1000)
 
 
 def critical_imports(ots, from_year=2022):
