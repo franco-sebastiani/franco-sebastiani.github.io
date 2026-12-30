@@ -66,6 +66,16 @@
         "hmrc_ots"
       ]
     },
+    "scrap_exports_share_of_demand": {
+      "coverage": "2023-01/2025-12",
+      "data": "uk-critical-minerals/data/processed/scrap_exports_share_of_demand.csv",
+      "live": false,
+      "retrieved": "2026-12-30",
+      "sources": [
+        "hmrc_ots",
+        "eurostat_rrm"
+      ]
+    },
     "scrap_trade_balance": {
       "coverage": "2023-01/2025-12",
       "data": "uk-critical-minerals/data/processed/scrap_trade_balance.csv",

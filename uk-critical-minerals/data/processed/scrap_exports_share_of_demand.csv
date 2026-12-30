@@ -1,0 +1,8 @@
+date,mineral,mineral_name,demand_tonnes,scrap_exports_tonnes,scrap_imports_tonnes,net_scrap_exports_share
+2023-01-01,iron,Iron,6554017,7624112,269057,112.2
+2023-01-01,aluminium,Aluminium,912420,612705,99497,56.2
+2023-01-01,tungsten,Tungsten,1155,835,464,32.1
+2023-01-01,zinc,Zinc,34202,3419,1023,7.0
+2023-01-01,titanium,Titanium,204020,6104,6730,-0.3
+2023-01-01,nickel,Nickel,121422,15371,18448,-2.5
+2023-01-01,cobalt,Cobalt,8977,812,1155,-3.8

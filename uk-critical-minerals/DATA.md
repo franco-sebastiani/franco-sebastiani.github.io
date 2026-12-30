@@ -177,11 +177,32 @@ follows notebook 05.
 
 Vision 2035 aims for 20% of total annual UK industrial demand for critical minerals to be met through recycling of
 products by 2035 (p. 12). Unlike the 60% target, the strategy gives no measure for it, and no published statistic
-reports how much UK demand UK recycling meets. The recycling chart (`scrap_trade_balance`) therefore uses a proxy:
-whether recyclable waste that carries critical minerals leaves the UK or stays, since material that leaves cannot
-count towards the target. The strategy itself names waste exports as a policy area for the forthcoming Circular
-Economy Growth Plan for England.
+reports how much UK demand UK recycling meets. The recycling chart therefore uses a proxy, built from recyclable
+waste that carries critical minerals, since material that leaves the UK cannot count towards the target. The
+strategy itself names waste exports as a policy area for the forthcoming Circular Economy Growth Plan for England.
 
+- **What the chart shows.** `scrap_exports_share_of_demand`: for each of seven metals, the scrap the UK exports
+  minus the scrap it imports, as a share of UK demand for the metal, in tonnes, as yearly averages over the latest
+  three complete years. Tonnes are the strategy's unit for demand (technical annex, Annex 2), and demand follows the
+  annex's method (Annex 4) applied to all imports: the average yearly imports of the metal's Annex 5 codes, which
+  matches the target's "total" demand. Annex 2's own 2024 figures cover growth-sector demand only (aluminium
+  578,300 tonnes, against about 912,000 tonnes of imports a year), and have no figure for iron or zinc, which are
+  not growth minerals. The earlier table `scrap_trade_balance` (each stream's export and import balance, by value)
+  is kept but not drawn.
+- **The price check, and the seven metals.** Each stream's records were checked for implausible prices per tonne,
+  over 2023 to 2025, against the typical (median) record of the stream. The seven metals' records cluster: iron and
+  steel exports (£322 a tonne overall, typical record £365), aluminium (£1,482 and £1,456), cobalt, titanium,
+  tungsten, nickel and zinc. Their imports vary more (about a quarter of nickel and zinc import weight is priced far
+  below typical, and iron and steel imports mix stainless and ordinary grades), but exports dominate their net
+  figures. Left out: magnesium (exports at about £300 a tonne, a third of its imports' price, with five bulk
+  shipments to Turkey carrying 72% of the weight, most plausibly steel scrap under the wrong code); tin (93% of export
+  weight at £355 a tonne, against a typical record of £12,304); platinum (its scrap weight is mostly carrier material,
+  such as spent catalysts); tantalum and the six-metal code (prices per tonne vary widely); antimony, rhenium and
+  manganese (under £1m traded in three years, in 12 records or fewer); and batteries and electronic waste (mixed
+  products whose tonnes do not measure their mineral content).
+- **Caveats for the share.** Tonnes of scrap are not tonnes of metal (scrap carries other material), so the share is
+  an upper bound. Records without a net mass are left out (13% of zinc scrap imports by value). The iron and steel
+  stream includes stainless and alloy steel scrap, whose nickel is not counted under nickel.
 - **Which codes.** `config/recyclable.toml` lists the streams and their CN8 codes. The codes come from Eurostat's
   list for its indicator "Trade in recyclable raw materials" (last updated October 2024). A code on that list is
   used when it also contains critical minerals (it names one, Eurostat classes it as ferrous metal, or it is spent
@@ -197,9 +218,9 @@ Economy Growth Plan for England.
   six-metal code carries the UK's trade in those metals' scrap, while the separate codes for gallium and indium,
   germanium, and niobium and rhenium have none. Retired codes stay in the list and have no trade after they were
   retired; streams with no trade in the period are left out of the chart.
-- **The balance.** For each stream over the latest three complete years, by value, with every partner:
-  (exports − imports) / (exports + imports), in percent, from +100 (the UK only exports it) to −100 (it only
-  imports it).
+- **The balance table.** `scrap_trade_balance`, for each stream over the latest three complete years, by value, with
+  every partner: (exports − imports) / (exports + imports), in percent, from +100 (the UK only exports it) to −100
+  (it only imports it).
 - **Limits.** Trade is not recycling: exported scrap is likely recycled abroad, and imported scrap may be processed
   and re-exported. Iron, steel and aluminium dominate the values. Eurostat calls its list an approximation, and its
   codes mix scrap from production with scrap from products.
