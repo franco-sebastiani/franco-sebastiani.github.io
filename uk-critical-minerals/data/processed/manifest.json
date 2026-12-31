@@ -222,7 +222,7 @@
     },
     "usgs_mcs": {
       "access": "the 2026 and 2025 data releases, through the ScienceBase item API: the 2026 file (prices, and world production for 2024 and 2025, the latter estimated) and the 2025 world production file (for 2023)",
-      "licence": "Public domain (CC0 1.0)",
+      "licence": "Public domain, CC0 1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "name": "USGS Mineral Commodity Summaries",
       "url": "https://www.usgs.gov/data/mineral-commodity-summaries-2026-data-release"
@@ -238,7 +238,7 @@
       "access": "the world map at 110m resolution (countries identified by ISO 3166-1 numeric codes), linked from the PP434 course library",
       "licence": "ISC; map data from Natural Earth, public domain",
       "licence_url": "https://github.com/topojson/world-atlas/blob/master/LICENSE.md",
-      "name": "World Atlas TopoJSON (from Natural Earth)",
+      "name": "World Atlas TopoJSON",
       "url": "https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/main/charts/maps/geoWorld.json"
     }
   }

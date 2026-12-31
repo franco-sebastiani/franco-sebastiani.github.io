@@ -42,7 +42,7 @@ licence_url = ""
 name = "USGS Mineral Commodity Summaries"
 access = "the 2026 and 2025 data releases, through the ScienceBase item API: the 2026 file (prices, and world production for 2024 and 2025, the latter estimated) and the 2025 world production file (for 2023)"
 url = "https://www.usgs.gov/data/mineral-commodity-summaries-2026-data-release"
-licence = "Public domain (CC0 1.0)"
+licence = "Public domain, CC0 1.0"
 licence_url = "https://creativecommons.org/publicdomain/zero/1.0/"
 
 [ons_prices]
@@ -53,7 +53,7 @@ licence = "Open Government Licence v3.0"
 licence_url = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
 
 [world_atlas]
-name = "World Atlas TopoJSON (from Natural Earth)"
+name = "World Atlas TopoJSON"
 access = "the world map at 110m resolution (countries identified by ISO 3166-1 numeric codes), linked from the PP434 course library"
 url = "https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/main/charts/maps/geoWorld.json"
 licence = "ISC; map data from Natural Earth, public domain"
