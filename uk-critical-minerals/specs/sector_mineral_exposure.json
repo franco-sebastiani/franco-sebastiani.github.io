@@ -1,48 +1,98 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "anchor": "start",
     "text": "UK's industries supported by critical mineral",
-    "color": "#000000",
-    "fontSize": 14,
-    "subtitle": ["* Industries where ONS ommits some sub industries, so the figures are higher", "Source: ONS Annual Business Survey; Critical Minerals Task and Finish Group"],
-    "subtitleFontSize": 12,
-    "subtitleColor": "#00000099"
+    "subtitle": "* Industries where ONS omits some sub-industries; reported figures are therefore minimum estimates."
   },
-  "height": {"step": 32},
-  "width": {"step": 32},
-  "background": "#ffffff",
-  "view": {"fill": "#ffffff", "strokeOpacity": 0},
+  "height": {
+    "step": 32
+  },
+  "width": {
+    "step": 32
+  },
   "data": {
     "url": "https://raw.githubusercontent.com/franco-sebastiani/franco-sebastiani.github.io/main/uk-critical-minerals/data/processed/sector_mineral_exposure.csv",
-    "format": {"type": "csv", "parse": {"top_supplier_share": "number", "agva_gbp_bn": "number"}}
+    "format": {
+      "type": "csv",
+      "parse": {
+        "top_supplier_share": "number",
+        "agva_gbp_bn": "number"
+      }
+    }
   },
-  "mark": {"type": "rect", "stroke": "white", "strokeWidth": 2},
+  "mark": {
+    "type": "rect",
+    "stroke": "white",
+    "strokeWidth": 2
+  },
   "encoding": {
     "x": {
       "field": "mineral_name",
       "type": "nominal",
-      "axis": {"title": null, "labelAngle": -40},
-      "sort": {"field": "top_supplier_share", "op": "max", "order": "descending"}
+      "axis": {
+        "title": null,
+        "labelAngle": -40
       },
+      "sort": {
+        "field": "top_supplier_share",
+        "op": "max",
+        "order": "descending"
+      }
+    },
     "y": {
       "field": "sector_label",
       "type": "nominal",
-      "axis": {"title": "", "titleColor": "#122B39", "grid": false, "labelLimit": 300},
-      "sort": {"field": "agva_gbp_bn", "op": "max", "order": "descending"}
+      "axis": {
+        "title": "",
+        "grid": false,
+        "labelLimit": 300
       },
+      "sort": {
+        "field": "agva_gbp_bn",
+        "op": "max",
+        "order": "descending"
+      }
+    },
     "color": {
       "field": "top_supplier_share",
       "type": "quantitative",
-      "scale": {"domain": [0, 60, 60.05, 100], "range": ["#c6dbef", "#08306b", "#cb181d", "#cb181d"]},
-      "legend": {"title": "Largest supplier's share (%)", "titleLimit": 300}
+      "scale": {
+        "domain": [
+          0,
+          60,
+          60.05,
+          100
+        ],
+        "range": [
+          "#c6dbef",
+          "#08306b",
+          "#cb181d",
+          "#cb181d"
+        ]
       },
+      "legend": {
+        "title": "Largest supplier's share (%)",
+        "titleLimit": 300
+      }
+    },
     "tooltip": [
-      {"field": "sector", "title": "Industry"},
-      {"field": "mineral_name", "title": "Mineral"},
-      {"field": "top_supplier", "title": "Largest UK supplier"},
-      {"field": "top_supplier_share", "title": "Its share of UK imports (%)"}
-      ]
+      {
+        "field": "sector",
+        "title": "Industry"
+      },
+      {
+        "field": "mineral_name",
+        "title": "Mineral"
+      },
+      {
+        "field": "top_supplier",
+        "title": "Largest UK supplier"
+      },
+      {
+        "field": "top_supplier_share",
+        "title": "Its share of UK imports (%)"
+      }
+    ]
   },
   "config": {}
 }

@@ -1,33 +1,52 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "anchor": "start",
     "text": "UK's largest supplier share per critical mineral",
-    "color": "#000000",
-    "fontSize": 14,
-    "subtitle": ["Total imports supply of the last 3 years", "Source: HMRC Overseas Trade Statistics"],
-    "subtitleFontSize": 12,
-    "subtitleColor": "#00000099"
+    "subtitle": [
+      "Largest supplier's share of UK imports by weight, 2023 to 2025"
+    ]
   },
-  "height": {"step": 16},
+  "height": {
+    "step": 16
+  },
   "width": "container",
-  "autosize": {"type": "fit-x", "contains": "padding"},
-  "background": "#ffffff",
-  "view": {"fill": "#ffffff", "strokeOpacity": 0},
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
   "data": {
     "url": "https://raw.githubusercontent.com/franco-sebastiani/franco-sebastiani.github.io/main/uk-critical-minerals/data/processed/top_supplier_share_3_years.csv",
-    "format": {"type": "csv", "parse": {"top_supplier_share": "number"}}
+    "format": {
+      "type": "csv",
+      "parse": {
+        "top_supplier_share": "number",
+        "imports_tonnes": "number"
+      }
+    }
   },
   "mark": "bar",
   "encoding": {
     "x": {
       "field": "top_supplier_share",
       "type": "quantitative",
-      "scale": {"domain": [0, 100]},
+      "scale": {
+        "domain": [
+          0,
+          100
+        ]
+      },
       "axis": {
-        "title": "Share of the largest country supplier", "titleColor": "#122B39", "tickCount": 5,
-        "grid": true, "gridColor": "#555555",
-        "gridOpacity": {"condition": {"test": "datum.value === 60", "value": 1}, "value": 0},
+        "title": "Share of the largest country supplier",
+        "tickCount": 5,
+        "grid": true,
+        "gridColor": "#57606a",
+        "gridOpacity": {
+          "condition": {
+            "test": "datum.value === 60",
+            "value": 1
+          },
+          "value": 0
+        },
         "labelExpr": "datum.label + '%'",
         "zindex": 1
       }
@@ -35,12 +54,33 @@
     "y": {
       "field": "mineral_name",
       "type": "nominal",
-      "axis": {"title": "", "titleColor": "#122B39", "grid": false},
+      "axis": {
+        "title": "",
+        "grid": false
+      },
       "sort": "-x"
     },
-    "tooltip": [{"field": "top_supplier", "title": "Largest supplier"},
-            {"field": "top_supplier_share", "title": "Share (%)"},
-            {"field": "imports_gbp_m", "title": "UK imports (£m)"}]
+    "color": {
+      "condition": {
+        "test": "datum.cap_test === 'Above 60%'",
+        "value": "#cb181d"
+      },
+      "value": "#4c78a8"
     },
-  "config": {}
+    "tooltip": [
+      {
+        "field": "top_supplier",
+        "title": "Largest supplier"
+      },
+      {
+        "field": "top_supplier_share",
+        "title": "Share (%)"
+      },
+      {
+        "field": "imports_tonnes",
+        "title": "UK imports, 2023 to 2025 (tonnes)",
+        "format": ",.0f"
+      }
+    ]
+  }
 }

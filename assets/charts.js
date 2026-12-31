@@ -9,8 +9,9 @@
 // specific.
 //
 // Most charts follow their container by themselves ("width": "container"). This script adds what Vega-Lite cannot
-// do: it wraps titles that would be wider than the screen, and sizes charts made of side-by-side views (the map),
-// side by side where there is room and stacked on narrow screens. Charts are redrawn when their width changes.
+// do: it wraps titles that would be wider than the screen, sizes charts made of side-by-side views (the map), side
+// by side where there is room and stacked on narrow screens, and narrows fixed-width columns (the industry matrix)
+// only where they would not fit. Charts are redrawn when their width changes.
 
 const PROJECT = "/uk-critical-minerals";
 const MANIFEST = `${PROJECT}/data/processed/manifest.json`;
@@ -105,13 +106,19 @@ function wrapText(text, font, width) {
   return lines;
 }
 
-// Wraps the title and subtitle, which Vega would otherwise draw on one line, however wide
-function wrapTitle(spec, width) {
+// Wraps the title and subtitle, which Vega would otherwise draw on one line, however wide. The text is measured in
+// the font Vega will use: the spec's own settings first, then the theme's.
+function wrapTitle(spec, width, config) {
   const title = spec.title;
   if (!title || typeof title !== "object") return;
+  const style = Object.assign({}, config.title, title);
+  const family = style.font || config.font || "sans-serif";
   const lines = (value, font) => [].concat(value).flatMap(text => wrapText(text, font, width));
-  title.text = lines(title.text, `bold ${title.fontSize || 13}px sans-serif`);
-  if (title.subtitle) title.subtitle = lines(title.subtitle, `${title.subtitleFontSize || 12}px sans-serif`);
+  title.text = lines(title.text, `${style.fontWeight || "bold"} ${style.fontSize || 13}px ${family}`);
+  if (title.subtitle) {
+    title.subtitle = lines(title.subtitle,
+                           `${style.subtitleFontWeight || "normal"} ${style.subtitleFontSize || 12}px ${family}`);
+  }
 }
 
 // Resizes one view; a map projection with a fixed zoom is scaled with it, so it shows the same area
@@ -144,6 +151,39 @@ function fitViews(spec, width) {
   }
 }
 
+// A chart with a fixed width per column (the industry matrix) keeps it wherever it fits. Where it would be wider
+// than the screen, its columns share the width instead; and where they would then be too narrow to read, a grid of
+// two category axes is turned on its side, so its longer list runs down the screen, with the legend underneath.
+const MIN_COLUMN = 24;   // pixels: narrower than this, columns are too thin to read
+
+function columnStep(spec) {
+  return spec.width && typeof spec.width === "object" ? spec.width.step : null;
+}
+
+function narrowColumns(spec) {
+  spec.width = "container";
+  spec.autosize = { type: "fit-x", contains: "padding" };
+}
+
+function turnOnItsSide(spec) {
+  const encoding = spec.encoding;
+  const step = columnStep(spec);
+  [encoding.x, encoding.y] = [encoding.y, encoding.x];
+  encoding.x.axis = Object.assign({}, encoding.x.axis, { labelAngle: -45, labelAlign: "right" });
+  encoding.y.axis = Object.assign({}, encoding.y.axis, { labelAngle: 0 });
+  spec.height = { step };
+  narrowColumns(spec);
+  if (encoding.color && encoding.color.legend !== null) {
+    encoding.color.legend = Object.assign({}, encoding.color.legend,
+                                          { orient: "bottom", direction: "horizontal" });
+  }
+}
+
+function canTurn(spec) {
+  const encoding = spec.encoding || {};
+  return Boolean(encoding.x && encoding.y && encoding.x.type === "nominal" && encoding.y.type === "nominal");
+}
+
 // ---------- Drawing ----------
 
 const charts = new Map();   // figure -> { spec, result, width }
@@ -157,13 +197,24 @@ async function draw(figure) {
   const chart = charts.get(figure);
   const box = figure.querySelector("div");
   const width = Math.floor(innerWidth(box));
+  const config = await theme;
   const spec = JSON.parse(JSON.stringify(chart.spec));   // a fresh copy: each drawing starts from the original
-  wrapTitle(spec, width);
+  wrapTitle(spec, width, config);
   fitViews(spec, width);
   if (chart.result) chart.result.finalize();
   chart.width = width;
   try {
-    chart.result = await vegaEmbed(box, spec, { config: await theme });
+    chart.result = await vegaEmbed(box, spec, { config });
+    const step = columnStep(spec);
+    if (step && box.scrollWidth > box.clientWidth + 1) {
+      // How wide each column would be if the columns shared the space left beside the labels and the legend
+      const columns = chart.result.view.scale("x").domain().length;
+      const besides = box.scrollWidth - step * columns;
+      if ((width - besides) / columns >= MIN_COLUMN || !canTurn(spec)) narrowColumns(spec);
+      else turnOnItsSide(spec);
+      chart.result.finalize();
+      chart.result = await vegaEmbed(box, spec, { config });
+    }
   } catch (error) {
     box.textContent = "This chart could not be loaded.";
     console.error(figure.dataset.chart, error);
