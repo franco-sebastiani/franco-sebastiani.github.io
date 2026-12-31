@@ -52,6 +52,28 @@ https://franco-sebastiani.github.io/project.html.
 
 Methodological choices, such as why trade data starts in January 2022, are documented in [DATA.md](DATA.md).
 
+## Visual language
+
+All charts share one theme, [`assets/vega-theme.json`](../assets/vega-theme.json), which `assets/charts.js` applies
+to every chart, so fonts, colours, axes and legends are set in one place, as the Economics Observatory's
+visualisation guidelines recommend. A spec sets only what is specific to its chart. To preview a spec in the Vega
+Editor with the site's look, paste the theme into the editor's Config tab.
+
+| Element | Rule |
+| --- | --- |
+| Main data colour | Blue `#4c78a8`, for every mark that has no special meaning |
+| Above 60% | Red `#cb181d`, and only that; always paired with position past the 60% line or a label (double encoding) |
+| Shares on a scale | Light to dark blue up to 60% (`#c6dbef` to `#08306b`), red above |
+| Before and after China's export controls | Light blue `#8bb8dd` before, the main blue after; grey `#8c959f` for minerals without controls |
+| No data | One light grey (`#eeeeee`) |
+| Structure | Axes, ticks, labels, axis titles, legends and annotations in grey `#57606a` |
+| Reference lines | The 60% target solid; comparisons dashed (the UK) or dotted (the world average); neutral guides light grey |
+| Text | The page's system font; titles describe what the chart shows, subtitles name the measure, unit and period; sources go in the caption under each chart |
+
+Blue and red stay distinguishable for the three common types of colour blindness, while red and green do not
+(PP434 Lecture 3). The main blue and red have at least 4.5:1 contrast with the white chart background, and every
+text colour at least 6:1.
+
 ## Reproducing the data
 
 Raw data is not committed to the repository. The pipeline rebuilds it, one `make` command per stage, run from this

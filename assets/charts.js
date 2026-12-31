@@ -4,12 +4,17 @@
 // specs/CHART_ID.json and the caption comes from data/processed/manifest.json, which the pipeline rewrites on
 // every build, so sources, periods and retrieval dates update with the data and are never typed by hand.
 //
+// Every chart is drawn with the site's shared theme, assets/vega-theme.json (fonts, colours, axes, legends), so
+// the charts share one visual language; a spec's own settings override the theme where a chart needs something
+// specific.
+//
 // Most charts follow their container by themselves ("width": "container"). This script adds what Vega-Lite cannot
 // do: it wraps titles that would be wider than the screen, and sizes charts made of side-by-side views (the map),
 // side by side where there is room and stacked on narrow screens. Charts are redrawn when their width changes.
 
 const PROJECT = "/uk-critical-minerals";
 const MANIFEST = `${PROJECT}/data/processed/manifest.json`;
+const THEME = "/assets/vega-theme.json";
 const STACK_BELOW = 600;   // narrower than this (in pixels), side-by-side views are stacked
 const SIDE_SPACE = 120;    // room for the legend and gaps beside side-by-side views (measured at 112 to 116)
 const STACK_SPACE = 80;    // room for the legend beside stacked views (measured at about 72)
@@ -143,6 +148,11 @@ function fitViews(spec, width) {
 
 const charts = new Map();   // figure -> { spec, result, width }
 
+// The shared theme, loaded once; if it cannot be read, charts are drawn with Vega's defaults
+const theme = fetch(THEME)
+  .then(response => (response.ok ? response.json() : {}))
+  .catch(error => { console.error(error); return {}; });
+
 async function draw(figure) {
   const chart = charts.get(figure);
   const box = figure.querySelector("div");
@@ -153,7 +163,7 @@ async function draw(figure) {
   if (chart.result) chart.result.finalize();
   chart.width = width;
   try {
-    chart.result = await vegaEmbed(box, spec);
+    chart.result = await vegaEmbed(box, spec, { config: await theme });
   } catch (error) {
     box.textContent = "This chart could not be loaded.";
     console.error(figure.dataset.chart, error);
