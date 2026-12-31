@@ -1,8 +1,8 @@
 /* Site styles, shared by every page.
  *
  * Two parts: a base for all pages (text, headings, links, navigation, footer), and rules for the project page,
- * whose classes start with project_ so they cannot affect other pages. Text sits in a 760px column, a comfortable
- * reading width; the project's charts may use up to 960px, centred under the text.
+ * whose classes start with project_ so they cannot affect other pages. Text and charts share one column of up to
+ * 760px, a comfortable reading width, which narrows to the screen on smaller devices.
  *
  * Night mode follows the device's setting, unless the reader chooses with the toggle that theme.js adds to the
  * navigation, which sets data-theme on <html>. Charts keep their own colours on light cards in night mode. */
@@ -21,7 +21,6 @@
     --card-background: transparent;   /* charts need no card on a white page */
     --card-padding: 0;
     --text-width: 760px;
-    --figure-width: 960px;
 }
 
 /* Night colours, every text colour at 8:1 contrast or more: when the device asks for them and the reader has not
@@ -57,7 +56,7 @@
 /* ---------- Base, for every page ---------- */
 
 body {
-    max-width: var(--figure-width);
+    max-width: var(--text-width);
     margin: 0 auto;
     padding: 0 1.25rem;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -187,9 +186,9 @@ footer p {
 
 /* ---------- Project page ---------- */
 
-/* A chart and its caption, wider than the text when the screen allows */
+/* A chart and its caption, in the same column as the text */
 .project_chart {
-    max-width: var(--figure-width);
+    max-width: var(--text-width);
     margin: 1.75rem auto;
 }
 
