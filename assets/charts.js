@@ -1,11 +1,20 @@
-// Draws every chart on the project page and writes its caption from the pipeline's manifest.
+// Draws every chart on the project page, sized to fit the screen, and writes its caption from the manifest.
 //
 // Each chart sits in <figure data-chart="CHART_ID"> with an empty <div> and <figcaption> inside. The spec is
 // specs/CHART_ID.json and the caption comes from data/processed/manifest.json, which the pipeline rewrites on
 // every build, so sources, periods and retrieval dates update with the data and are never typed by hand.
+//
+// Most charts follow their container by themselves ("width": "container"). This script adds what Vega-Lite cannot
+// do: it wraps titles that would be wider than the screen, and sizes charts made of side-by-side views (the map),
+// side by side where there is room and stacked on narrow screens. Charts are redrawn when their width changes.
 
 const PROJECT = "/uk-critical-minerals";
 const MANIFEST = `${PROJECT}/data/processed/manifest.json`;
+const STACK_BELOW = 600;   // narrower than this (in pixels), side-by-side views are stacked
+const SIDE_SPACE = 120;    // room for the legend and gaps beside side-by-side views (measured at 112 to 116)
+const STACK_SPACE = 80;    // room for the legend beside stacked views (measured at about 72)
+
+// ---------- Captions ----------
 
 // "2023-01" -> "January 2023"; "2026-12-23" -> "23 December 2026"
 function formatMonth(value) {
@@ -64,20 +73,125 @@ function caption(id, manifest) {
   return parts;
 }
 
-let drawn = false;
+// ---------- Fitting a chart to its width ----------
+
+// The width inside the chart's box, without the padding of its night-mode card
+function innerWidth(box) {
+  const style = getComputedStyle(box);
+  return box.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+}
+
+// Splits text into lines no wider than `width` when set in `font`, measured by the browser
+function wrapText(text, font, width) {
+  wrapText.context = wrapText.context || document.createElement("canvas").getContext("2d");
+  wrapText.context.font = font;
+  const lines = [];
+  let line = "";
+  for (const word of String(text).split(" ")) {
+    const longer = line ? `${line} ${word}` : word;
+    if (line && wrapText.context.measureText(longer).width > width) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = longer;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+// Wraps the title and subtitle, which Vega would otherwise draw on one line, however wide
+function wrapTitle(spec, width) {
+  const title = spec.title;
+  if (!title || typeof title !== "object") return;
+  const lines = (value, font) => [].concat(value).flatMap(text => wrapText(text, font, width));
+  title.text = lines(title.text, `bold ${title.fontSize || 13}px sans-serif`);
+  if (title.subtitle) title.subtitle = lines(title.subtitle, `${title.subtitleFontSize || 12}px sans-serif`);
+}
+
+// Resizes one view; a map projection with a fixed zoom is scaled with it, so it shows the same area
+function resizeView(view, width, height) {
+  const projection = view.projection;
+  if (projection && projection.scale) {
+    if (projection.translate) {
+      projection.translate = [projection.translate[0] * width / view.width,
+                              projection.translate[1] * height / view.height];
+    }
+    projection.scale *= width / view.width;
+  }
+  view.width = Math.round(width);
+  view.height = Math.round(height);
+}
+
+// Side-by-side views with fixed widths: shrunk to fit where there is room, stacked where there is not
+function fitViews(spec, width) {
+  const views = spec.hconcat;
+  if (!views || !views.every(view => typeof view.width === "number" && typeof view.height === "number")) return;
+  if (width >= STACK_BELOW) {
+    const total = views.reduce((sum, view) => sum + view.width, 0);
+    const factor = Math.min(1, (width - SIDE_SPACE) / total);
+    views.forEach(view => resizeView(view, view.width * factor, view.height));
+  } else {
+    const each = width - STACK_SPACE;
+    views.forEach(view => resizeView(view, each, each * Math.min(view.height / view.width, 1.2)));
+    spec.vconcat = views;
+    delete spec.hconcat;
+  }
+}
+
+// ---------- Drawing ----------
+
+const charts = new Map();   // figure -> { spec, result, width }
+
+async function draw(figure) {
+  const chart = charts.get(figure);
+  const box = figure.querySelector("div");
+  const width = Math.floor(innerWidth(box));
+  const spec = JSON.parse(JSON.stringify(chart.spec));   // a fresh copy: each drawing starts from the original
+  wrapTitle(spec, width);
+  fitViews(spec, width);
+  if (chart.result) chart.result.finalize();
+  chart.width = width;
+  try {
+    chart.result = await vegaEmbed(box, spec);
+  } catch (error) {
+    box.textContent = "This chart could not be loaded.";
+    console.error(figure.dataset.chart, error);
+  }
+}
+
+// Redraws a chart when its width changes by a few pixels or more (a resized window, a rotated phone)
+const resized = new ResizeObserver(entries => {
+  entries.forEach(entry => {
+    const figure = entry.target;
+    const chart = charts.get(figure);
+    if (!chart || !chart.spec) return;
+    if (Math.abs(Math.floor(innerWidth(figure.querySelector("div"))) - chart.width) < 8) return;
+    clearTimeout(chart.timer);
+    chart.timer = setTimeout(() => draw(figure), 200);
+  });
+});
+
+let started = false;
 
 async function drawCharts() {
-  if (drawn) return;   // runs once, however the page signals that it is ready
-  drawn = true;
+  if (started) return;   // runs once, however the page signals that it is ready
+  started = true;
   const figures = document.querySelectorAll("figure[data-chart]");
 
-  figures.forEach(figure => {
+  figures.forEach(async figure => {
     const id = figure.dataset.chart;
-    const target = figure.querySelector("div");
-    vegaEmbed(target, `${PROJECT}/specs/${id}.json`).catch(error => {
-      target.textContent = "This chart could not be loaded.";
+    charts.set(figure, {});
+    try {
+      const response = await fetch(`${PROJECT}/specs/${id}.json`);
+      if (!response.ok) throw new Error(`spec: HTTP ${response.status}`);
+      charts.get(figure).spec = await response.json();
+      await draw(figure);
+      resized.observe(figure);
+    } catch (error) {
+      figure.querySelector("div").textContent = "This chart could not be loaded.";
       console.error(id, error);
-    });
+    }
   });
 
   // Captions are an addition: if the manifest cannot be read, the charts still show without them
