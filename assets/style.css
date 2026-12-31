@@ -2,20 +2,59 @@
  *
  * Two parts: a base for all pages (text, headings, links, navigation, footer), and rules for the project page,
  * whose classes start with project_ so they cannot affect other pages. Text sits in a 760px column, a comfortable
- * reading width; the project's charts may use up to 960px, centred under the text. */
+ * reading width; the project's charts may use up to 960px, centred under the text.
+ *
+ * Night mode follows the device's setting, unless the reader chooses with the toggle that theme.js adds to the
+ * navigation, which sets data-theme on <html>. Charts keep their own colours on light cards in night mode. */
 
-/* ---------- Base, for every page ---------- */
+/* ---------- Colours: day and night ---------- */
 
 :root {
+    color-scheme: light;
+    --background: #ffffff;
     --text: #1f2328;           /* body text: dark grey, softer than black */
     --muted: #57606a;          /* captions, notes, footer */
     --accent: #1f4e8c;         /* links: a dark blue close to the charts' blues */
     --visited: #6a4c93;        /* visited links: a muted purple, by convention (6.8:1 contrast on white) */
     --rule: #d8dee4;           /* dividing lines */
     --code-background: #f3f5f7;
+    --card-background: transparent;   /* charts need no card on a white page */
+    --card-padding: 0;
     --text-width: 760px;
     --figure-width: 960px;
 }
+
+/* Night colours, every text colour at 8:1 contrast or more: when the device asks for them and the reader has not
+ * chosen day mode, and whenever the reader chooses night mode. The two blocks hold the same values. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --background: #11161d;
+        --text: #e6edf3;
+        --muted: #a3adb8;
+        --accent: #8cb4ef;
+        --visited: #c4a7e7;
+        --rule: #313a46;
+        --code-background: #1d252f;
+        --card-background: #ffffff;   /* charts keep their colours on a light card */
+        --card-padding: 0.75rem;
+    }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --background: #11161d;
+    --text: #e6edf3;
+    --muted: #a3adb8;
+    --accent: #8cb4ef;
+    --visited: #c4a7e7;
+    --rule: #313a46;
+    --code-background: #1d252f;
+    --card-background: #ffffff;   /* charts keep their colours on a light card */
+    --card-padding: 0.75rem;
+}
+
+/* ---------- Base, for every page ---------- */
 
 body {
     max-width: var(--figure-width);
@@ -25,7 +64,7 @@ body {
     font-size: 1.0625rem;      /* 17px */
     line-height: 1.6;
     color: var(--text);
-    background: #ffffff;
+    background: var(--background);
 }
 
 /* Text elements share one centred column, narrower than the page */
@@ -123,6 +162,29 @@ footer p {
     margin-bottom: 0.5rem;
 }
 
+/* The day and night toggle, added to the navigation by theme.js */
+.theme_toggle {
+    margin-left: auto;
+    padding: 0.15rem 0.8rem;
+    font: inherit;
+    font-size: 0.875rem;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.theme_toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.theme_toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
 /* ---------- Project page ---------- */
 
 /* A chart and its caption, wider than the text when the screen allows */
@@ -138,6 +200,13 @@ footer p {
     max-width: 100%;
     overflow-x: auto;
     text-align: center;        /* centres charts narrower than the box, such as the industry matrix */
+    /* In night mode the chart sits on a light card, so its text and controls (the map's menu) stay dark */
+    background: var(--card-background);
+    padding: var(--card-padding);
+    border-radius: 8px;
+    color: #1f2328;
+    color-scheme: light;
+    box-sizing: border-box;
 }
 
 /* Sources, period and retrieval date, written by charts.js from the manifest */
