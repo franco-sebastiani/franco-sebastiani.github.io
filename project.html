@@ -1,99 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <!-- Compatibility -->
-        <!-- Specify character encoding to render characters correctly -->
-        <meta charset="utf-8">
-        <!-- Make it responsive for mobile devices -->
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        
-        <title>
-            Franco Sebastiani's Project
-        </title>
 
-        <!-- Text styles -->
-        <link rel="stylesheet" type="text/css" href="/assets/style.css">
+<head>
+    <!-- Compatibility -->
+    <!-- Specify character encoding to render characters correctly -->
+    <meta charset="utf-8">
+    <!-- Make it responsive for mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <!-- Icons -->
-        <!-- For standard desktop browsers -->
-        <link rel="icon" type="image/x-icon" href="/assets/favicon_io/favicon.ico">
-        <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_io/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon_io/favicon-16x16.png">
+    <title>
+        Project
+    </title>
 
-        <!-- For Apple devices (iPhones/iPads) -->
-        <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon_io/apple-touch-icon.png">
+    <!-- Text styles -->
+    <link rel="stylesheet" type="text/css" href="/assets/style.css">
 
-        <!-- For Android devices and web apps -->
-        <link rel="manifest" href="/assets/favicon_io/site.webmanifest">
+    <!-- Icons -->
+    <!-- For standard desktop browsers -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon_io/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon_io/favicon-16x16.png">
 
-        <!-- Load Vega, Vega-Lite, Vega-Embed scripts to enable interactive visualisations -->
-        <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
-        <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
-        <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
-    </head>
-    <body>
-        <!-- Navigation bar -->
-        <nav>
-            <a href="/index.html">Home</a>
-            <a href="/portfolio.html">Portfolio</a>
-            <a href="/project.html" aria-current="page">Project</a>
-        </nav>
-        
+    <!-- For Apple devices (iPhones/iPads) -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon_io/apple-touch-icon.png">
+
+    <!-- For Android devices and web apps -->
+    <link rel="manifest" href="/assets/favicon_io/site.webmanifest">
+
+    <!-- Load Vega, Vega-Lite, Vega-Embed scripts to enable interactive visualisations -->
+    <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+</head>
+
+<body>
+    <!-- Navigation bar -->
+    <nav>
+        <a href="/index.html">Home</a>
+        <a href="/portfolio.html">Portfolio</a>
+        <a href="/project.html" aria-current="page">Project</a>
+    </nav>
+
+    <main>
         <h1>
-            Franco Sebastiani's Project
+            Can the UK achieve its Vision 2035 for Critical Minerals?
         </h1>
-        
-        <p>
-            Welcome to my project! Here I will try to answer: Can the UK achieve their UK Critical Minerals
-            Strategy (Vision 2035)? [THIS IS A PLACEHOLDER TEXT, WILL REPLACE WITH ACTUAL CONTENT LATER]
-        </p>
-        
-        <p>
-            Placeholder text for the Chart 1. [THIS IS A PLACEHOLDER TEXT, WILL REPLACE WITH ACTUAL CONTENT LATER]
-        </p>
-        <div id="price-chart"></div>
-        <script>
-            vegaEmbed("#price-chart", "/uk-critical-minerals/specs/import_prices_before_after_controls.json");
-        </script>
 
-        <p>
-            Placeholder text for the Chart 2. [THIS IS A PLACEHOLDER TEXT, WILL REPLACE WITH ACTUAL CONTENT LATER]
-        </p>
-        <div id="exposure-chart"></div>
-        <script>
-        vegaEmbed("#exposure-chart", "/uk-critical-minerals/specs/sector_mineral_exposure.json");
-        </script>
+        <!-- Aim -->
+        <section id="aim">
+            <h2>Aim</h2>
+            <p>
+                The UK has set out a vision to achieve a resilient, sustainable supply of critical minerals by 2035. The
+                strategy establishes three targets, including ensuring that no more than 60% of the UK's annual demand
+                for any critical mineral is imported from a single supplier country. As this is the only target with a
+                published stated quantitative measure, this project examines whether the UK currently meets it.
+                To answer this question, the project analyses import prices, the exposure of UK industries to minerals
+                subject to Chinese export restrictions, supplier shares, global supply concentration, and supplier
+                stability. It also assesses the extent to which the 60% threshold reflects the broader security and
+                resilience of the UK's critical mineral supply chain.
+            </p>
+        </section>
 
-        <p>
-            Placeholder text for the Chart 3. [THIS IS A PLACEHOLDER TEXT, WILL REPLACE WITH ACTUAL CONTENT LATER]
-        </p>
-        <div id="supplier-share-chart"></div>
-        <script>
-            vegaEmbed("#supplier-share-chart", "/uk-critical-minerals/specs/top_supplier_share_3_years.json");
-        </script>
+        <!-- Data -->
+        <section id="data">
+            <h2>Data</h2>
+            <p>
+                [PLACEHOLDER: general data text]
+            </p>
+        </section>
 
-        <p>
-            Placeholder text for the Chart 4. [THIS IS A PLACEHOLDER TEXT, WILL REPLACE WITH ACTUAL CONTENT LATER]
-        </p>
-        <div id="supplier-map" style="aspect-ratio: 2 / 1;"></div>
-        <script>
-            vegaEmbed("#supplier-map", "/uk-critical-minerals/specs/supplier_shares_3_years.json");
-        </script>
+        <!-- Tools -->
+        <section id="tools">
+            <h2>Tools</h2>
+            <p>
+                [PLACEHOLDER: general tools text]
+            </p>
+        </section>
 
-        <p>
-            Placeholder text for the Chart 5. [THIS IS A PLACEHOLDER TEXT, WILL REPLACE WITH ACTUAL CONTENT LATER]
-        </p>
-        <div id="world-chart"></div>
-        <script>
-            vegaEmbed("#world-chart", "/uk-critical-minerals/specs/world_vs_uk_concentration.json");
-        </script>
+        <!-- Chart 1: import prices before and after China's export controls -->
+        <section id="prices">
+            <h2>[PLACEHOLDER: heading for chart 1]</h2>
+            <p>
+                Brief explanation of the chart 1.
+            </p>
+            <figure>
+                <div id="price-chart"></div>
+                <figcaption></figcaption>
+            </figure>
+            <script>
+                vegaEmbed("#price-chart", "/uk-critical-minerals/specs/import_prices_before_after_controls.json");
+            </script>
+            <details>
+                <summary>Data, tools and issues</summary>
+                <p>
+                    The sources used for this chart are the XX, obtained by XX available in the notebook [link to the
+                    notebook].
+                    My notes are this ones for automation.
+                    Tools.
+                </p>
+            </details>
+        </section>
 
+        <!-- Chart 2: industries and their key minerals, with China's export controls -->
+        <section id="exposure">
+            <h2>[PLACEHOLDER: heading for chart 2]</h2>
+            <p>
+                [PLACEHOLDER: explanation of chart 2]
+            </p>
+            <figure>
+                <div id="exposure-chart"></div>
+                <figcaption></figcaption>
+            </figure>
+            <script>
+                vegaEmbed("#exposure-chart", "/uk-critical-minerals/specs/sector_mineral_exposure.json");
+            </script>
+            <details>
+                <summary>Data, tools and issues</summary>
+                <p>
+                    [PLACEHOLDER: data, tools and issues for chart 2]
+                </p>
+            </details>
+        </section>
+
+        <!-- Chart 3: the 60% test, latest three years, by weight -->
+        <section id="sixty-percent">
+            <h2>[PLACEHOLDER: heading for chart 3]</h2>
+            <p>
+                [PLACEHOLDER: explanation of chart 3]
+            </p>
+            <figure>
+                <div id="supplier-share-chart"></div>
+                <figcaption></figcaption>
+            </figure>
+            <script>
+                vegaEmbed("#supplier-share-chart", "/uk-critical-minerals/specs/top_supplier_share_3_years.json");
+            </script>
+            <details>
+                <summary>Data, tools and issues</summary>
+                <p>
+                    [PLACEHOLDER: data, tools and issues for chart 3]
+                </p>
+            </details>
+        </section>
+
+        <!-- Chart 4: supplier map, with the Europe view -->
+        <section id="map">
+            <h2>[PLACEHOLDER: heading for chart 4]</h2>
+            <p>
+                [PLACEHOLDER: explanation of chart 4]
+            </p>
+            <figure>
+                <div id="supplier-map"></div>
+                <figcaption></figcaption>
+            </figure>
+            <script>
+                vegaEmbed("#supplier-map", "/uk-critical-minerals/specs/supplier_shares_3_years.json");
+            </script>
+            <details>
+                <summary>Data, tools and issues</summary>
+                <p>
+                    [PLACEHOLDER: data, tools and issues for chart 4]
+                </p>
+            </details>
+        </section>
+
+        <!-- Chart 5: UK imports against world production -->
+        <section id="world">
+            <h2>[PLACEHOLDER: heading for chart 5]</h2>
+            <p>
+                [PLACEHOLDER: explanation of chart 5]
+            </p>
+            <figure>
+                <div id="world-chart"></div>
+                <figcaption></figcaption>
+            </figure>
+            <script>
+                vegaEmbed("#world-chart", "/uk-critical-minerals/specs/world_vs_uk_concentration.json");
+            </script>
+            <details>
+                <summary>Data, tools and issues</summary>
+                <p>
+                    [PLACEHOLDER: data, tools and issues for chart 5]
+                </p>
+            </details>
+        </section>
+
+        <!-- Chart 6: supplier stability, live from the World Bank -->
+        <section id="stability">
+            <h2>[PLACEHOLDER: heading for chart 6]</h2>
+            <p>
+                [PLACEHOLDER: explanation of chart 6]
+            </p>
+            <figure>
+                <div id="stability-chart"></div>
+                <figcaption></figcaption>
+            </figure>
+            <script>
+                vegaEmbed("#stability-chart", "/uk-critical-minerals/specs/supplier_stability.json");
+            </script>
+            <details>
+                <summary>Data, tools and issues</summary>
+                <p>
+                    [PLACEHOLDER: data, tools and issues for chart 6]
+                </p>
+            </details>
+        </section>
+
+        <!-- Conclusion: what to take from all of this (200 words or fewer) -->
+        <section id="conclusion">
+            <h2>Conclusion</h2>
+            <p>
+                Conclusions :D
+            </p>
+        </section>
+    </main>
+
+    <footer>
         <p>
-            Placeholder text for the Chart 6. [THIS IS A PLACEHOLDER TEXT, WILL REPLACE WITH ACTUAL CONTENT LATER]
+            [PLACEHOLDER: name] |
+            <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io">Website Repository</a>
         </p>
-        <div id="stability-chart"></div>
-        <script>
-        vegaEmbed("#stability-chart", "/uk-critical-minerals/specs/supplier_stability.json");
-        </script>
-    </body>
+        <p>
+            Contains public sector information licensed under the Open Government Licence v3.0.
+        </p>
+    </footer>
+</body>
+
 </html>

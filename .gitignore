@@ -11,3 +11,4 @@ __pycache__/
 .env
 
 # Rules that only concern the project are in uk-critical-minerals/.gitignore
+uk-critical-minerals/PLAN.md
