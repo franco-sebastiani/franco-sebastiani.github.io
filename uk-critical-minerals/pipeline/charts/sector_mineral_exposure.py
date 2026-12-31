@@ -9,8 +9,8 @@ Output:    data/processed/sector_mineral_exposure.csv
            (date, sector, sector_label, agva_gbp_bn, mineral, mineral_name, top_supplier, top_supplier_share,
             china_export_controls), one row per industry and key mineral, where date is the first day of the three
            years the shares cover (the industries' size is for 2024), top_supplier_share is in percent, and
-           sector_label is the row label: the industry's name and aGVA, with an asterisk in front when ONS
-           withholds part of the industry, so its value is a minimum, e.g. "*Energy (£33.2bn)"
+           sector_label is the row label: the industry's name and aGVA, with an asterisk after the name when ONS
+           withholds part of the industry, so its value is a minimum, e.g. "Energy* (£33.2bn)"
 
 Build it on its own from the project folder: python pipeline/build_charts.py sector_mineral_exposure
 """
@@ -43,7 +43,7 @@ def build(records):
         raise ValueError("a key mineral has no imports in the three years")
     table["top_supplier_share"] = table["top_supplier_share"].round(1)
     minimum = table["ons_coverage"].eq(MINIMUM).map({True: "*", False: ""})
-    table["sector_label"] = minimum + table["sector"] + " (£" + table["agva_gbp_bn"].map("{:.1f}".format) + "bn)"
+    table["sector_label"] = table["sector"] + minimum + " (£" + table["agva_gbp_bn"].map("{:.1f}".format) + "bn)"
     table["date"] = period_start(records["month"]).min()   # the first day of the three years
 
     columns = ["date", "sector", "sector_label", "agva_gbp_bn", "mineral", "mineral_name", "top_supplier",

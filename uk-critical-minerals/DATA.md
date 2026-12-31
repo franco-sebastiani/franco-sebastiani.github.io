@@ -117,8 +117,8 @@ change after a new download.
 - **The exposure matrix (draft).** `sector_mineral_exposure` pairs each industry with its three key minerals (18
   pairs, 11 distinct minerals) and gives each mineral's largest supplier and share of UK imports over the latest
   three complete years, as in the 60% chart, with the industry's 2024 aGVA for the stakes. Its `sector_label` column
-  is the row label, built from the data: the industry's name and aGVA, with an asterisk in front when the value is a
-  minimum (for example "*Energy (£33.2bn)"), so the labels stay right whenever the table is rebuilt.
+  is the row label, built from the data: the industry's name and aGVA, with an asterisk after the name when the value
+  is a minimum (for example "Energy* (£33.2bn)"), so the labels stay right whenever the table is rebuilt.
 - **The leverage comparison (draft).** `sector_value_and_mineral_imports` adds one row to the six industries: UK
   imports of all 34 critical minerals in 2024, by value (£10.7bn). Value added and the value of goods are
   different measures, and the imports also serve other users, such as steelmaking, so the comparison shows scale,

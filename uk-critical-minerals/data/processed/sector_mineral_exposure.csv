@@ -1,19 +1,19 @@
 date,sector,sector_label,agva_gbp_bn,mineral,mineral_name,top_supplier,top_supplier_share,china_export_controls
-2023-01-01,Energy,*Energy (£33.2bn),33.2,borates,Borates,Turkey,67.0,No
-2023-01-01,Energy,*Energy (£33.2bn),33.2,rare_earth_elements,Rare earth elements,China,50.0,Yes
-2023-01-01,Energy,*Energy (£33.2bn),33.2,zinc,Zinc,Norway,20.4,No
+2023-01-01,Energy,Energy* (£33.2bn),33.2,borates,Borates,Turkey,67.0,No
+2023-01-01,Energy,Energy* (£33.2bn),33.2,rare_earth_elements,Rare earth elements,China,50.0,Yes
+2023-01-01,Energy,Energy* (£33.2bn),33.2,zinc,Zinc,Norway,20.4,No
 2023-01-01,Automotive,Automotive (£13.3bn),13.3,gallium,Gallium,Netherlands,43.1,Yes
 2023-01-01,Automotive,Automotive (£13.3bn),13.3,graphite,Graphite,China,24.1,Yes
 2023-01-01,Automotive,Automotive (£13.3bn),13.3,lithium,Lithium,Belgium,59.4,No
 2023-01-01,Chemicals,Chemicals (£10.9bn),10.9,cobalt,Cobalt,China,30.5,No
 2023-01-01,Chemicals,Chemicals (£10.9bn),10.9,graphite,Graphite,China,24.1,Yes
 2023-01-01,Chemicals,Chemicals (£10.9bn),10.9,silicon,Silicon,China,15.2,No
-2023-01-01,Aerospace and defence,*Aerospace and defence (£10.3bn),10.3,cobalt,Cobalt,China,30.5,No
-2023-01-01,Aerospace and defence,*Aerospace and defence (£10.3bn),10.3,gallium,Gallium,Netherlands,43.1,Yes
+2023-01-01,Aerospace and defence,Aerospace and defence* (£10.3bn),10.3,cobalt,Cobalt,China,30.5,No
+2023-01-01,Aerospace and defence,Aerospace and defence* (£10.3bn),10.3,gallium,Gallium,Netherlands,43.1,Yes
 2023-01-01,Electronics,Electronics (£10.3bn),10.3,gallium,Gallium,Netherlands,43.1,Yes
 2023-01-01,Electronics,Electronics (£10.3bn),10.3,germanium,Germanium,China,39.1,Yes
 2023-01-01,Electronics,Electronics (£10.3bn),10.3,silicon,Silicon,China,15.2,No
-2023-01-01,Aerospace and defence,*Aerospace and defence (£10.3bn),10.3,tantalum,Tantalum,China,32.8,No
+2023-01-01,Aerospace and defence,Aerospace and defence* (£10.3bn),10.3,tantalum,Tantalum,China,32.8,No
 2023-01-01,Medical technologies,Medical technologies (£3.7bn),3.7,cobalt,Cobalt,China,30.5,No
 2023-01-01,Medical technologies,Medical technologies (£3.7bn),3.7,silicon,Silicon,China,15.2,No
 2023-01-01,Medical technologies,Medical technologies (£3.7bn),3.7,tungsten,Tungsten,China,28.1,Yes
