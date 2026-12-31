@@ -151,12 +151,17 @@ is imported from any one country by 2035 (Vision 2035, p. 12), measured with HMR
 chart scripts use. Notebook 05 first explored the test by value; the charts now measure it by weight.
 
 - **Demand, by weight.** UK imports of all of a mineral's Annex 5 codes together, for the 34 critical minerals
-  (graphite with its natural graphite codes only), in tonnes. Weight is the strategy's own unit: the technical annex
-  estimates current consumption as a 3-year average of UK imports of the Annex 5 codes in tonnes (Annex 4), and its
-  demand estimates are in tonnes (Annex 2). Each record's weight is its net mass, except for the platinum group
-  metals, which HMRC records in grams as a supplementary unit (`processing.quantity_kg`, also used by the price
-  index). Like the annex for most minerals, demand counts imports only; for aluminium the annex also adds UK
-  production, which would lower its share.
+  (graphite with its natural graphite codes only), in tonnes. Weight is the strategy's own unit: the technical
+  annex estimates current consumption as a 3-year average of UK imports of the Annex 5 codes in tonnes (Annex 4),
+  and its demand estimates are in tonnes (Annex 2). Weight is also the steadier measure of dependence. Shares by
+  value move with prices, which for these minerals are volatile (after China's export controls, import prices of
+  antimony, rare earths, bismuth and germanium reached between three and five and a half times their 2022 level, as
+  the price chart shows), so a supplier's share by value can change while the UK's physical dependence does not;
+  and value counts refined products from processing hubs for more than their tonnage. Weight has its own limit,
+  since a tonne of ore counts the same as a tonne of refined metal. Each record's weight is its net mass, except
+  for the platinum group metals, which HMRC records in grams as a supplementary unit (`processing.quantity_kg`,
+  also used by the price index). Like the annex for most minerals, demand counts imports only; for aluminium the
+  annex also adds UK production, which would lower its share.
 - **Value as a check.** The 60% tables also give the test by value (`top_supplier_by_value`,
   `top_supplier_share_by_value`), as notebook 05 did. The two can differ a lot: value weights each shipment by
   price, so refined products from processing hubs count for more, while weight counts bulky raw forms for more.
