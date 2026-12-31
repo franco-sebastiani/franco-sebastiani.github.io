@@ -54,6 +54,7 @@
                 strategy establishes three targets, including ensuring that no more than 60% of the UK's annual demand
                 for any critical mineral is imported from a single supplier country. As this is the only target with a
                 published stated quantitative measure, this project examines whether the UK currently meets it.
+
                 To answer this question, the project analyses import prices, the exposure of UK industries to minerals
                 subject to Chinese export restrictions, supplier shares, global supply concentration, and supplier
                 stability. It also assesses the extent to which the 60% threshold reflects the broader security and
@@ -65,7 +66,24 @@
         <section id="data">
             <h2>Data</h2>
             <p>
-                [PLACEHOLDER: general data text]
+                The project draws on publicly available data covering UK trade, domestic industry, global mineral
+                production and supplier-country governance. Its core source is HMRC Overseas Trade Statistics, accessed
+                through the HMRC trade API, with January 2022 selected as the starting point because HMRC changed its EU
+                import collection method and applied the HS2022 product classification that year. The Vision 2035
+                technical annex supplies the list of 34 critical minerals and their corresponding product codes, which
+                were transcribed into the project's configuration files. Supporting sources cover China's export
+                controls (Global Trade Alert), UK industry exposure (ONS Annual Business Survey, the Critical Minerals
+                Task and Finish Group and the government response), global production (USGS Mineral Commodity
+                Summaries), and supplier-country political stability (World Bank Worldwide Governance Indicators).
+
+                Data collection and processing follow a reproducible pipeline [link]. Every download is logged with its
+                retrieval time and a file fingerprint, and the build stops if a downloaded file no longer matches its
+                log entry. The `make data` command retrieves the data and rebuilds the datasets used by all six charts.
+                Additionally, Chart 6 retrieves governance indicators directly from the World Bank API when the page
+                loads. The pipeline automatically records each chart's data sources, coverage period and retrieval date
+                in `manifest.json`, which the webpage displays beneath each chart. The project's README.md and DATA.md
+                document the sources, methodological decisions and steps required to replicate and build on the
+                analysis.
             </p>
         </section>
 
@@ -73,7 +91,18 @@
         <section id="tools">
             <h2>Tools</h2>
             <p>
-                [PLACEHOLDER: general tools text]
+                The project uses Python, Jupyter notebooks, Vega-Lite, Git and GitHub Pages. A three-stage pipeline
+                extracts raw files, cleans them into intermediate tables and transforms them into chart-ready datasets.
+                Configuration files define mineral product codes, industries and data sources, ensuring consistency
+                across charts.
+                
+                The strategy establishes a 60% supplier-concentration target but does not prescribe a methodology for
+                applying it to all 34 minerals. The project adapts the import-based component of the Critical Minerals
+                Strategy's demand-estimation methodology, using three-year average imports in tonnes. This provides a
+                consistent basis for comparison but excludes sector-specific demand estimates and future projections.
+                Data-quality checks identified implausible trade records, but excluding them changed no mineral's
+                assessment against the 60% threshold. Confidential imports are retained in totals and flagged where they
+                could affect the results.
             </p>
         </section>
 
