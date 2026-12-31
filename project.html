@@ -50,15 +50,17 @@
         <section id="aim">
             <h2>Aim</h2>
             <p>
-                The UK has set out a vision to achieve a resilient, sustainable supply of critical minerals by 2035. The
-                strategy establishes three targets, including ensuring that no more than 60% of the UK's annual demand
-                for any critical mineral is imported from a single supplier country. As this is the only target with a
-                published stated quantitative measure, this project examines whether the UK currently meets it.
+                The UK has set out a vision to achieve a resilient and sustainable supply of critical minerals by 2035.
+                The strategy establishes three targets, including ensuring that no more than 60% of the UK's annual
+                demand for any critical mineral is imported from a single supplier country. As this is the only target
+                with a published quantitative measure, this project examines whether the UK currently meets it.
 
-                To answer this question, the project analyses import prices, the exposure of UK industries to minerals
-                subject to Chinese export restrictions, supplier shares, global supply concentration, and supplier
-                stability. It also assesses the extent to which the 60% threshold reflects the broader security and
-                resilience of the UK's critical mineral supply chain.
+                This target matters because critical minerals are essential inputs for several key UK industries, making
+                their dependence on these materials an important consideration.
+
+                To answer this question, the project analyses supplier shares, global supply concentration, import
+                prices and supplier stability. It also assesses the extent to which the 60% threshold captures the
+                broader vulnerabilities of the UK's critical mineral supply chain.
             </p>
         </section>
 
@@ -69,21 +71,19 @@
                 The project draws on publicly available data covering UK trade, domestic industry, global mineral
                 production and supplier-country governance. Its core source is HMRC Overseas Trade Statistics, accessed
                 through the HMRC trade API, with January 2022 selected as the starting point because HMRC changed its EU
-                import collection method and applied the HS2022 product classification that year. The Vision 2035
+                import collection method and applied the HS2022 product classification that year. The strategy's
                 technical annex supplies the list of 34 critical minerals and their corresponding product codes, which
-                were transcribed into the project's configuration files. Supporting sources cover China's export
-                controls (Global Trade Alert), UK industry exposure (ONS Annual Business Survey, the Critical Minerals
-                Task and Finish Group and the government response), global production (USGS Mineral Commodity
-                Summaries), and supplier-country political stability (World Bank Worldwide Governance Indicators).
+                were transcribed into the configuration files. Supporting sources cover Global Trade Alert, ONS Annual
+                Business Survey, the Critical Minerals Task and Finish Group, USGS Mineral Commodity Summaries, and
+                World Bank Worldwide Governance Indicators.
 
                 Data collection and processing follow a reproducible pipeline [link]. Every download is logged with its
                 retrieval time and a file fingerprint, and the build stops if a downloaded file no longer matches its
                 log entry. The `make data` command retrieves the data and rebuilds the datasets used by all six charts.
-                Additionally, Chart 6 retrieves governance indicators directly from the World Bank API when the page
-                loads. The pipeline automatically records each chart's data sources, coverage period and retrieval date
-                in `manifest.json`, which the webpage displays beneath each chart. The project's README.md and DATA.md
-                document the sources, methodological decisions and steps required to replicate and build on the
-                analysis.
+                Chart 6 also retrieves governance indicators directly from the World Bank API when the page loads. The
+                pipeline automatically records each chart's data sources, coverage period and retrieval date in
+                `manifest.json`. The project's README.md and DATA.md document the sources, methodological decisions and
+                steps required to replicate and build on the analysis.
             </p>
         </section>
 
@@ -96,13 +96,12 @@
                 Configuration files define mineral product codes, industries and data sources, ensuring consistency
                 across charts.
 
-                The strategy establishes a 60% supplier-concentration target but does not prescribe a methodology for
-                applying it to all 34 minerals. The project adapts the import-based component of the Critical Minerals
-                Strategy's demand-estimation methodology, using three-year average imports in tonnes. This provides a
-                consistent basis for comparison but excludes sector-specific demand estimates and future projections.
-                Data-quality checks identified implausible trade records, but excluding them changed no mineral's
-                assessment against the 60% threshold. Confidential imports are retained in totals and flagged where they
-                could affect the results.
+                The strategy does not set a uniform methodology to measure demand for all 34 critical minerals. The
+                project adapts the import-based component of the Critical Minerals Strategy's demand-estimation
+                methodology, using three-year average imports in tonnes. This provides a consistent basis for comparison
+                but excludes sector-specific demand estimates and future projections. Data-quality checks identified
+                implausible trade records, but excluding them changed no mineral's assessment against the 60% threshold.
+                Confidential imports are retained in totals and flagged where they could affect the results.
             </p>
         </section>
 
@@ -110,9 +109,8 @@
         <section id="sixty-percent">
             <h2>The 60% test</h2>
             <p>
-                Three of the 34 critical minerals exceed the 60% threshold: borates, bismuth and niobium. Lithium sits
-                just below the limit at 59.4%. The results reveal substantial differences in supplier concentration
-                across the UK's critical mineral portfolio.
+                Currently, the UK does not meet its goal for 3 (borates, bismuth and niobium) of the 34 critical
+                minerals as they exceed the 60% threshold. Lithium sits just below the limit at 59.4%.
             </p>
             <figure>
                 <div id="supplier-share-chart"></div>
@@ -121,13 +119,11 @@
             <script>
                 vegaEmbed("#supplier-share-chart", "/uk-critical-minerals/specs/top_supplier_share_3_years.json");
             </script>
-            <details>
-                <summary>Data, tools and issues</summary>
-                <p>
-                    The choice of measurement matters: measuring concentration by value rather than weight would result
-                    in lithium and vanadium also breaching the threshold.
-                </p>
-            </details>
+            <p class="chart-notes">
+                The choice of measurement fundamentally changes the assessment. By value, borates, bismuth and
+                niobium fall below the threshold, while lithium and vanadium breach it instead (notebook 07, section
+                5).
+            </p>
         </section>
 
         <!-- Chart 2: industries and their key minerals, by how concentrated each mineral's supply is -->
@@ -135,8 +131,7 @@
             <h2>Key UK industries and their critical mineral exposure</h2>
             <p>
                 Six UK industries, accounting for at least £81.7bn in value added (4.7% of the business economy), depend
-                on these critical minerals. Energy's dependence on borates exceeds the 60% threshold, while automotive's
-                reliance on lithium is close to the limit.
+                on these critical minerals.
             </p>
             <figure>
                 <div id="exposure-chart"></div>
@@ -145,14 +140,11 @@
             <script>
                 vegaEmbed("#exposure-chart", "/uk-critical-minerals/specs/sector_mineral_exposure.json");
             </script>
-            <details>
-                <summary>Data, tools and issues</summary>
-                <p>
-                    Some ONS industry figures are withheld and therefore shown as minimum estimates. The minerals mapped
-                    to each industry are those identified by the Critical Minerals Task and Finish Group, rather than an
-                    exhaustive list.
-                </p>
-            </details>
+            <p class="chart-notes">
+                Some ONS industry figures are withheld and therefore shown as minimum estimates. The minerals mapped
+                to each industry are those identified by the Critical Minerals Task and Finish Group, rather than an
+                exhaustive list.
+            </p>
         </section>
 
         <!-- Chart 3: supplier map, with the Europe view -->
@@ -160,8 +152,7 @@
             <h2>Where do UK critical mineral suppliers come from?</h2>
             <p>
                 The geographical distribution of suppliers reveals the importance of European processing hubs alongside
-                China. The Netherlands, Belgium and Germany appear frequently across different minerals, highlighting
-                the role of intermediary countries in the UK's critical mineral supply chain.
+                China. The Netherlands, Belgium and Germany appear frequently across different minerals.
             </p>
             <figure>
                 <div id="supplier-map"></div>
@@ -170,13 +161,10 @@
             <script>
                 vegaEmbed("#supplier-map", "/uk-critical-minerals/specs/supplier_shares_3_years.json");
             </script>
-            <details>
-                <summary>Data, tools and issues</summary>
-                <p>
-                    Confidential imports cannot be assigned to specific countries on the map. Kosovo is also excluded
-                    because its country code cannot be matched to the map's coding system.
-                </p>
-            </details>
+            <p class="chart-notes">
+                Confidential imports cannot be assigned to specific countries on the map. Kosovo is also excluded
+                because its country code cannot be matched to the map's coding system.
+            </p>
         </section>
 
         <!-- Chart 4: UK imports against world production -->
@@ -185,8 +173,7 @@
             <p>
                 UK supplier diversification does not necessarily translate into global supply diversification. For 13
                 minerals, the UK passes its 60% supplier concentration test despite one country accounting for more than
-                60% of global production. This highlights the distinction between diversifying imports and reducing
-                exposure to concentrated global production.
+                60% of global production.
             </p>
             <figure>
                 <div id="world-chart"></div>
@@ -195,14 +182,11 @@
             <script>
                 vegaEmbed("#world-chart", "/uk-critical-minerals/specs/world_vs_uk_concentration.json");
             </script>
-            <details>
-                <summary>Data, tools and issues</summary>
-                <p>
-                    World production figures combine two USGS editions, covering 2023–2024 and 2025 estimates. Seven
-                    minerals lack comparable figures, while aluminium and nickel sit close to the 60% threshold, making
-                    their results sensitive to revisions.
-                </p>
-            </details>
+            <p class="chart-notes">
+                World production figures combine two USGS editions: the first provides 2023 data, while the second
+                provides 2024 data and 2025 estimates. Seven minerals lack comparable figures, while aluminium and
+                nickel sit close to the 60% threshold, making their results sensitive to revisions.
+            </p>
         </section>
 
         <!-- Chart 5: import prices before and after China's export controls -->
@@ -211,8 +195,6 @@
             <p>
                 Following China's export controls, UK import prices increased for eight of the nine restricted minerals.
                 Rare earths and germanium experienced particularly large increases, while graphite was the exception.
-                These developments highlight the potential exposure of UK supply chains to international trade
-                disruptions.
             </p>
             <figure>
                 <div id="price-chart"></div>
@@ -221,14 +203,11 @@
             <script>
                 vegaEmbed("#price-chart", "/uk-critical-minerals/specs/import_prices_before_after_controls.json");
             </script>
-            <details>
-                <summary>Data, tools and issues</summary>
-                <p>
-                    Prices are measured using a fixed-weight index based on import values per tonne, with 2022 as the
-                    base year. Comparisons against USGS market prices provide a validation check, but price movements
-                    cannot be attributed solely to China's restrictions.
-                </p>
-            </details>
+            <p class="chart-notes">
+                Prices are measured using a fixed-weight index based on import values per tonne, with 2022 as the
+                base year. Comparisons against USGS market prices provide a validation check, but price movements
+                cannot be attributed solely to China's restrictions.
+            </p>
         </section>
 
         <!-- Chart 6: supplier stability, live from the World Bank -->
@@ -236,9 +215,8 @@
             <h2>Supplier stability</h2>
             <p>
                 Supplier concentration alone does not capture the political stability of countries supplying critical
-                minerals. Comparing supplier-country stability with the global average reveals additional dimensions of
-                supply-chain vulnerability. Borates stand out as the only mineral supplied by a country below the global
-                benchmark.
+                minerals. Several minerals rely on suppliers below the global benchmark, but borates
+                is the only one that combines this exposure with a breach of the 60% concentration threshold.
             </p>
             <figure>
                 <div id="stability-chart"></div>
@@ -247,14 +225,11 @@
             <script>
                 vegaEmbed("#stability-chart", "/uk-critical-minerals/specs/supplier_stability.json");
             </script>
-            <details>
-                <summary>Data, tools and issues</summary>
-                <p>
-                    The chart uses live World Bank governance indicators, which are updated as the page loads. These
-                    scores reflect perceptions of political stability rather than direct measures of supply reliability.
-                    Taiwan has no corresponding score, leaving indium's assessment incomplete.
-                </p>
-            </details>
+            <p class="chart-notes">
+                The chart uses live World Bank governance indicators, which are updated as the page loads. These
+                scores reflect perceptions of political stability rather than direct measures of supply reliability.
+                Taiwan has no corresponding score, leaving indium's assessment incomplete.
+            </p>
         </section>
 
         <!-- Conclusion: what to take from all of this (200 words or fewer) -->
@@ -265,10 +240,10 @@
                 assessed. However, this does not necessarily translate into a secure and resilient supply chain.
                 European processing hubs feature prominently among UK suppliers, while global production remains highly
                 concentrated for several minerals. China's export controls and the associated price movements further
-                illustrate the UK's exposure to international trade disruptions. Moreover, supplier concentration alone
-                does not capture the political stability of source countries or the economic importance of the
-                industries dependent on these minerals. Ultimately, Vision 2035's target provides a useful measure of
-                diversification, but a broader assessment is needed to evaluate supply-chain resilience.
+                illustrate the UK's exposure to international trade disruptions. Furthermore, the economic importance of
+                these minerals and the political stability of supplier countries reveal vulnerabilities beyond the
+                concentration of UK imports. Vision 2035's target is therefore a useful measure of diversification, but
+                insufficient on its own to assess the resilience of critical mineral supplies.
             </p>
         </section>
     </main>
