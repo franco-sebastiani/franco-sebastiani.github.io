@@ -1,8 +1,12 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "UK's industries supported by critical mineral",
-    "subtitle": "* Industries where ONS omits some sub-industries; reported figures are therefore minimum estimates."
+    "text": "UK's industries supported by critical minerals",
+    "subtitle": [
+      "Largest supplier's share (%) by weight, 2023 to 2025",
+      "£bn figures are value added in 2024",
+      "* Industries where ONS withholds figures for some sub-industries; reported figures are therefore minimum estimates"
+    ]
   },
   "height": {
     "step": 32
@@ -72,7 +76,12 @@
       },
       "legend": {
         "title": "Largest supplier's share (%)",
-        "titleLimit": 300
+        "titleLimit": 300,
+        "values": [
+          0,
+          60,
+          100
+        ]
       }
     },
     "tooltip": [
@@ -93,6 +102,5 @@
         "title": "Its share of UK imports (%)"
       }
     ]
-  },
-  "config": {}
+  }
 }
