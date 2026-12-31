@@ -1,34 +1,181 @@
-/* Richard Davies */
-/* Data Science */
+/* Site styles, shared by every page.
+ *
+ * Two parts: a base for all pages (text, headings, links, navigation, footer), and rules for the project page,
+ * whose classes start with project_ so they cannot affect other pages. Text sits in a 760px column, a comfortable
+ * reading width; the project's charts may use up to 960px, centred under the text. */
 
-/* This is a comment in CSS */
+/* ---------- Base, for every page ---------- */
 
-/* This is a 
-multi line comment */
-
-/* CSS files can be used to access e.g. fonts */
-@import url('https://fonts.googleapis.com/css2?family=Catamaran:wght@900&display=swap');
-
-
-/* Format my paragraph */
-p {
-	font-size: 18px;
-	margin: 5px 5px;
-	line-height: 22.4px;
-	color: #323232;
-}
-
-/* Format my heading */
-h1 {
-	font-family: "Catamaran";
-	font-variant: small-caps;
-	font-size: 60px;
-	color: #320064;
-	font-weight: 900;
-	margin: 0px 0px 30px 0px;
+:root {
+    --text: #1f2328;           /* body text: dark grey, softer than black */
+    --muted: #57606a;          /* captions, notes, footer */
+    --accent: #1f4e8c;         /* links: a dark blue close to the charts' blues */
+    --visited: #6a4c93;        /* visited links: a muted purple, by convention (6.8:1 contrast on white) */
+    --rule: #d8dee4;           /* dividing lines */
+    --code-background: #f3f5f7;
+    --text-width: 760px;
+    --figure-width: 960px;
 }
 
 body {
-        max-width: 1200px;
-        margin: 0 auto;
+    max-width: var(--figure-width);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;      /* 17px */
+    line-height: 1.6;
+    color: var(--text);
+    background: #ffffff;
+}
+
+/* Text elements share one centred column, narrower than the page */
+h1, h2, h3, p, ul, ol, nav, footer {
+    max-width: var(--text-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    font-weight: 700;
+    margin-top: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+h2 {
+    font-size: 1.375rem;
+    line-height: 1.3;
+    font-weight: 700;
+    margin-top: 2.75rem;
+    margin-bottom: 0.75rem;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+/* Links: blue, and purple once visited, so readers can see which sources they have opened */
+a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+a:visited {
+    color: var(--visited);
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+/* A clear outline for keyboard users */
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Commands and file names, sized to sit with the text */
+code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.875em;
+    background: var(--code-background);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+}
+
+nav {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+nav a,
+nav a:visited {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+/* The page you are on */
+nav a[aria-current="page"] {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+}
+
+footer {
+    margin-top: 3.5rem;
+    padding: 1.25rem 0 2.5rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+footer p {
+    margin-bottom: 0.5rem;
+}
+
+/* ---------- Project page ---------- */
+
+/* A chart and its caption, wider than the text when the screen allows */
+.project_chart {
+    max-width: var(--figure-width);
+    margin: 1.75rem auto;
+}
+
+/* The chart itself: a chart wider than the screen (the map) scrolls inside its box, not the page.
+ * Vega-Embed makes this box inline-block, which grows to fit the chart; block keeps it to the page's width. */
+.project_chart > div {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    text-align: center;        /* centres charts narrower than the box, such as the industry matrix */
+}
+
+/* Sources, period and retrieval date, written by charts.js from the manifest */
+.project_caption {
+    max-width: var(--text-width);
+    margin: 0.5rem auto 0;
+    font-size: 0.8125rem;      /* 13px */
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+/* Data and method notes under each chart, set apart from the findings */
+.project_notes {
+    font-size: 0.9375rem;      /* 15px */
+    color: var(--muted);
+    border-left: 3px solid var(--rule);
+    padding-left: 0.875rem;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 600px) {
+    body {
+        font-size: 1rem;
+        padding: 0 1rem;
     }
+
+    h1 {
+        font-size: 1.625rem;
+        margin-top: 1.75rem;
+    }
+
+    h2 {
+        font-size: 1.25rem;
+        margin-top: 2.25rem;
+    }
+
+    nav {
+        gap: 1rem;
+    }
+}
