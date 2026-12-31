@@ -18,7 +18,7 @@ https://franco-sebastiani.github.io/project.html.
 | `data/interim/` | One labelled table per source (HMRC trade records, the ONS industry table), each with the retrievals behind it (kept local, not committed) |
 | `data/processed/` | The chart tables the project page loads, and `manifest.json` with each chart's sources, coverage and retrieval date |
 | `specs/` | Vega-Lite specifications for the project charts, named by chart ID |
-| `notebooks/` | Exploration notebooks, numbered in the order they were written, each opening with the same setup cell |
+| `notebooks/` | Exploration notebooks, numbered in the order they were written, each opening with the same setup cell; 06 checks the import price index against USGS market prices, and 07 checks the records behind the 60% test |
 | `Makefile` | One command per pipeline stage (`make` lists them) |
 | `run.sh`, `tools/` | Run a script, notebook or make command and save its output to `output.txt` |
 | `requirements.txt` | The Python packages, pinned to the versions the project was built with |

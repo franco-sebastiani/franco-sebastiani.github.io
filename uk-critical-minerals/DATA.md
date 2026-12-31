@@ -161,7 +161,8 @@ chart scripts use. Notebook 05 first explored the test by value; the charts now 
   `top_supplier_share_by_value`), as notebook 05 did. The two can differ a lot: value weights each shipment by
   price, so refined products from processing hubs count for more, while weight counts bulky raw forms for more.
   Over 2023 to 2025, three minerals are above 60% by weight (borates, bismuth and niobium) and two by value (lithium
-  and vanadium). Lithium sits right at the line by weight (59.4% from Belgium, against 66.4% by value).
+  and vanadium). Lithium sits right at the line by weight (59.4% from Belgium, against 66.4% by value). Notebook 07
+  compares the two, mineral by mineral.
 - **Largest supplier.** The named country of origin with the most imports of the mineral in the period. Its share
   is its imports over all the mineral's imports, confidential ones included.
 - **Uncertain.** Confidential imports cannot be credited to any country, so a mineral is marked "Uncertain" when
@@ -184,6 +185,7 @@ chart scripts use. Notebook 05 first explored the test by value; the charts now 
   catalysts, whose weight is mostly carrier material (its imports weigh 8,203 tonnes over 2023 to 2025, against a
   world mine output of the order of 170 tonnes of platinum a year), so its weight shares mostly reflect those flows;
   its 2022 result above 60% by weight is likely an artefact of this, and its value shares are the better guide.
+  Notebook 07 (`notebooks/07_data_checks.ipynb`) reruns these checks.
 - **Shared codes.** Iridium and ruthenium share their codes, so their results are identical.
 - **Supplier codes.** The 60% tables also carry the largest supplier's ISO two-letter code (`top_supplier_iso2`;
   Serbia's pre-ISO HMRC code XS becomes RS), which the supplier stability chart uses to look up each supplier's
