@@ -324,8 +324,10 @@ World Bank API in the browser, so new World Bank releases appear without running
 - **The join.** The browser matches each mineral's `top_supplier_iso2` to the World Bank's two-letter country code.
   The World Bank publishes no figures for Taiwan, indium's largest supplier, so indium has no score. In the producer
   view, the browser first looks up each mineral's largest producer in the world comparison table, with its code
-  (`world_top_producer_iso2`, from `USGS_ISO2` in `pipeline/world_production.py`), then that country's score. The
-  seven minerals without comparable USGS figures have no producer, so they drop out of that view.
+  (`world_top_producer_iso2`, from `USGS_ISO2` in `pipeline/world_production.py`), then that country's score. Both
+  views keep the supplier view's order, sorted by the UK suppliers' scores, so switching moves each mineral's dot
+  along its own row. The seven minerals without comparable USGS figures have no producer; in the producer view their
+  rows stay, marked as having no comparable data.
 - **The UK line.** The UK's own score, from the same request, as a second reference: suppliers to its left are less
   stable than the UK.
 - **Why governance matters.** The EU's critical raw materials assessment measures supply risk as the concentration

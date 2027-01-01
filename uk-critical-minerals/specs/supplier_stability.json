@@ -7,24 +7,16 @@
       "Each dot is each mineral's largest UK supplier by weight, or its largest global producer, 2023 to 2025",
       "Red marks minerals above the UK's 60% supplier-concentration threshold",
       "\u200b",
-      "Choose below whether to show each mineral's largest UK supplier or its largest global producer"
+      "Switch below to show each mineral's largest global producer instead of its largest UK supplier"
     ]
   },
   "params": [
     {
-      "name": "country_view",
-      "value": "supplier",
+      "name": "show_producers",
+      "value": false,
       "bind": {
-        "input": "radio",
-        "name": "Show the political stability of ",
-        "options": [
-          "supplier",
-          "producer"
-        ],
-        "labels": [
-          "Largest UK supplier",
-          "Largest global producer"
-        ]
+        "input": "checkbox",
+        "name": "Show the largest global producer instead"
       }
     }
   ],
@@ -65,19 +57,35 @@
       }
     },
     {
-      "calculate": "country_view === 'supplier' ? datum.top_supplier : datum.world_top_producer",
+      "lookup": "top_supplier_iso2",
+      "from": {
+        "data": {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_PV_EST?format=json&mrnev=1&per_page=300",
+          "format": {
+            "type": "json",
+            "property": "[1]"
+          }
+        },
+        "key": "country.id",
+        "fields": [
+          "value"
+        ]
+      },
+      "as": [
+        "supplier_stability"
+      ]
+    },
+    {
+      "calculate": "show_producers ? datum.world_top_producer : datum.top_supplier",
       "as": "country"
     },
     {
-      "calculate": "country_view === 'supplier' ? datum.top_supplier_iso2 : datum.world_top_producer_iso2",
+      "calculate": "show_producers ? datum.world_top_producer_iso2 : datum.top_supplier_iso2",
       "as": "country_iso2"
     },
     {
-      "calculate": "country_view === 'supplier' ? datum.country + ' (' + format(datum.top_supplier_share, '.1f') + '% of UK imports)' : datum.country + ' (' + format(datum.world_top_producer_share, '.1f') + '% of global production)'",
+      "calculate": "show_producers ? datum.country + ' (' + format(datum.world_top_producer_share, '.1f') + '% of global production)' : datum.country + ' (' + format(datum.top_supplier_share, '.1f') + '% of UK imports)'",
       "as": "country_label"
-    },
-    {
-      "filter": "isValid(datum.country) && datum.country !== ''"
     },
     {
       "lookup": "country_iso2",
@@ -156,7 +164,7 @@
           "type": "nominal",
           "title": null,
           "sort": {
-            "field": "stability",
+            "field": "supplier_stability",
             "op": "max",
             "order": "descending"
           }
@@ -210,7 +218,7 @@
           "field": "mineral_name",
           "type": "nominal",
           "sort": {
-            "field": "stability",
+            "field": "supplier_stability",
             "op": "max",
             "order": "descending"
           }
@@ -236,13 +244,45 @@
           "field": "mineral_name",
           "type": "nominal",
           "sort": {
-            "field": "stability",
+            "field": "supplier_stability",
             "op": "max",
             "order": "descending"
           }
         },
         "text": {
           "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "show_producers && !isValid(datum.world_top_producer)"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "fontSize": 10,
+        "fontStyle": "italic",
+        "color": "#8c959f",
+        "dx": 4
+      },
+      "encoding": {
+        "x": {
+          "datum": -2.5
+        },
+        "y": {
+          "field": "mineral_name",
+          "type": "nominal",
+          "sort": {
+            "field": "supplier_stability",
+            "op": "max",
+            "order": "descending"
+          }
+        },
+        "text": {
+          "value": "no comparable data"
         }
       }
     },
