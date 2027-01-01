@@ -322,7 +322,8 @@ World Bank API in the browser, so new World Bank releases appear without running
   −2.5 to +2.5, scaled so that the average country scores 0, which the chart marks as the global average. The
   request asks for each country's most recent value (`mrnev=1`).
 - **The join.** The browser matches each mineral's `top_supplier_iso2` to the World Bank's two-letter country code.
-  The World Bank publishes no figures for Taiwan, indium's largest supplier, so indium has no score. In the producer
+  The World Bank publishes no figures for Taiwan, indium's largest supplier, so indium has no score, and its row in
+  the supplier view says so. In the producer
   view, the browser first looks up each mineral's largest producer in the world comparison table, with its code
   (`world_top_producer_iso2`, from `USGS_ISO2` in `pipeline/world_production.py`), then that country's score. Both
   views keep the supplier view's order, sorted by the UK suppliers' scores, so switching moves each mineral's dot
