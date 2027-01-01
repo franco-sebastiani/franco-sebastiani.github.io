@@ -286,8 +286,8 @@ UK's supply looks more diversified than the world's production behind it.
 - **World side.** USGS Mineral Commodity Summaries world production by country: 2023 from the 2025 edition's world
   data file, and 2024 and 2025 from the 2026 edition, whose 2025 figures are estimates (each edition gives the
   previous year as final and the latest as estimated). Each country's production is added up over the three years
-  and divided by the three years' world totals. `USGS_SERIES` in the chart script names each mineral's series in
-  both editions.
+  and divided by the three years' world totals. `USGS_SERIES` in `pipeline/world_production.py`, which the world
+  comparison and the industry matrix share, names each mineral's series in both editions.
 - **Stage of production.** Mining where USGS reports it; otherwise the one stage it reports: refining for bismuth,
   indium and tellurium (by-products USGS records once refined), primary production for gallium, smelting for
   aluminium and magnesium, and silicon metal for silicon. Titanium adds ilmenite and rutile, and helium adds the
@@ -298,6 +298,10 @@ UK's supply looks more diversified than the world's production behind it.
   twofold between years, which would show a change of unit between editions. Units agree across the editions; the
   2025 edition labels titanium concentrates in metric tons, but its figures match the 2026 edition's thousand metric
   tons, so it is a labelling slip, not a different unit.
+- **Same country.** `same_country` marks the minerals whose largest UK supplier is also the largest world producer:
+  five, all China (graphite, rare earth elements, silicon, tin and tungsten). The two sources name a few countries
+  differently, so `USGS_TO_HMRC` translates USGS names before they are compared (Congo (Kinshasa) as Congo (Dem.
+  Rep), Burma as Myanmar, Korea, Republic of as South Korea).
 - **Caveats.** The two sides measure different things: the UK side is the weight of every product in a mineral's
   Annex 5 codes, by country of origin, and the world side is output at one stage, by producing country. Figures
   USGS withholds (W, for some United States production) are missing from the country sums but can be part of the

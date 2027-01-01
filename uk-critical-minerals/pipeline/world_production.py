@@ -61,6 +61,8 @@ USGS_SERIES = {
     "vanadium": (("Vanadium", ["Mine production, vanadium content"]), ("Vanadium", ["Mine production"])),
     "zinc": (("Zinc", ["Mine production, zinc content"]), ("Zinc", ["Mine production"])),
 }
+# USGS country names that HMRC writes differently, so the two sources can be compared country by country
+USGS_TO_HMRC = {"Congo (Kinshasa)": "Congo (Dem. Rep)", "Burma": "Myanmar", "Korea, Republic of": "South Korea"}
 STAGES = {"Mine": "Mine production", "Refinery": "Refinery production", "Primary": "Primary production",
           "Smelter": "Smelter production", "Silicon metal": "Silicon metal production",
           "Helium": "Helium production"}

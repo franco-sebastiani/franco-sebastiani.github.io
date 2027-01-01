@@ -1,28 +1,28 @@
-date,mineral,mineral_name,uk_top_supplier,uk_top_supplier_share,world_top_producer,world_top_producer_share,production_stage,note
-2023-01-01,aluminium,Aluminium,Germany,17.1,China,60.2,Smelter production,2025 figures are USGS estimates
-2023-01-01,antimony,Antimony,France,43.0,China,42.5,Mine production,2025 figures are USGS estimates
-2023-01-01,bismuth,Bismuth,Netherlands,63.5,China,85.2,Refinery production,2025 figures are USGS estimates
-2023-01-01,cobalt,Cobalt,China,30.5,Congo (Kinshasa),74.2,Mine production,2025 figures are USGS estimates
-2023-01-01,gallium,Gallium,Netherlands,43.1,China,99.1,Primary production,2025 figures are USGS estimates
-2023-01-01,graphite,Graphite,China,24.1,China,79.5,Mine production,2025 figures are USGS estimates
-2023-01-01,helium,Helium,China,23.7,United States,44.3,Helium production,2025 figures are USGS estimates
-2023-01-01,indium,Indium,Taiwan,30.0,China,68.8,Refinery production,2025 figures are USGS estimates
-2023-01-01,iron,Iron,Norway,17.6,Australia,37.7,Mine production,2025 figures are USGS estimates
-2023-01-01,lithium,Lithium,Belgium,59.4,Australia,37.2,Mine production,2025 figures are USGS estimates
-2023-01-01,magnesite,Magnesite,Spain,30.5,China,60.0,Mine production,2025 figures are USGS estimates
-2023-01-01,magnesium,Magnesium,Germany,32.0,China,87.9,Smelter production,2025 figures are USGS estimates
-2023-01-01,manganese,Manganese,Norway,35.7,South Africa,38.4,Mine production,2025 figures are USGS estimates
-2023-01-01,nickel,Nickel,Japan,40.5,Indonesia,61.1,Mine production,2025 figures are USGS estimates
-2023-01-01,niobium,Niobium,Netherlands,61.9,Brazil,92.8,Mine production,2025 figures are USGS estimates
-2023-01-01,phosphorus,Phosphorus,Israel,25.3,China,44.3,Mine production,2025 figures are USGS estimates
-2023-01-01,platinum,Platinum,Germany,44.8,South Africa,70.3,Mine production,2025 figures are USGS estimates
-2023-01-01,rare_earth_elements,Rare earth elements,China,50.0,China,69.4,Mine production,2025 figures are USGS estimates
-2023-01-01,rhenium,Rhenium,France,49.6,Chile,39.8,Mine production,2025 figures are USGS estimates
-2023-01-01,silicon,Silicon,China,15.2,China,86.4,Silicon metal production,2025 figures are USGS estimates
-2023-01-01,tantalum,Tantalum,China,32.8,Congo (Kinshasa),49.6,Mine production,2025 figures are USGS estimates
-2023-01-01,tellurium,Tellurium,Italy,24.7,China,77.8,Refinery production,2025 figures are USGS estimates
-2023-01-01,tin,Tin,China,24.2,China,23.8,Mine production,2025 figures are USGS estimates
-2023-01-01,titanium,Titanium,Netherlands,44.8,China,32.8,Mine production,2025 figures are USGS estimates
-2023-01-01,tungsten,Tungsten,China,28.1,China,81.1,Mine production,2025 figures are USGS estimates
-2023-01-01,vanadium,Vanadium,Germany,50.1,China,71.1,Mine production,2025 figures are USGS estimates
-2023-01-01,zinc,Zinc,Norway,20.4,China,32.9,Mine production,2025 figures are USGS estimates
+date,mineral,mineral_name,uk_top_supplier,uk_top_supplier_share,world_top_producer,world_top_producer_share,same_country,production_stage,note
+2023-01-01,aluminium,Aluminium,Germany,17.1,China,60.2,No,Smelter production,2025 figures are USGS estimates
+2023-01-01,antimony,Antimony,France,43.0,China,42.5,No,Mine production,2025 figures are USGS estimates
+2023-01-01,bismuth,Bismuth,Netherlands,63.5,China,85.2,No,Refinery production,2025 figures are USGS estimates
+2023-01-01,cobalt,Cobalt,China,30.5,Congo (Kinshasa),74.2,No,Mine production,2025 figures are USGS estimates
+2023-01-01,gallium,Gallium,Netherlands,43.1,China,99.1,No,Primary production,2025 figures are USGS estimates
+2023-01-01,graphite,Graphite,China,24.1,China,79.5,Yes,Mine production,2025 figures are USGS estimates
+2023-01-01,helium,Helium,China,23.7,United States,44.3,No,Helium production,2025 figures are USGS estimates
+2023-01-01,indium,Indium,Taiwan,30.0,China,68.8,No,Refinery production,2025 figures are USGS estimates
+2023-01-01,iron,Iron,Norway,17.6,Australia,37.7,No,Mine production,2025 figures are USGS estimates
+2023-01-01,lithium,Lithium,Belgium,59.4,Australia,37.2,No,Mine production,2025 figures are USGS estimates
+2023-01-01,magnesite,Magnesite,Spain,30.5,China,60.0,No,Mine production,2025 figures are USGS estimates
+2023-01-01,magnesium,Magnesium,Germany,32.0,China,87.9,No,Smelter production,2025 figures are USGS estimates
+2023-01-01,manganese,Manganese,Norway,35.7,South Africa,38.4,No,Mine production,2025 figures are USGS estimates
+2023-01-01,nickel,Nickel,Japan,40.5,Indonesia,61.1,No,Mine production,2025 figures are USGS estimates
+2023-01-01,niobium,Niobium,Netherlands,61.9,Brazil,92.8,No,Mine production,2025 figures are USGS estimates
+2023-01-01,phosphorus,Phosphorus,Israel,25.3,China,44.3,No,Mine production,2025 figures are USGS estimates
+2023-01-01,platinum,Platinum,Germany,44.8,South Africa,70.3,No,Mine production,2025 figures are USGS estimates
+2023-01-01,rare_earth_elements,Rare earth elements,China,50.0,China,69.4,Yes,Mine production,2025 figures are USGS estimates
+2023-01-01,rhenium,Rhenium,France,49.6,Chile,39.8,No,Mine production,2025 figures are USGS estimates
+2023-01-01,silicon,Silicon,China,15.2,China,86.4,Yes,Silicon metal production,2025 figures are USGS estimates
+2023-01-01,tantalum,Tantalum,China,32.8,Congo (Kinshasa),49.6,No,Mine production,2025 figures are USGS estimates
+2023-01-01,tellurium,Tellurium,Italy,24.7,China,77.8,No,Refinery production,2025 figures are USGS estimates
+2023-01-01,tin,Tin,China,24.2,China,23.8,Yes,Mine production,2025 figures are USGS estimates
+2023-01-01,titanium,Titanium,Netherlands,44.8,China,32.8,No,Mine production,2025 figures are USGS estimates
+2023-01-01,tungsten,Tungsten,China,28.1,China,81.1,Yes,Mine production,2025 figures are USGS estimates
+2023-01-01,vanadium,Vanadium,Germany,50.1,China,71.1,No,Mine production,2025 figures are USGS estimates
+2023-01-01,zinc,Zinc,Norway,20.4,China,32.9,No,Mine production,2025 figures are USGS estimates
