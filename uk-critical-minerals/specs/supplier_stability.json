@@ -111,7 +111,7 @@
             "test": "datum.cap_test === 'Above 60%'",
             "value": "#cb181d"
           },
-          "value": "#4c78a8"
+          "value": "#2171b5"
         },
         "tooltip": [
           {

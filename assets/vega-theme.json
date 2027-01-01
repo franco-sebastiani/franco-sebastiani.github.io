@@ -31,12 +31,12 @@
     "titleFontSize": 11,
     "titleFontWeight": 600
   },
-  "bar": {"color": "#4c78a8"},
-  "circle": {"color": "#4c78a8"},
-  "point": {"color": "#4c78a8", "filled": true},
-  "line": {"color": "#4c78a8"},
+  "bar": {"color": "#2171b5"},
+  "circle": {"color": "#2171b5"},
+  "point": {"color": "#2171b5", "filled": true},
+  "line": {"color": "#2171b5"},
   "rule": {"color": "#57606a"},
   "text": {"color": "#57606a", "fontSize": 11},
   "tooltipFormat": {"numberFormat": ".1f"},
-  "range": {"category": ["#4c78a8", "#8bb8dd", "#cb181d", "#8c959f"]}
+  "range": {"category": ["#2171b5", "#6baed6", "#cb181d", "#8c959f"]}
 }

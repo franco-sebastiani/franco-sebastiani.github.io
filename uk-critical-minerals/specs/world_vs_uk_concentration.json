@@ -119,7 +119,7 @@
             ],
             "range": [
               "#ffffff",
-              "#4c78a8"
+              "#2171b5"
             ]
           },
           "legend": {
@@ -128,7 +128,7 @@
             "orient": "top",
             "direction": "horizontal",
             "titleOrient": "top",
-            "symbolStrokeColor": "#4c78a8",
+            "symbolStrokeColor": "#2171b5",
             "symbolStrokeWidth": 1.5,
             "symbolOpacity": 1,
             "labelExpr": "datum.label == 'Yes' ? 'Same country' : 'Different countries'"
@@ -139,7 +139,7 @@
             "test": "datum.uk_top_supplier_share > 60",
             "value": "#cb181d"
           },
-          "value": "#4c78a8"
+          "value": "#2171b5"
         },
         "tooltip": [
           {

@@ -61,19 +61,22 @@ Editor with the site's look, paste the theme into the editor's Config tab.
 
 | Element | Rule |
 | --- | --- |
-| Main data colour | Blue `#4c78a8`, for every mark that has no special meaning |
+| Main data colour | Blue `#2171b5` (ColorBrewer Blues, step 7), for every mark that has no special meaning |
 | Above 60% | Red `#cb181d`, and only that; always paired with position past the 60% line or a label (double encoding) |
-| Shares on a scale | Light to dark blue up to 60% (`#c6dbef` to `#08306b`), red above |
-| Before and after China's export controls | Light blue `#8bb8dd` before, the main blue after; grey `#8c959f` for minerals without controls |
+| Shares on a scale | Light to dark blue up to 60% (`#c6dbef` to `#08306b`, ColorBrewer Blues steps 3 to 9), red above |
+| Before and after China's export controls | Light blue `#6baed6` (ColorBrewer Blues, step 5) before, the main blue after; grey `#8c959f` for minerals without controls |
 | No data | One light grey (`#eeeeee`) |
 | Structure | Axes, ticks, labels, axis titles, legends and annotations in grey `#57606a` |
-| Reference lines | The 60% target solid; comparisons dashed (the UK) or dotted (the world average); neutral guides light grey |
+| Reference lines | The 60% target solid; comparisons dashed (the UK) or dotted (the global average); neutral guides light grey |
 | Text | The page's system font; titles describe what the chart shows, subtitles name the measure, unit and period; sources go in the caption under each chart |
 | Numbers in tooltips | One decimal, set once in the theme; a spec sets its own format only where another precision means something (tonnes as whole numbers) |
 
-Blue and red stay distinguishable for the three common types of colour blindness, while red and green do not
-(PP434 Lecture 3). The main blue and red have at least 4.5:1 contrast with the white chart background, and every
-text colour at least 6:1.
+Every blue comes from ColorBrewer's Blues scale and the red from its Reds scale, research-based scales designed for
+ordered data, so the blues read as one family. Blue and red stay distinguishable for the three common types of
+colour blindness, while red and green do not (PP434 Lecture 3). A simulation of those three types (Machado, Oliveira
+and Fernandes, 2009) keeps every pair of colours the charts rely on clearly distinguishable, with a colour
+difference (CIE76 ΔE) of at least 13; the closest pair is the palest blue and the no-data grey on the map. The main
+blue (5.1:1) and the red (5.7:1) contrast with the white chart background, and every text colour at least 6:1.
 
 Interaction follows the argument. The comparison of UK suppliers with world producers shows, at first glance, what
 the 60% target shows: most minerals sit below the UK's 60% line. Hovering over or tapping a mineral reveals its
