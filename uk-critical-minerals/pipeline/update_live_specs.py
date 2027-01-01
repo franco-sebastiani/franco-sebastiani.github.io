@@ -51,7 +51,7 @@ LIVE_SPECS = [
 FIXED_LIVE_SPECS = [
     {
         "spec": "supplier_stability",
-        "sources": ["wb_wdi", "hmrc_ots"],   # keys in config/sources.toml
+        "sources": ["wb_wdi", "hmrc_ots", "usgs_mcs"],   # keys in config/sources.toml (USGS: the producer view)
         "indicator": "GOV_WGI_PV_EST",      # Worldwide Governance Indicators: political stability estimate
         "url": f"{WB_BASE}/country/all/indicator/GOV_WGI_PV_EST?format=json&mrnev=1&per_page=300",
         "table": "top_supplier_share_3_years",

@@ -137,7 +137,8 @@
       "live": true,
       "sources": [
         "wb_wdi",
-        "hmrc_ots"
+        "hmrc_ots",
+        "usgs_mcs"
       ],
       "table": "uk-critical-minerals/data/processed/top_supplier_share_3_years.csv"
     },
@@ -160,7 +161,7 @@
       ]
     },
     "wb_ores_exports_by_country_latest": {
-      "data": "https://api.worldbank.org/v2/country/DE;US;ZA;CN;CH;BE;NL;JP;FR;IT;NO;ES;TR;IE;PL/indicator/TX.VAL.MMTL.ZS.UN?format=json&date=2000:2026&per_page=405",
+      "data": "https://api.worldbank.org/v2/country/DE;US;ZA;CN;CH;BE;NL;JP;FR;IT;NO;ES;TR;IE;PL/indicator/TX.VAL.MMTL.ZS.UN?format=json&date=2000:2027&per_page=420",
       "indicator": "TX.VAL.MMTL.ZS.UN",
       "indicator_url": "https://data.worldbank.org/indicator/TX.VAL.MMTL.ZS.UN",
       "live": true,

@@ -63,6 +63,19 @@ USGS_SERIES = {
 }
 # USGS country names that HMRC writes differently, so the two sources can be compared country by country
 USGS_TO_HMRC = {"Congo (Kinshasa)": "Congo (Dem. Rep)", "Burma": "Myanmar", "Korea, Republic of": "South Korea"}
+# Two-letter codes (ISO 3166, as the World Bank uses them) for the countries USGS names as producers, so the
+# stability chart can look up a producer's World Bank score; a largest producer missing here stops the build
+USGS_ISO2 = {
+    "Argentina": "AR", "Australia": "AU", "Belgium": "BE", "Bolivia": "BO", "Brazil": "BR", "Burma": "MM",
+    "Canada": "CA", "Chile": "CL", "China": "CN", "Congo (Kinshasa)": "CD", "Cuba": "CU", "Finland": "FI",
+    "Gabon": "GA", "Germany": "DE", "Ghana": "GH", "Guinea": "GN", "India": "IN", "Indonesia": "ID", "Iran": "IR",
+    "Israel": "IL", "Japan": "JP", "Jordan": "JO", "Kazakhstan": "KZ", "Korea, Republic of": "KR",
+    "Madagascar": "MG", "Malaysia": "MY", "Mexico": "MX", "Morocco": "MA", "Mozambique": "MZ", "Namibia": "NA",
+    "New Caledonia": "NC", "Nigeria": "NG", "Norway": "NO", "Peru": "PE", "Philippines": "PH", "Poland": "PL",
+    "Qatar": "QA", "Russia": "RU", "Rwanda": "RW", "Saudi Arabia": "SA", "South Africa": "ZA", "Spain": "ES",
+    "Tajikistan": "TJ", "Turkey": "TR", "Ukraine": "UA", "United States": "US", "Uzbekistan": "UZ",
+    "Vietnam": "VN", "Zimbabwe": "ZW",
+}
 STAGES = {"Mine": "Mine production", "Refinery": "Refinery production", "Primary": "Primary production",
           "Smelter": "Smelter production", "Silicon metal": "Silicon metal production",
           "Helium": "Helium production"}

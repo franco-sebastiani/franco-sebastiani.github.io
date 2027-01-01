@@ -311,19 +311,33 @@ UK's supply looks more diversified than the world's production behind it.
 ## Supplier stability (live)
 
 The supplier stability chart (`specs/supplier_stability.json`) shows, for each critical mineral, the political
-stability of its largest UK supplier, the one in the 60% test. It is the project's live chart: it reads the 60%
+stability of either its largest UK supplier, the one in the 60% test, or its largest global producer, the one in the
+world comparison, chosen with a control under the chart. It is the project's live chart: it reads the 60%
 table (`top_supplier_share_3_years`) and, every time the page loads, fetches each country's latest score from the
 World Bank API in the browser, so new World Bank releases appear without running the pipeline.
 
 - **The score.** The Worldwide Governance Indicators' political stability estimate (`GOV_WGI_PV_EST`, in the World
   Development Indicators since the 2025 revision of the WGI methodology), which captures perceptions of how likely
   power is to be destabilised, including by politically motivated violence. Estimates are in standard units, about
-  −2.5 to +2.5, scaled so that the average country scores 0, which the chart marks as the world average. The
+  −2.5 to +2.5, scaled so that the average country scores 0, which the chart marks as the global average. The
   request asks for each country's most recent value (`mrnev=1`).
 - **The join.** The browser matches each mineral's `top_supplier_iso2` to the World Bank's two-letter country code.
-  The World Bank publishes no figures for Taiwan, indium's largest supplier, so indium has no score.
+  The World Bank publishes no figures for Taiwan, indium's largest supplier, so indium has no score. In the producer
+  view, the browser first looks up each mineral's largest producer in the world comparison table, with its code
+  (`world_top_producer_iso2`, from `USGS_ISO2` in `pipeline/world_production.py`), then that country's score. The
+  seven minerals without comparable USGS figures have no producer, so they drop out of that view.
 - **The UK line.** The UK's own score, from the same request, as a second reference: suppliers to its left are less
   stable than the UK.
+- **Why governance matters.** The EU's critical raw materials assessment measures supply risk as the concentration
+  of supply, with the Herfindahl-Hirschman Index, weighted by the governance of the supplying countries, with the
+  Worldwide Governance Indicators, and adjusted for trade restrictions, recycling and substitution ([European
+  Commission](https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials_en);
+  [European Environment Agency](https://www.eea.europa.eu/en/circularity/thematic-metrics/materialsandwaste/evolution-of-eu-raw-materials-supply-risk)).
+  Concentration becomes a supply risk in proportion to how likely the supplying countries are to disrupt supply,
+  the reasoning behind this chart's heading. The producer view follows the EU in scoring producing countries,
+  though only the largest one for each mineral, where the EU weights every producer by its share; the supplier view
+  scores the UK's largest supplier instead. Both use one of the six governance indicators, political stability,
+  where the EU combines all six.
 - **Caveats.** The scores rest on perceptions (surveys and expert assessments), and political stability is one
   dimension of supply risk, not all of it. The Vision 2035 target counts shares, not who the supplier is, so this
   chart adds a dimension the target leaves out.

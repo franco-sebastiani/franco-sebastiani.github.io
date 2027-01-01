@@ -1,13 +1,33 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Political stability of the UK's largest suppliers",
+    "text": "Political stability of the UK's largest suppliers and global producers",
     "subtitle": [
       "World Bank estimates for the latest available year, from approximately −2.5 (weakest) to +2.5 (strongest), with 0 the global average",
-      "Each dot is each mineral's largest UK supplier by weight, 2023 to 2025",
-      "Red marks minerals above the UK's 60% supplier-concentration threshold"
+      "Each dot is each mineral's largest UK supplier by weight, or its largest global producer, 2023 to 2025",
+      "Red marks minerals above the UK's 60% supplier-concentration threshold",
+      "\u200b",
+      "Choose below whether to show each mineral's largest UK supplier or its largest global producer"
     ]
   },
+  "params": [
+    {
+      "name": "country_view",
+      "value": "supplier",
+      "bind": {
+        "input": "radio",
+        "name": "Show the political stability of ",
+        "options": [
+          "supplier",
+          "producer"
+        ],
+        "labels": [
+          "Largest UK supplier",
+          "Largest global producer"
+        ]
+      }
+    }
+  ],
   "height": 400,
   "width": "container",
   "autosize": {
@@ -25,7 +45,42 @@
   },
   "transform": [
     {
-      "lookup": "top_supplier_iso2",
+      "lookup": "mineral",
+      "from": {
+        "data": {
+          "url": "https://raw.githubusercontent.com/franco-sebastiani/franco-sebastiani.github.io/main/uk-critical-minerals/data/processed/world_vs_uk_concentration.csv",
+          "format": {
+            "type": "csv",
+            "parse": {
+              "world_top_producer_share": "number"
+            }
+          }
+        },
+        "key": "mineral",
+        "fields": [
+          "world_top_producer",
+          "world_top_producer_iso2",
+          "world_top_producer_share"
+        ]
+      }
+    },
+    {
+      "calculate": "country_view === 'supplier' ? datum.top_supplier : datum.world_top_producer",
+      "as": "country"
+    },
+    {
+      "calculate": "country_view === 'supplier' ? datum.top_supplier_iso2 : datum.world_top_producer_iso2",
+      "as": "country_iso2"
+    },
+    {
+      "calculate": "country_view === 'supplier' ? datum.country + ' (' + format(datum.top_supplier_share, '.1f') + '% of UK imports)' : datum.country + ' (' + format(datum.world_top_producer_share, '.1f') + '% of global production)'",
+      "as": "country_label"
+    },
+    {
+      "filter": "isValid(datum.country) && datum.country !== ''"
+    },
+    {
+      "lookup": "country_iso2",
       "from": {
         "data": {
           "url": "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_PV_EST?format=json&mrnev=1&per_page=300",
@@ -119,19 +174,14 @@
             "title": "Mineral"
           },
           {
-            "field": "top_supplier",
-            "title": "Largest UK supplier"
-          },
-          {
-            "field": "top_supplier_share",
-            "type": "quantitative",
-            "title": "Its share of UK imports (%)"
+            "field": "country_label",
+            "title": "Country"
           },
           {
             "field": "stability",
             "type": "quantitative",
             "format": ".2f",
-            "title": "Political stability (Global average 0)"
+            "title": "Political stability (global average 0)"
           },
           {
             "field": "stability_year",
@@ -166,7 +216,7 @@
           }
         },
         "text": {
-          "field": "top_supplier"
+          "field": "country"
         }
       }
     },
@@ -192,7 +242,7 @@
           }
         },
         "text": {
-          "field": "top_supplier"
+          "field": "country"
         }
       }
     },

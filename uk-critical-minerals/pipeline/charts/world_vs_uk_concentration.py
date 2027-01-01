@@ -7,10 +7,13 @@ Decisions: both over 2023 to 2025, by weight. The UK side is the 60% test of pip
            pipeline/world_production.py, whose 2025 figures are USGS estimates; seven critical minerals have no
            comparable USGS figures and are left out. same_country marks the minerals whose largest UK supplier is
            also the largest world producer, comparing the two sources' country names with USGS_TO_HMRC, where they
-           write a country differently. The build stops if the UK years are not 2023 to 2025.
+           write a country differently. world_top_producer_iso2 is the producer's two-letter code, from
+           USGS_ISO2, for the stability chart's World Bank lookup; the build stops if a largest producer has none,
+           or if the UK years are not 2023 to 2025.
 Output:    data/processed/world_vs_uk_concentration.csv
            (date, mineral, mineral_name, uk_top_supplier, uk_top_supplier_share, world_top_producer,
-            world_top_producer_share, same_country, production_stage, note), one row per mineral, for a scatter,
+            world_top_producer_share, world_top_producer_iso2, same_country, production_stage, note), one row per
+           mineral, for the scatter and the stability chart's producer view,
            where date is the first day of 2023, shares are in percent, same_country is "Yes" or "No",
            production_stage is the USGS stage of the world figures, and note marks that they include 2025
            estimates
@@ -20,7 +23,7 @@ Build it on its own from the project folder: python pipeline/build_charts.py wor
 
 from processing import complete_years, critical_imports, load_minerals, period_start
 from supplier_shares import top_supplier_shares
-from world_production import USGS_SERIES, USGS_TO_HMRC, WORLD_YEARS, world_shares
+from world_production import USGS_ISO2, USGS_SERIES, USGS_TO_HMRC, WORLD_YEARS, world_shares
 
 CHART_ID = "world_vs_uk_concentration"
 SOURCE = "hmrc_ots"            # key in config/sources.toml, and the interim table select() receives
@@ -47,6 +50,10 @@ def build(records):
     table = uk.merge(world, on="mineral", how="inner", validate="one_to_one").assign(note=ESTIMATE_NOTE)
     same = table["world_top_producer"].replace(USGS_TO_HMRC).eq(table["uk_top_supplier"])
     table["same_country"] = same.map({True: "Yes", False: "No"})
+    missing = sorted(set(table["world_top_producer"]) - set(USGS_ISO2))
+    if missing:
+        raise ValueError(f"no two-letter code in USGS_ISO2 for {missing}: add them for the stability chart")
+    table["world_top_producer_iso2"] = table["world_top_producer"].map(USGS_ISO2)
 
     names = load_minerals()
     table["mineral_name"] = table["mineral"].map(lambda key: names[key]["name"])
@@ -54,5 +61,5 @@ def build(records):
         table[column] = table[column].round(1)
     table.insert(0, "date", period_start(records["month"]).min())   # the first day of the three years
     columns = ["date", "mineral", "mineral_name", "uk_top_supplier", "uk_top_supplier_share", "world_top_producer",
-               "world_top_producer_share", "same_country", "production_stage", "note"]
+               "world_top_producer_share", "world_top_producer_iso2", "same_country", "production_stage", "note"]
     return table[columns].sort_values("mineral_name")
