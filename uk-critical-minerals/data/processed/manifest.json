@@ -94,7 +94,8 @@
       "sources": [
         "hmrc_ots",
         "ons_abs",
-        "dbt_tfg"
+        "dbt_tfg",
+        "usgs_mcs"
       ]
     },
     "sector_value_and_mineral_imports": {
