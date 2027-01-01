@@ -1,11 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-  "text": "UK critical mineral country suppliers",
-  "subtitle": [
-  "Each country's share of UK imports by weight, 2023 to 2025",
-  "Countries in grey supplied none of the selected mineral"
-]
+    "text": "UK critical mineral country suppliers",
+    "subtitle": [
+      "Each country's share of UK imports by weight, 2023 to 2025",
+      "Countries in grey supplied none of the selected mineral"
+    ]
   },
   "data": {
     "url": "https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/main/charts/maps/geoWorld.json",
@@ -78,7 +78,10 @@
       "calculate": "datum.shares ? toNumber(datum.shares[mineral]) : 0",
       "as": "share"
     },
-    {"calculate": "datum.id === '826' ? {'Country': 'United Kingdom', 'Note': 'The importing country'} : datum.share > 0 ? {'Country': datum.shares.country_name, 'Share of UK imports (%)': format(datum.share, '.1f')} : ''", "as": "tip"}
+    {
+      "calculate": "datum.id === '826' ? {'Country': 'United Kingdom', 'Note': 'The importing country'} : datum.share > 0 ? {'Country': datum.shares.country_name, 'Share of UK imports (%)': format(datum.share, '.1f')} : ''",
+      "as": "tip"
+    }
   ],
   "hconcat": [
     {
@@ -103,7 +106,15 @@
           },
           "field": "share",
           "type": "quantitative",
-          "legend": {"title": "Share of UK imports (%)", "titleLimit": 300, "values": [0, 60, 100]},
+          "legend": {
+            "title": "Share of UK imports (%)",
+            "titleLimit": 300,
+            "values": [
+              0,
+              60,
+              100
+            ]
+          },
           "scale": {
             "domain": [
               0,
@@ -119,7 +130,9 @@
             ]
           }
         },
-        "tooltip": {"field": "tip"}
+        "tooltip": {
+          "field": "tip"
+        }
       }
     },
     {
@@ -157,7 +170,15 @@
           },
           "field": "share",
           "type": "quantitative",
-          "legend": {"title": "Share of UK imports (%)", "titleLimit": 300, "values": [0, 60, 100]},
+          "legend": {
+            "title": "Share of UK imports (%)",
+            "titleLimit": 300,
+            "values": [
+              0,
+              60,
+              100
+            ]
+          },
           "scale": {
             "domain": [
               0,
@@ -173,7 +194,9 @@
             ]
           }
         },
-        "tooltip": {"field": "tip"}
+        "tooltip": {
+          "field": "tip"
+        }
       }
     }
   ]
