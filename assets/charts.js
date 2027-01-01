@@ -18,7 +18,7 @@ const MANIFEST = `${PROJECT}/data/processed/manifest.json`;
 const THEME = "/assets/vega-theme.json";
 const STACK_BELOW = 600;   // narrower than this (in pixels), side-by-side views are stacked
 const SIDE_SPACE = 120;    // room for the legend and gaps beside side-by-side views (measured at 112 to 116)
-const STACK_SPACE = 80;    // room for the legend beside stacked views (measured at about 72)
+const STACK_SPACE = 10;    // room beside stacked views, whose legend moves below them
 
 // ---------- Captions ----------
 
@@ -87,8 +87,10 @@ function innerWidth(box) {
   return box.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
 }
 
-// Splits text into lines no wider than `width` when set in `font`, measured by the browser
+// Splits text into lines no wider than `width` when set in `font`, measured by the browser. An empty line stays as
+// it is, so a subtitle can keep a blank line, such as the one that sets an instruction apart.
 function wrapText(text, font, width) {
+  if (!String(text).trim()) return [""];
   wrapText.context = wrapText.context || document.createElement("canvas").getContext("2d");
   wrapText.context.font = font;
   const lines = [];
@@ -144,8 +146,15 @@ function fitViews(spec, width) {
     const factor = Math.min(1, (width - SIDE_SPACE) / total);
     views.forEach(view => resizeView(view, view.width * factor, view.height));
   } else {
+    // Stacked, each view takes the full width, and the legend moves below them, laid out across
     const each = width - STACK_SPACE;
-    views.forEach(view => resizeView(view, each, each * Math.min(view.height / view.width, 1.2)));
+    views.forEach(view => {
+      resizeView(view, each, each * Math.min(view.height / view.width, 1.2));
+      const color = view.encoding && view.encoding.color;
+      if (color && color.legend) {
+        color.legend = Object.assign({}, color.legend, { orient: "bottom", direction: "horizontal" });
+      }
+    });
     spec.vconcat = views;
     delete spec.hconcat;
   }
@@ -211,6 +220,16 @@ async function draw(figure) {
   chart.width = width;
   try {
     chart.result = await vegaEmbed(box, spec, { config });
+    // Side-by-side views sized from an estimate of their legend's width: if the chart still overflows, they
+    // shrink by exactly the overflow and the chart is drawn again
+    const overflow = box.scrollWidth - box.clientWidth;
+    if (spec.hconcat && overflow > 1) {
+      const total = spec.hconcat.reduce((sum, view) => sum + view.width, 0);
+      const factor = (total - overflow - 2) / total;
+      spec.hconcat.forEach(view => resizeView(view, view.width * factor, view.height));
+      chart.result.finalize();
+      chart.result = await vegaEmbed(box, spec, { config });
+    }
     const step = columnStep(spec);
     if (step && box.scrollWidth > box.clientWidth + 1) {
       // How wide each column would be if the columns shared the space left beside the labels and the legend

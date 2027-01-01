@@ -4,7 +4,9 @@
     "text": "UK critical mineral country suppliers",
     "subtitle": [
       "Each country's share of UK imports by weight, 2023 to 2025",
-      "Countries in grey supplied none of the selected mineral"
+      "Countries in grey supplied none of the selected mineral",
+      "\u200b",
+      "Choose a mineral below the map, then hover over or tap a country to see its share"
     ]
   },
   "data": {
@@ -160,7 +162,8 @@
         ]
       },
       "mark": {
-        "type": "geoshape"
+        "type": "geoshape",
+        "clip": true
       },
       "encoding": {
         "color": {
