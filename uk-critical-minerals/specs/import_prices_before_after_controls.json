@@ -3,7 +3,9 @@
   "title": {
     "text": "UK import prices of critical minerals",
     "subtitle": [
-      "Median change in import prices against 2022, monthly from January 2022, before and after China's export controls"
+      "Median change in import prices against 2022, monthly from January 2022, before and after China's export controls",
+      "China announced export controls on nine of these minerals between July 2023 and April 2025",
+      "Each restricted mineral's prices are split at the date its controls were announced"
     ]
   },
   "height": {
