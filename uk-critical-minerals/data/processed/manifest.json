@@ -95,7 +95,8 @@
         "hmrc_ots",
         "ons_abs",
         "dbt_tfg",
-        "usgs_mcs"
+        "usgs_mcs",
+        "wb_wdi"
       ]
     },
     "sector_value_and_mineral_imports": {

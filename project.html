@@ -57,17 +57,16 @@
         <section id="aim">
             <h2>Aim</h2>
             <p>
-                The UK has set out a vision to achieve a resilient and sustainable supply of critical minerals by 2035.
-                The strategy establishes three targets, including ensuring that no more than 60% of the UK's annual
-                demand for any critical mineral is imported from a single supplier country. As this is the only target
-                with a published quantitative measure, this project examines whether the UK currently meets it. This
-                matters because critical minerals are essential to several industries in which the UK seeks global
-                leadership.
+                The UK aims to achieve a resilient and sustainable supply of critical minerals by 2035. The strategy
+                establishes three targets, including ensuring that no more than 60% of the UK's annual demand for any
+                critical mineral is imported from a single supplier country. As this is the only target with a published
+                quantitative measure, this project examines whether the UK currently meets it.
             </p>
             <p>
                 To answer this question, the project analyses supplier shares, global supply concentration, import
-                prices and supplier stability. It also assesses whether the 60% threshold captures broader
-                vulnerabilities in the UK's critical mineral supply chain.
+                prices and supplier stability, and tests whether the 60% threshold captures broader supply-chain
+                vulnerabilities. This matters because critical minerals are essential to several industries in which the
+                UK seeks global leadership.
             </p>
         </section>
 
@@ -118,110 +117,116 @@
             </p>
         </section>
 
-        <!-- Chart 1: the 60% test, latest three years, by weight -->
-        <section id="sixty-percent">
-            <h2>The 60% test</h2>
-            <p>
-                The UK currently exceeds the 60% threshold for three of the 34 minerals: borates, bismuth and niobium.
-                Lithium sits just below the limit at 59.4%.
-            </p>
-            <figure class="project_chart" data-chart="top_supplier_share_3_years">
-                <div id="supplier-share-chart"></div>
-                <figcaption class="project_caption"></figcaption>
-            </figure>
-            <p class="project_notes">
-                The choice of measurement fundamentally changes the assessment.
-                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/07_data_checks.ipynb">By value</a>,
-                borates, bismuth and niobium fall below the threshold, while lithium and vanadium breach it instead.
-            </p>
-        </section>
+        <!-- Analysis: the six charts, in story order -->
+        <section id="analysis">
+            <h2>Analysis</h2>
 
-        <!-- Chart 2: supplier map, with the Europe view -->
-        <section id="map">
-            <h2>Who supplies the UK?</h2>
-            <p>
-                European processing hubs feature prominently among UK suppliers. The Netherlands, Belgium and Germany
-                appear frequently across different minerals.
-            </p>
-            <figure class="project_chart" data-chart="supplier_shares_3_years">
-                <div id="supplier-map"></div>
-                <figcaption class="project_caption"></figcaption>
-            </figure>
-            <p class="project_notes">
-                Confidential imports cannot be assigned to specific countries on the map. Kosovo is also excluded
-                because its country code cannot be matched to the map's coding system.
-            </p>
-        </section>
+            <!-- Chart 1: the 60% test, latest three years, by weight -->
+            <section id="sixty-percent">
+                <h3>The 60% test</h3>
+                <p>
+                    The UK currently exceeds the 60% threshold for three of the 34 minerals: borates, bismuth and
+                    niobium. Lithium sits just below the limit at 59.4%.
+                </p>
+                <figure class="project_chart" data-chart="top_supplier_share_3_years">
+                    <div id="supplier-share-chart"></div>
+                    <figcaption class="project_caption"></figcaption>
+                </figure>
+                <p class="project_notes">
+                    The choice of measurement changes the assessment.
+                    <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/07_data_checks.ipynb">By value</a>,
+                    borates, bismuth and niobium fall below the threshold, while lithium and vanadium breach it instead.
+                </p>
+            </section>
 
-        <!-- Chart 3: UK imports against world production -->
-        <section id="world">
-            <h2>Where do critical minerals come from?</h2>
-            <p>
-                UK supplier diversification does not necessarily translate into global supply diversification. For 13
-                minerals, the UK passes its 60% supplier-concentration test despite one country accounting for more than
-                60% of global production.
-            </p>
-            <figure class="project_chart" data-chart="world_vs_uk_concentration">
-                <div id="world-chart"></div>
-                <figcaption class="project_caption"></figcaption>
-            </figure>
-            <p class="project_notes">
-                Seven minerals lack comparable figures. As 2025 production figures are estimates, aluminium, magnesite
-                and nickel, which sit close to the 60% threshold, are particularly sensitive to revisions.
-            </p>
-        </section>
+            <!-- Chart 2: supplier map, with the Europe view -->
+            <section id="map">
+                <h3>Who supplies the UK?</h3>
+                <p>
+                    European processing hubs, including the Netherlands, Belgium and Germany, feature prominently across
+                    minerals.
+                </p>
+                <figure class="project_chart" data-chart="supplier_shares_3_years">
+                    <div id="supplier-map"></div>
+                    <figcaption class="project_caption"></figcaption>
+                </figure>
+                <p class="project_notes">
+                    Confidential imports cannot be assigned to specific countries on the map. Kosovo is also excluded
+                    because its country code cannot be matched to the map's coding system.
+                </p>
+            </section>
 
-        <!-- Chart 4: import prices before and after China's export controls -->
-        <section id="prices">
-            <h2>Import price risk</h2>
-            <p>
-                Following China's export controls, UK import prices increased for eight of the nine restricted minerals.
-                Rare earths and germanium experienced particularly large increases; graphite was the exception.
-            </p>
-            <figure class="project_chart" data-chart="import_prices_before_after_controls">
-                <div id="price-chart"></div>
-                <figcaption class="project_caption"></figcaption>
-            </figure>
-            <p class="project_notes">
-                Prices are measured using a fixed-weight index of import values per tonne, with 2022 as the base year.
-                USGS market prices provide a validation check, but price movements cannot be attributed solely to
-                China's restrictions.
-            </p>
-        </section>
+            <!-- Chart 3: UK imports against world production -->
+            <section id="world">
+                <h3>Where do critical minerals come from?</h3>
+                <p>
+                    UK supplier diversification does not necessarily translate into global supply diversification. For
+                    13 minerals, the UK passes its 60% supplier-concentration test despite one country accounting for
+                    more than 60% of global production.
+                </p>
+                <figure class="project_chart" data-chart="world_vs_uk_concentration">
+                    <div id="world-chart"></div>
+                    <figcaption class="project_caption"></figcaption>
+                </figure>
+                <p class="project_notes">
+                    Seven minerals lack comparable figures. As 2025 production figures are estimates, aluminium,
+                    magnesite and nickel, which sit close to the 60% threshold, are sensitive to revisions.
+                </p>
+            </section>
 
-        <!-- Chart 5: supplier stability, live from the World Bank -->
-        <section id="stability">
-            <h2>Are the main UK suppliers politically stable?</h2>
-            <p>
-                Several minerals rely on suppliers below the global political-stability benchmark, but borates is the
-                only one that combines this exposure with a breach of the 60% concentration threshold.
-            </p>
-            <figure class="project_chart" data-chart="supplier_stability">
-                <div id="stability-chart"></div>
-                <figcaption class="project_caption"></figcaption>
-            </figure>
-            <p class="project_notes">
-                The World Bank Governance indicators reflect perceptions of political stability rather than direct
-                measures of supply reliability. Taiwan has no corresponding score, leaving indium's assessment
-                incomplete.
-            </p>
-        </section>
+            <!-- Chart 4: import prices before and after China's export controls -->
+            <section id="prices">
+                <h3>Import price risk</h3>
+                <p>
+                    Following China's export controls, UK import prices increased for eight of the nine restricted
+                    minerals. Rare earths and germanium experienced large increases; graphite was the exception.
+                </p>
+                <figure class="project_chart" data-chart="import_prices_before_after_controls">
+                    <div id="price-chart"></div>
+                    <figcaption class="project_caption"></figcaption>
+                </figure>
+                <p class="project_notes">
+                    Prices are measured using a fixed-weight index of import values per tonne, with 2022 as the base
+                    year. USGS market prices provide a validation check, but price movements cannot be attributed solely
+                    to China's restrictions.
+                </p>
+            </section>
 
-        <!-- Chart 6: industries and their key minerals, by how concentrated each mineral's supply is -->
-        <section id="exposure">
-            <h2>Key UK industries and their critical minerals exposure</h2>
-            <p>
-                Six UK industries, accounting for at least £81.7bn in value added (4.7% of the business economy), depend
-                on these critical minerals.
-            </p>
-            <figure class="project_chart" data-chart="sector_mineral_exposure">
-                <div id="exposure-chart"></div>
-                <figcaption class="project_caption"></figcaption>
-            </figure>
-            <p class="project_notes">
-                The mapped minerals are those identified by the Critical Minerals Task and Finish Group, not an
-                exhaustive list.
-            </p>
+            <!-- Chart 5: supplier stability, live from the World Bank -->
+            <section id="stability">
+                <h3>Are the main UK suppliers politically stable?</h3>
+                <p>
+                    Several minerals rely on suppliers below the global political-stability benchmark, but borates is
+                    the only one that combines this exposure with a breach of the 60% concentration threshold.
+                </p>
+                <figure class="project_chart" data-chart="supplier_stability">
+                    <div id="stability-chart"></div>
+                    <figcaption class="project_caption"></figcaption>
+                </figure>
+                <p class="project_notes">
+                    The World Bank Governance indicators reflect perceptions of political stability rather than direct
+                    measures of supply reliability. Taiwan has no corresponding score, leaving indium's assessment
+                    incomplete.
+                </p>
+            </section>
+
+            <!-- Chart 6: industries and their key minerals, by how concentrated each mineral's supply is -->
+            <section id="exposure">
+                <h3>Key UK industries and their critical minerals exposure</h3>
+                <p>
+                    The Critical Minerals Task and Finish Group's report maps key minerals across six
+                    government-identified sectors, which together account for at least £81.7bn in value added (4.7% of
+                    the business economy). Each sector relies on at least one mineral subject to China's export controls
+                    and one for which a single country supplies over 60% of global production.
+                </p>
+                <figure class="project_chart" data-chart="sector_mineral_exposure">
+                    <div id="exposure-chart"></div>
+                    <figcaption class="project_caption"></figcaption>
+                </figure>
+                <p class="project_notes">
+                    The mapped minerals are those identified by the Group, not an exhaustive list.
+                </p>
+            </section>
         </section>
 
         <!-- Conclusion: what to take from all of this (200 words or fewer) -->

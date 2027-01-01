@@ -1,4 +1,55 @@
 {
+  "params": [
+    {
+      "name": "risk",
+      "value": "all",
+      "bind": {
+        "input": "radio",
+        "name": "Highlight minerals where ",
+        "options": [
+          "all",
+          "world_above_60",
+          "china_export_controls",
+          "stability_below_average"
+        ],
+        "labels": [
+          "All minerals",
+          "One country produces over 60% of world supply",
+          "China restricts exports",
+          "UK supplier below world stability"
+        ]
+      }
+    }
+  ],
+  "transform": [
+    {
+      "lookup": "top_supplier_iso2",
+      "from": {
+        "data": {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_PV_EST?format=json&mrnev=1&per_page=300",
+          "format": {
+            "type": "json",
+            "property": "[1]"
+          }
+        },
+        "key": "country.id",
+        "fields": [
+          "value"
+        ]
+      },
+      "as": [
+        "stability"
+      ]
+    },
+    {
+      "calculate": "isValid(datum.stability) ? (datum.stability < 0 ? 'Yes' : 'No') : 'No data'",
+      "as": "stability_below_average"
+    },
+    {
+      "calculate": "risk == 'all' || datum[risk] == 'Yes'",
+      "as": "highlighted"
+    }
+  ],
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
     "text": "UK's industries supported by critical minerals",
@@ -99,7 +150,26 @@
       {
         "field": "top_supplier_share",
         "title": "Its share of UK imports (%)"
+      },
+      {
+        "field": "world_above_60",
+        "title": "One country over 60% of world supply"
+      },
+      {
+        "field": "china_export_controls",
+        "title": "China restricts exports"
+      },
+      {
+        "field": "stability_below_average",
+        "title": "UK supplier below world stability"
       }
-    ]
+    ],
+    "opacity": {
+      "condition": {
+        "test": "datum.highlighted",
+        "value": 1
+      },
+      "value": 0.12
+    }
   }
 }

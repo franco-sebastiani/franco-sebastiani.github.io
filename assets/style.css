@@ -89,6 +89,15 @@ h2 {
     margin-bottom: 0.75rem;
 }
 
+/* Subsections, such as each chart under Analysis */
+h3 {
+    font-size: 1.125rem;
+    line-height: 1.35;
+    font-weight: 700;
+    margin-top: 2.25rem;
+    margin-bottom: 0.5rem;
+}
+
 p {
     margin-top: 0;
     margin-bottom: 1rem;
@@ -275,6 +284,11 @@ footer p {
     h2 {
         font-size: 1.25rem;
         margin-top: 2.25rem;
+    }
+
+    h3 {
+        font-size: 1.0625rem;
+        margin-top: 2rem;
     }
 
     nav {

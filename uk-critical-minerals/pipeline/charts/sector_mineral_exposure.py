@@ -30,7 +30,7 @@ from world_production import USGS_SERIES, WORLD_YEARS, world_shares
 
 CHART_ID = "sector_mineral_exposure"
 SOURCE = "hmrc_ots"                 # key in config/sources.toml, and the interim table select() receives
-CREDITS = ["ons_abs", "dbt_tfg", "usgs_mcs"]   # also credited: industries' size, key minerals, world production
+CREDITS = ["ons_abs", "dbt_tfg", "usgs_mcs", "wb_wdi"]   # also credited: industries, minerals, world, stability
 YEARS = 3
 
 
