@@ -36,7 +36,7 @@
         ]
       },
       "axis": {
-        "title": "Share of the largest country supplier",
+        "title": "Largest supplier's share",
         "tickCount": 5,
         "grid": true,
         "gridColor": "#57606a",
