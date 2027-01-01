@@ -1,47 +1,116 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "anchor": "start",
     "text": "UK import prices of critical minerals",
-    "color": "#000000",
-    "fontSize": 14,
-    "subtitle": ["Index estimated from import value and net mass for 34 critical minerals", "Source: HMRC Overseas Trade Statistics; China's Ministry of Commerce (Global Trade Alert)"],
-    "subtitleFontSize": 12,
-    "subtitleColor": "#00000099"
+    "subtitle": [
+      "median change in import prices against 2022, before and after China's export controls"
+    ]
   },
-  "height": {"step": 16},
+  "height": {
+    "step": 16
+  },
   "width": "container",
-  "autosize": {"type": "fit-x", "contains": "padding"},
-  "background": "#ffffff",
-  "view": {"fill": "#ffffff", "strokeOpacity": 0},
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
   "data": {
     "url": "https://raw.githubusercontent.com/franco-sebastiani/franco-sebastiani.github.io/main/uk-critical-minerals/data/processed/import_prices_before_after_controls.csv",
-    "format": {"type": "csv", "parse": {"median_price_change": "number"}}
+    "format": {
+      "type": "csv",
+      "parse": {
+        "median_price_change": "number"
+      }
+    }
   },
   "encoding": {
     "x": {
       "field": "median_price_change",
       "type": "quantitative",
       "axis": {
-        "title": "Median monthly % change since 2022",
-        "titleColor": "#122B39",
+        "title": "Median price change since 2022 (%)",
         "tickCount": 6,
         "grid": true,
-        "gridColor": "#555555",
-        "gridOpacity": {"condition": {"test": "datum.value === 0", "value": 1}, "value": 0}
+        "gridColor": "#57606a",
+        "gridOpacity": {
+          "condition": {
+            "test": "datum.value === 0",
+            "value": 1
+          },
+          "value": 0
+        }
       }
     },
     "y": {
       "field": "mineral_name",
       "type": "nominal",
-      "axis": {"title": "", "titleColor": "#122B39", "grid": false},
-      "sort": {"field": "median_price_change", "op": "max", "order": "descending"}
-    }},
+      "axis": {
+        "title": "",
+        "grid": false
+      },
+      "sort": {
+        "field": "median_price_change",
+        "op": "max",
+        "order": "descending"
+      }
+    }
+  },
   "layer": [
-  {"mark": {"type": "line", "color": "#8c8c8c"},
-   "encoding": {"detail": {"field": "mineral_name"}}},
-  {"mark": {"type": "point", "filled": true, "size": 70, "opacity": 1},
-   "encoding": {"color": {"field": "china_controls_period", "type": "nominal", "legend": {"title": "Export controls by China"}, "scale": {"domain": ["After controls", "Before controls", "No controls"], "range": ["#000000", "#8c8c8c", "#d3d3d3"]}}}}
-],
-  "config": {}
+    {
+      "mark": {
+        "type": "line",
+        "color": "#bbbbbb"
+      },
+      "encoding": {
+        "detail": {
+          "field": "mineral_name"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 70,
+        "opacity": 1
+      },
+      "encoding": {
+        "color": {
+          "field": "china_controls_period",
+          "type": "nominal",
+          "legend": {
+            "title": "Export controls by China",
+            "orient": "bottom-right"
+          },
+          "scale": {
+            "domain": [
+              "Before controls",
+              "After controls",
+              "No controls"
+            ],
+            "range": [
+              "#8bb8dd",
+              "#4c78a8",
+              "#8c959f"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "mineral_name",
+            "title": "Mineral"
+          },
+          {
+            "field": "china_controls_period",
+            "title": "Period"
+          },
+          {
+            "field": "median_price_change",
+            "type": "quantitative",
+            "title": "Median change since 2022 (%)"
+          }
+        ]
+      }
+    }
+  ]
 }
