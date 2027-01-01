@@ -365,5 +365,12 @@
         }
       }
     }
-  ]
+  ],
+  "config": {
+    "legend": {
+      "layout": {
+        "expr": "{top: {anchor: 'end'}}"
+      }
+    }
+  }
 }
