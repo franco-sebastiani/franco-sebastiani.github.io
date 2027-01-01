@@ -1,47 +1,275 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "anchor": "start",
-    "text": "Trade of potential critical mineral scrap sources in the UK",
-    "color": "#000000",
-    "fontSize": 14,
-    "subtitle": ["Metal scrap amd product waste", "Source: HMRC Overseas Trade Statistics; Eurostat"],
-    "subtitleFontSize": 12,
-    "subtitleColor": "#00000099"
+    "text": "Political stability of the UK's largest suppliers",
+    "subtitle": [
+      "World Bank estimates for the latest available year, from approximately −2.5 (weakest) to +2.5 (strongest), with 0 the global average",
+      "Each dot is each mineral's largest UK supplier by weight, 2023 to 2025",
+      "Red marks minerals above the UK's 60% supplier-concentration threshold"
+    ]
   },
   "height": 400,
   "width": "container",
-  "autosize": {"type": "fit-x", "contains": "padding"},
-  "background": "#ffffff",
-  "view": {"fill": "#ffffff", "strokeOpacity": 0},
-  "data": {"url": "https://raw.githubusercontent.com/franco-sebastiani/franco-sebastiani.github.io/main/uk-critical-minerals/data/processed/top_supplier_share_3_years.csv", "format": {"type": "csv", "parse": {"top_supplier_share": "number"}}},
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/franco-sebastiani/franco-sebastiani.github.io/main/uk-critical-minerals/data/processed/top_supplier_share_3_years.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "top_supplier_share": "number"
+      }
+    }
+  },
   "transform": [
-  {"lookup": "top_supplier_iso2",
-   "from": {"data": {"url": "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_PV_EST?format=json&mrnev=1&per_page=300",
-                     "format": {"type": "json", "property": "[1]"}},
-            "key": "country.id", "fields": ["value", "date"]},
-   "as": ["stability", "stability_year"]}
-],
+    {
+      "lookup": "top_supplier_iso2",
+      "from": {
+        "data": {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_PV_EST?format=json&mrnev=1&per_page=300",
+          "format": {
+            "type": "json",
+            "property": "[1]"
+          }
+        },
+        "key": "country.id",
+        "fields": [
+          "value",
+          "date"
+        ]
+      },
+      "as": [
+        "stability",
+        "stability_year"
+      ]
+    }
+  ],
   "layer": [
-  {"data": {"url": "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_PV_EST?format=json&mrnev=1&per_page=300",
-            "format": {"type": "json", "property": "[1]"}},
-   "transform": [{"filter": "datum.country.id === 'GB'"}],
-   "mark": {"type": "rule", "strokeDash": [4, 4], "color": "#888888", "clip": true},
-   "encoding": {"x": {"field": "value", "type": "quantitative"}}},
-  {"mark": {"type": "circle", "size": 60, "opacity": 1},
-   "encoding": {
-     "x": {"field": "stability", "type": "quantitative", "scale": {"domain": [-2.5, 2.5]}, "title": "..."},
-     "y": {"field": "mineral_name", "type": "nominal", "title": null,
-           "sort": {"field": "stability", "op": "max", "order": "descending"}},
-     "color": {"condition": {"test": "datum.cap_test === 'Above 60%'", "value": "#cb181d"}, "value": "#4c78a8"},
-     "tooltip": [{"field": "mineral_name", "title": "Mineral"}, {"field": "top_supplier", "title": "Largest UK supplier"},
-                 {"field": "top_supplier_share", "title": "Its share (%)"}, {"field": "stability", "title": "Political stability (World average = 0 )"}]}},
-  {"mark": {"type": "text", "align": "left", "dx": 7, "fontSize": 10},
-   "encoding": {
-     "x": {"field": "stability", "type": "quantitative"},
-     "y": {"field": "mineral_name", "type": "nominal", "sort": {"field": "stability", "op": "max", "order": "descending"}},
-     "text": {"field": "top_supplier"}}},
-  {"mark": {"type": "rule", "strokeDash": [2, 2], "color": "#888888"}, "encoding": {"x": {"datum": 0}}}
-],
-  "config": {}
+    {
+      "data": {
+        "url": "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_PV_EST?format=json&mrnev=1&per_page=300",
+        "format": {
+          "type": "json",
+          "property": "[1]"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.country.id === 'GB'"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          4,
+          4
+        ],
+        "clip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "value",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "size": 60,
+        "opacity": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "stability",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -2.5,
+              2.5
+            ]
+          },
+          "title": "Political stability estimate",
+          "axis": {
+            "grid": false
+          }
+        },
+        "y": {
+          "field": "mineral_name",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "stability",
+            "op": "max",
+            "order": "descending"
+          }
+        },
+        "color": {
+          "condition": {
+            "test": "datum.cap_test === 'Above 60%'",
+            "value": "#cb181d"
+          },
+          "value": "#4c78a8"
+        },
+        "tooltip": [
+          {
+            "field": "mineral_name",
+            "title": "Mineral"
+          },
+          {
+            "field": "top_supplier",
+            "title": "Largest UK supplier"
+          },
+          {
+            "field": "top_supplier_share",
+            "type": "quantitative",
+            "title": "Its share of UK imports (%)"
+          },
+          {
+            "field": "stability",
+            "type": "quantitative",
+            "format": ".2f",
+            "title": "Political stability (Global average 0)"
+          },
+          {
+            "field": "stability_year",
+            "title": "Year of score"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "fontSize": 10,
+        "color": "#ffffff",
+        "stroke": "#ffffff",
+        "strokeWidth": 3,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "x": {
+          "field": "stability",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "mineral_name",
+          "type": "nominal",
+          "sort": {
+            "field": "stability",
+            "op": "max",
+            "order": "descending"
+          }
+        },
+        "text": {
+          "field": "top_supplier"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "fontSize": 10
+      },
+      "encoding": {
+        "x": {
+          "field": "stability",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "mineral_name",
+          "type": "nominal",
+          "sort": {
+            "field": "stability",
+            "op": "max",
+            "order": "descending"
+          }
+        },
+        "text": {
+          "field": "top_supplier"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          2,
+          2
+        ]
+      },
+      "encoding": {
+        "x": {
+          "datum": 0
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "text": "Global average",
+        "align": "right",
+        "baseline": "bottom",
+        "dx": -3,
+        "dy": -4,
+        "fontSize": 10
+      },
+      "encoding": {
+        "x": {
+          "datum": 0
+        },
+        "y": {
+          "value": 0
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_PV_EST?format=json&mrnev=1&per_page=300",
+        "format": {
+          "type": "json",
+          "property": "[1]"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.country.id === 'GB'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "text": "UK",
+        "align": "left",
+        "baseline": "bottom",
+        "dx": 3,
+        "dy": -4,
+        "fontSize": 10
+      },
+      "encoding": {
+        "x": {
+          "field": "value",
+          "type": "quantitative"
+        },
+        "y": {
+          "value": 0
+        }
+      }
+    }
+  ]
 }
