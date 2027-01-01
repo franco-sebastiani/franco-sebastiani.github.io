@@ -193,13 +193,19 @@ const theme = fetch(THEME)
   .then(response => (response.ok ? response.json() : {}))
   .catch(error => { console.error(error); return {}; });
 
+// Vega-Embed reserves this much on the right of the chart for its menu button, once the chart has been drawn,
+// and Vega pads every chart by 5 pixels on each side, so titles are wrapped to the width left inside both
+const MENU_SPACE = 38;
+const VEGA_PADDING = 10;
+
 async function draw(figure) {
   const chart = charts.get(figure);
   const box = figure.querySelector("div");
-  const width = Math.floor(innerWidth(box));
+  // Before the first drawing the box has no room reserved for the menu yet, so it is taken off here
+  const width = Math.floor(innerWidth(box) - (box.classList.contains("has-actions") ? 0 : MENU_SPACE));
   const config = await theme;
   const spec = JSON.parse(JSON.stringify(chart.spec));   // a fresh copy: each drawing starts from the original
-  wrapTitle(spec, width, config);
+  wrapTitle(spec, width - VEGA_PADDING, config);
   fitViews(spec, width);
   if (chart.result) chart.result.finalize();
   chart.width = width;

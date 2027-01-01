@@ -75,6 +75,15 @@ Blue and red stay distinguishable for the three common types of colour blindness
 (PP434 Lecture 3). The main blue and red have at least 4.5:1 contrast with the white chart background, and every
 text colour at least 6:1.
 
+Interaction follows the argument. The comparison of UK suppliers with world producers shows, at first glance, what
+the 60% target shows: most minerals sit below the UK's 60% line. Hovering over or tapping a mineral reveals its
+largest UK supplier beside its largest world producer: gallium's largest UK supplier is the Netherlands, while China
+produces 99% of it. Like the concentration the target does not measure, the detail takes a deliberate look to find.
+The chart still works without interaction, since the minerals above the world's 60% line are visible to every reader
+and the page text states the finding. It shows a gap between two measures, not a traced supply chain. The industry
+chart's control works the same way, highlighting the minerals with each risk in turn rather than layering all of
+them at once.
+
 ## Reproducing the data
 
 Raw data is not committed to the repository. The pipeline rebuilds it, one `make` command per stage, run from this

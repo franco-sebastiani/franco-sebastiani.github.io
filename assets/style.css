@@ -251,6 +251,11 @@ footer p {
     accent-color: #4c78a8;     /* the charts' main blue */
 }
 
+/* A chart with a hover selection but no controls still gets an empty container from Vega: hide it */
+.project_chart .vega-bindings:empty {
+    display: none;
+}
+
 /* Sources, period and retrieval date, written by charts.js from the manifest */
 .project_caption {
     max-width: var(--text-width);

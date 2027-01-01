@@ -1,44 +1,369 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "anchor": "start",
-    "text": "Trade of potential critical mineral scrap sources in the UK",
-    "color": "#000000",
-    "fontSize": 14,
-    "subtitle": ["Metal scrap amd product waste", "Source: HMRC Overseas Trade Statistics; Eurostat"],
-    "subtitleFontSize": 12,
-    "subtitleColor": "#00000099"
+    "text": "Concentration of UK critical mineral imports and global production",
+    "subtitle": [
+      "Shares by weight, 2023 to 2025",
+      "Minerals above the dashed line have more concentrated global production than UK imports",
+      "Hover over or tap a mineral to compare its largest UK supplier with its largest global producer"
+    ]
   },
-  "height": {"step": 32},
+  "height": 450,
   "width": "container",
-  "autosize": {"type": "fit-x", "contains": "padding"},
-  "background": "#ffffff",
-  "view": {"fill": "#ffffff", "strokeOpacity": 0},
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
   "data": {
     "url": "https://raw.githubusercontent.com/franco-sebastiani/franco-sebastiani.github.io/main/uk-critical-minerals/data/processed/world_vs_uk_concentration.csv",
-    "format": {"type": "csv", "parse": {"uk_top_supplier_share": "number", "world_top_producer_share": "number"}}
+    "format": {
+      "type": "csv",
+      "parse": {
+        "uk_top_supplier_share": "number",
+        "world_top_producer_share": "number"
+      }
+    }
   },
+  "transform": [
+    {
+      "calculate": "datum.uk_top_supplier + ' (' + format(datum.uk_top_supplier_share, '.1f') + '%)'",
+      "as": "uk_supplier_label"
+    },
+    {
+      "calculate": "datum.world_top_producer + ' (' + format(datum.world_top_producer_share, '.1f') + '%)'",
+      "as": "world_producer_label"
+    }
+  ],
   "layer": [
-  {"mark": {"type": "rule", "color": "#888888"}, "encoding": {"x": {"datum": 60}}},
-  {"mark": {"type": "rule", "color": "#888888"}, "encoding": {"y": {"datum": 60}}},
-  {"mark": {"type": "circle", "size": 70, "opacity": 1},
-   "encoding": {
-     "x": {"field": "uk_top_supplier_share", "type": "quantitative", "scale": {"domain": [0, 100]},
-           "title": "Largest supplier's share of UK imports (%)"},
-     "y": {"field": "world_top_producer_share", "type": "quantitative", "scale": {"domain": [0, 100]},
-           "title": "Largest producer's share of world production (%)"},
-     "tooltip": [{"field": "mineral_name", "title": "Mineral"},
-                 {"field": "uk_top_supplier", "title": "Largest UK supplier"},
-                 {"field": "world_top_producer", "title": "Largest world producer"}]
-   }},
-   {"data": {"values": [{"x": 0, "y": 0}, {"x": 100, "y": 100}]},
- "mark": {"type": "line", "color": "#bbbbbb", "strokeDash": [4, 4]},
- "encoding": {"x": {"field": "x", "type": "quantitative"}, "y": {"field": "y", "type": "quantitative"}}},
- {"mark": {"type": "text", "align": "left", "dx": 6, "fontSize": 10},
- "encoding": {
-   "x": {"field": "uk_top_supplier_share", "type": "quantitative"},
-   "y": {"field": "world_top_producer_share", "type": "quantitative"},
-   "text": {"field": "mineral_name"}}}
-],
-  "config": {}
+    {
+      "mark": {
+        "type": "rule"
+      },
+      "encoding": {
+        "x": {
+          "datum": 60
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule"
+      },
+      "encoding": {
+        "y": {
+          "datum": 60
+        }
+      }
+    },
+    {
+      "params": [
+        {
+          "name": "hover",
+          "select": {
+            "type": "point",
+            "fields": [
+              "mineral_name"
+            ],
+            "on": "pointerover",
+            "clear": "pointerout"
+          }
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 80,
+        "strokeWidth": 1.5,
+        "opacity": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "uk_top_supplier_share",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              100
+            ]
+          },
+          "title": "Largest UK supplier's share (%)",
+          "axis": {
+            "tickCount": {
+              "expr": "width < 400 ? 5 : 10"
+            }
+          }
+        },
+        "y": {
+          "field": "world_top_producer_share",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              100
+            ]
+          },
+          "title": "Largest global producer's share (%)"
+        },
+        "fill": {
+          "condition": {
+            "test": "datum.same_country === 'No' && datum.uk_top_supplier_share > 60",
+            "value": "#cb181d"
+          },
+          "field": "same_country",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Yes",
+              "No"
+            ],
+            "range": [
+              "#ffffff",
+              "#4c78a8"
+            ]
+          },
+          "legend": {
+            "title": "Largest UK supplier and global producer",
+            "titleLimit": 400,
+            "orient": "top",
+            "direction": "horizontal",
+            "titleOrient": "top",
+            "symbolStrokeColor": "#4c78a8",
+            "symbolStrokeWidth": 1.5,
+            "symbolOpacity": 1,
+            "labelExpr": "datum.label == 'Yes' ? 'Same country' : 'Different countries'"
+          }
+        },
+        "stroke": {
+          "condition": {
+            "test": "datum.uk_top_supplier_share > 60",
+            "value": "#cb181d"
+          },
+          "value": "#4c78a8"
+        },
+        "tooltip": [
+          {
+            "field": "mineral_name",
+            "title": "Mineral"
+          },
+          {
+            "field": "uk_supplier_label",
+            "title": "Largest UK supplier"
+          },
+          {
+            "field": "world_producer_label",
+            "title": "Largest global producer"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 100,
+            "y": 100
+          }
+        ]
+      },
+      "mark": {
+        "type": "line",
+        "color": "#bbbbbb",
+        "strokeDash": [
+          4,
+          4
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "field": "mineral_name",
+            "oneOf": [
+              "Niobium",
+              "Bismuth",
+              "Aluminium",
+              "Magnesite",
+              "Nickel",
+              "Lithium"
+            ]
+          }
+        },
+        {
+          "filter": "width >= 450 || datum.uk_top_supplier_share > 60"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "fontSize": 10,
+        "color": "#ffffff",
+        "stroke": "#ffffff",
+        "strokeWidth": 3,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "x": {
+          "field": "uk_top_supplier_share",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "world_top_producer_share",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "mineral_name"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "field": "mineral_name",
+            "oneOf": [
+              "Niobium",
+              "Bismuth",
+              "Aluminium",
+              "Magnesite",
+              "Nickel",
+              "Lithium"
+            ]
+          }
+        },
+        {
+          "filter": "width >= 450 || datum.uk_top_supplier_share > 60"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "fontSize": 10
+      },
+      "encoding": {
+        "x": {
+          "field": "uk_top_supplier_share",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "world_top_producer_share",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "mineral_name"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "hover",
+            "empty": false
+          }
+        },
+        {
+          "filter": {
+            "not": {
+              "field": "mineral_name",
+              "oneOf": [
+                "Niobium",
+                "Bismuth",
+                "Aluminium",
+                "Magnesite",
+                "Nickel",
+                "Lithium"
+              ]
+            }
+          }
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "fontSize": 11,
+        "fontWeight": 600,
+        "color": "#ffffff",
+        "stroke": "#ffffff",
+        "strokeWidth": 3,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "x": {
+          "field": "uk_top_supplier_share",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "world_top_producer_share",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "mineral_name"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "hover",
+            "empty": false
+          }
+        },
+        {
+          "filter": {
+            "not": {
+              "field": "mineral_name",
+              "oneOf": [
+                "Niobium",
+                "Bismuth",
+                "Aluminium",
+                "Magnesite",
+                "Nickel",
+                "Lithium"
+              ]
+            }
+          }
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "fontSize": 11,
+        "fontWeight": 600,
+        "color": "#1f2328"
+      },
+      "encoding": {
+        "x": {
+          "field": "uk_top_supplier_share",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "world_top_producer_share",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "mineral_name"
+        }
+      }
+    }
+  ]
 }
