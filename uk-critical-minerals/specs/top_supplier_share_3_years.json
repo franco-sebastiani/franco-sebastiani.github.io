@@ -24,6 +24,16 @@
       }
     }
   },
+  "transform": [
+    {
+      "calculate": "datum.top_supplier + ' (' + format(datum.top_supplier_share, '.1f') + '%)'",
+      "as": "supplier_label"
+    },
+    {
+      "calculate": "format(datum.imports_tonnes, ',.0f') + ' tonnes'",
+      "as": "imports_label"
+    }
+  ],
   "mark": "bar",
   "encoding": {
     "x": {
@@ -69,17 +79,16 @@
     },
     "tooltip": [
       {
-        "field": "top_supplier",
-        "title": "Largest supplier"
+        "field": "mineral_name",
+        "title": "Mineral"
       },
       {
-        "field": "top_supplier_share",
-        "title": "Share (%)"
+        "field": "supplier_label",
+        "title": "Largest UK supplier"
       },
       {
-        "field": "imports_tonnes",
-        "title": "UK imports, 2023 to 2025 (tonnes)",
-        "format": ",.0f"
+        "field": "imports_label",
+        "title": "UK imports"
       }
     ]
   }

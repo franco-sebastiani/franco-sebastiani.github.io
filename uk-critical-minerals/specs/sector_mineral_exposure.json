@@ -8,20 +8,24 @@
         "name": "Highlight minerals where ",
         "options": [
           "all",
+          "stability_below_average",
           "world_above_60",
-          "china_export_controls",
-          "stability_below_average"
+          "china_export_controls"
         ],
         "labels": [
           "All minerals",
-          "One country produces over 60% of world supply",
-          "China restricts exports",
-          "UK supplier below world stability"
+          "Largest UK supplier below global stability",
+          "Largest global producer above 60%",
+          "China restricts exports"
         ]
       }
     }
   ],
   "transform": [
+    {
+      "calculate": "datum.top_supplier + ' (' + format(datum.top_supplier_share, '.1f') + '%)'",
+      "as": "supplier_label"
+    },
     {
       "lookup": "top_supplier_iso2",
       "from": {
@@ -138,32 +142,28 @@
     },
     "tooltip": [
       {
-        "field": "sector",
-        "title": "Industry"
-      },
-      {
         "field": "mineral_name",
         "title": "Mineral"
       },
       {
-        "field": "top_supplier",
+        "field": "sector",
+        "title": "Industry"
+      },
+      {
+        "field": "supplier_label",
         "title": "Largest UK supplier"
       },
       {
-        "field": "top_supplier_share",
-        "title": "Its share of UK imports (%)"
+        "field": "stability_below_average",
+        "title": "Largest UK supplier below global stability"
       },
       {
         "field": "world_above_60",
-        "title": "One country over 60% of world supply"
+        "title": "Largest global producer above 60%"
       },
       {
         "field": "china_export_controls",
         "title": "China restricts exports"
-      },
-      {
-        "field": "stability_below_average",
-        "title": "UK supplier below world stability"
       }
     ],
     "opacity": {

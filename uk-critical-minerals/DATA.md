@@ -119,10 +119,11 @@ change after a new download.
   three complete years, as in the 60% chart, with the industry's 2024 aGVA for the stakes. Its `sector_label` column
   is the row label, built from the data: the industry's name and aGVA, with an asterisk after the name when the value
   is a minimum (for example "Energy* (£33.2bn)"), so the labels stay right whenever the table is rebuilt. For the
-  chart's highlight control, the table also flags each mineral's other risks: `world_above_60` (one country produces
-  over 60% of world supply, from `pipeline/world_production.py`, the calculation behind the world comparison; "No
-  data" for borates and germanium) and `china_export_controls`. The third risk, a largest supplier below the world
-  average for political stability, is looked up live from the World Bank in the browser, with `top_supplier_iso2`.
+  chart's highlight control, the table also flags each mineral's other risks: `world_above_60` (the largest global
+  producer has over 60% of global production, from `pipeline/world_production.py`, the calculation behind the world
+  comparison; "No data" for borates and germanium) and `china_export_controls`. The third risk, a largest UK supplier
+  below the global average for political stability, is looked up live from the World Bank in the browser, with
+  `top_supplier_iso2`.
 - **The leverage comparison (draft).** `sector_value_and_mineral_imports` adds one row to the six industries: UK
   imports of all 34 critical minerals in 2024, by value (£10.7bn). Value added and the value of goods are
   different measures, and the imports also serve other users, such as steelmaking, so the comparison shows scale,

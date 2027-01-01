@@ -25,6 +25,37 @@
       }
     }
   },
+  "transform": [
+    {
+      "calculate": "datum.china_controls_period === 'Before controls' ? datum.median_price_change : null",
+      "as": "before_value"
+    },
+    {
+      "calculate": "datum.china_controls_period === 'After controls' ? datum.median_price_change : null",
+      "as": "after_value"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "max",
+          "field": "before_value",
+          "as": "before"
+        },
+        {
+          "op": "max",
+          "field": "after_value",
+          "as": "after"
+        }
+      ],
+      "groupby": [
+        "mineral_name"
+      ]
+    },
+    {
+      "calculate": "datum.china_export_controls === 'Yes' ? {'Mineral': datum.mineral_name, \"Before China's controls\": format(datum.before, '+.1f') + '%', \"After China's controls\": format(datum.after, '+.1f') + '%'} : {'Mineral': datum.mineral_name, 'Change since 2022': format(datum.median_price_change, '+.1f') + '%'}",
+      "as": "tip"
+    }
+  ],
   "encoding": {
     "x": {
       "field": "median_price_change",
@@ -97,21 +128,9 @@
             ]
           }
         },
-        "tooltip": [
-          {
-            "field": "mineral_name",
-            "title": "Mineral"
-          },
-          {
-            "field": "china_controls_period",
-            "title": "Period"
-          },
-          {
-            "field": "median_price_change",
-            "type": "quantitative",
-            "title": "Median change since 2022 (%)"
-          }
-        ]
+        "tooltip": {
+          "field": "tip"
+        }
       }
     }
   ]

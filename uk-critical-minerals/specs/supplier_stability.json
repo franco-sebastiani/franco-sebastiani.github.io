@@ -84,10 +84,6 @@
       "as": "country_iso2"
     },
     {
-      "calculate": "show_producers ? datum.country + ' (' + format(datum.world_top_producer_share, '.1f') + '% of global production)' : datum.country + ' (' + format(datum.top_supplier_share, '.1f') + '% of UK imports)'",
-      "as": "country_label"
-    },
-    {
       "lookup": "country_iso2",
       "from": {
         "data": {
@@ -107,6 +103,10 @@
         "stability",
         "stability_year"
       ]
+    },
+    {
+      "calculate": "show_producers ? {'Mineral': datum.mineral_name, 'Largest global producer': datum.country + ' (' + format(datum.world_top_producer_share, '.1f') + '%)', 'Political stability': format(datum.stability, '.2f') + ' in ' + datum.stability_year} : {'Mineral': datum.mineral_name, 'Largest UK supplier': datum.country + ' (' + format(datum.top_supplier_share, '.1f') + '%)', 'Political stability': format(datum.stability, '.2f') + ' in ' + datum.stability_year}",
+      "as": "tip"
     }
   ],
   "layer": [
@@ -176,26 +176,9 @@
           },
           "value": "#2171b5"
         },
-        "tooltip": [
-          {
-            "field": "mineral_name",
-            "title": "Mineral"
-          },
-          {
-            "field": "country_label",
-            "title": "Country"
-          },
-          {
-            "field": "stability",
-            "type": "quantitative",
-            "format": ".2f",
-            "title": "Political stability (global average 0)"
-          },
-          {
-            "field": "stability_year",
-            "title": "Year of score"
-          }
-        ]
+        "tooltip": {
+          "field": "tip"
+        }
       }
     },
     {
@@ -260,7 +243,7 @@
           "filter": "!isValid(datum.stability)"
         },
         {
-          "calculate": "show_producers && !isValid(datum.world_top_producer) ? 'no comparable data' : 'no World Bank score'",
+          "calculate": "show_producers && !isValid(datum.world_top_producer) ? 'no comparable data' : datum.country + ' (no World Bank score)'",
           "as": "missing_note"
         }
       ],

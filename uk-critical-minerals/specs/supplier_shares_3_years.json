@@ -81,7 +81,7 @@
       "as": "share"
     },
     {
-      "calculate": "datum.id === '826' ? {'Country': 'United Kingdom', 'Note': 'The importing country'} : datum.share > 0 ? {'Country': datum.shares.country_name, 'Share of UK imports (%)': format(datum.share, '.1f')} : ''",
+      "calculate": "datum.id === '826' ? {'Country': 'United Kingdom'} : datum.share > 0 ? {'Country': datum.shares.country_name, 'Share of UK imports': format(datum.share, '.1f') + '%'} : ''",
       "as": "tip"
     }
   ],
