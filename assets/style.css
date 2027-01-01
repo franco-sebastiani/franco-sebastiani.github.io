@@ -208,6 +208,40 @@ footer p {
     box-sizing: border-box;
 }
 
+/* Controls under a chart (Vega-Lite's bindings, such as the industry chart's risk buttons): a heading, then one
+ * option per line, in a light box centred under the chart. The text stays dark, since in night mode the control
+ * sits on the chart's light card. */
+.project_chart .vega-bindings {
+    display: table;            /* as wide as its content, so the box can be centred */
+    margin: 1rem auto 0;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    color: #1f2328;
+    border: 1px solid #d8dee4;
+    border-radius: 8px;
+}
+
+.project_chart .vega-bind-name {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.project_chart .vega-bind-radio label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.2rem 0;
+    cursor: pointer;
+}
+
+.project_chart .vega-bind-radio input {
+    margin: 0;
+    accent-color: #4c78a8;     /* the charts' main blue */
+}
+
 /* Sources, period and retrieval date, written by charts.js from the manifest */
 .project_caption {
     max-width: var(--text-width);
