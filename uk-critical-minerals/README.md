@@ -69,6 +69,7 @@ Editor with the site's look, paste the theme into the editor's Config tab.
 | Structure | Axes, ticks, labels, axis titles, legends and annotations in grey `#57606a` |
 | Reference lines | The 60% target solid; comparisons dashed (the UK) or dotted (the world average); neutral guides light grey |
 | Text | The page's system font; titles describe what the chart shows, subtitles name the measure, unit and period; sources go in the caption under each chart |
+| Numbers in tooltips | One decimal, set once in the theme; a spec sets its own format only where another precision means something (tonnes as whole numbers) |
 
 Blue and red stay distinguishable for the three common types of colour blindness, while red and green do not
 (PP434 Lecture 3). The main blue and red have at least 4.5:1 contrast with the white chart background, and every
