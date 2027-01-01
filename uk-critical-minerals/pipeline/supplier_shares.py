@@ -19,7 +19,7 @@ Method:    demand is UK imports of all of a mineral's Annex 5 codes, by weight, 
 import numpy as np
 import pandas as pd
 
-from processing import quantity_kg
+from processing import COUNTRY_NAMES, quantity_kg
 
 CAP = 60   # percent
 ABOVE, UNCERTAIN, BELOW = "Above 60%", "Uncertain", "Below 60%"
@@ -31,11 +31,11 @@ def supplier_shares(records, period, measure="weight"):
     """Every named supplier country's share of each mineral's imports, per value of the `period` column.
 
     measure is "weight" (kg) or "value" (GBP). Returns one row per mineral, period and country: mineral, the
-    period, country_name, country_iso2, country_amount (the country's imports), total (all the mineral's imports,
-    confidential ones included) and share (percent, unrounded).
+    period, country_name (as the charts show it, from COUNTRY_NAMES), country_iso2, country_amount (the country's
+    imports), total (all the mineral's imports, confidential ones included) and share (percent, unrounded).
     """
     column = MEASURES[measure]
-    records = records.assign(kg=quantity_kg(records))
+    records = records.assign(kg=quantity_kg(records), country_name=records["country_name"].replace(COUNTRY_NAMES))
     keys = ["mineral", period]
     total = records.groupby(keys)[column].sum().rename("total")
     countries = (records[records["partner_type"] == "country"]

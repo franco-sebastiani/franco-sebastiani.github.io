@@ -2,7 +2,7 @@ date,mineral,mineral_name,uk_top_supplier,uk_top_supplier_share,world_top_produc
 2023-01-01,aluminium,Aluminium,Germany,17.1,China,60.2,CN,No,Smelter production,2025 figures are USGS estimates
 2023-01-01,antimony,Antimony,France,43.0,China,42.5,CN,No,Mine production,2025 figures are USGS estimates
 2023-01-01,bismuth,Bismuth,Netherlands,63.5,China,85.2,CN,No,Refinery production,2025 figures are USGS estimates
-2023-01-01,cobalt,Cobalt,China,30.5,Congo (Kinshasa),74.2,CD,No,Mine production,2025 figures are USGS estimates
+2023-01-01,cobalt,Cobalt,China,30.5,DR Congo,74.2,CD,No,Mine production,2025 figures are USGS estimates
 2023-01-01,gallium,Gallium,Netherlands,43.1,China,99.1,CN,No,Primary production,2025 figures are USGS estimates
 2023-01-01,graphite,Graphite,China,24.1,China,79.5,CN,Yes,Mine production,2025 figures are USGS estimates
 2023-01-01,helium,Helium,China,23.7,United States,44.3,US,No,Helium production,2025 figures are USGS estimates
@@ -19,7 +19,7 @@ date,mineral,mineral_name,uk_top_supplier,uk_top_supplier_share,world_top_produc
 2023-01-01,rare_earth_elements,Rare earth elements,China,50.0,China,69.4,CN,Yes,Mine production,2025 figures are USGS estimates
 2023-01-01,rhenium,Rhenium,France,49.6,Chile,39.8,CL,No,Mine production,2025 figures are USGS estimates
 2023-01-01,silicon,Silicon,China,15.2,China,86.4,CN,Yes,Silicon metal production,2025 figures are USGS estimates
-2023-01-01,tantalum,Tantalum,China,32.8,Congo (Kinshasa),49.6,CD,No,Mine production,2025 figures are USGS estimates
+2023-01-01,tantalum,Tantalum,China,32.8,DR Congo,49.6,CD,No,Mine production,2025 figures are USGS estimates
 2023-01-01,tellurium,Tellurium,Italy,24.7,China,77.8,CN,No,Refinery production,2025 figures are USGS estimates
 2023-01-01,tin,Tin,China,24.2,China,23.8,CN,Yes,Mine production,2025 figures are USGS estimates
 2023-01-01,titanium,Titanium,Netherlands,44.8,China,32.8,CN,No,Mine production,2025 figures are USGS estimates

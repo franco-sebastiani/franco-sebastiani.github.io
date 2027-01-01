@@ -6,8 +6,8 @@ Decisions: both over 2023 to 2025, by weight. The UK side is the 60% test of pip
            the 60% chart. The world side is the largest producer's share of world output from
            pipeline/world_production.py, whose 2025 figures are USGS estimates; seven critical minerals have no
            comparable USGS figures and are left out. same_country marks the minerals whose largest UK supplier is
-           also the largest world producer, comparing the two sources' country names with USGS_TO_HMRC, where they
-           write a country differently. world_top_producer_iso2 is the producer's two-letter code, from
+           also the largest world producer; both sources' country names pass through COUNTRY_NAMES in
+           processing.py, so they compare directly. world_top_producer_iso2 is the producer's two-letter code, from
            USGS_ISO2, for the stability chart's World Bank lookup; the build stops if a largest producer has none,
            or if the UK years are not 2023 to 2025.
 Output:    data/processed/world_vs_uk_concentration.csv
@@ -23,7 +23,7 @@ Build it on its own from the project folder: python pipeline/build_charts.py wor
 
 from processing import complete_years, critical_imports, load_minerals, period_start
 from supplier_shares import top_supplier_shares
-from world_production import USGS_ISO2, USGS_SERIES, USGS_TO_HMRC, WORLD_YEARS, world_shares
+from world_production import USGS_ISO2, USGS_SERIES, WORLD_YEARS, world_shares
 
 CHART_ID = "world_vs_uk_concentration"
 SOURCE = "hmrc_ots"            # key in config/sources.toml, and the interim table select() receives
@@ -48,7 +48,7 @@ def build(records):
     world = (world_shares()
              .rename(columns={"country": "world_top_producer", "share": "world_top_producer_share"}))
     table = uk.merge(world, on="mineral", how="inner", validate="one_to_one").assign(note=ESTIMATE_NOTE)
-    same = table["world_top_producer"].replace(USGS_TO_HMRC).eq(table["uk_top_supplier"])
+    same = table["world_top_producer"].eq(table["uk_top_supplier"])
     table["same_country"] = same.map({True: "Yes", False: "No"})
     missing = sorted(set(table["world_top_producer"]) - set(USGS_ISO2))
     if missing:

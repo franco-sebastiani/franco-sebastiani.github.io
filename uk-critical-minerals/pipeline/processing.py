@@ -39,6 +39,18 @@ PROVENANCE = {"hmrc_ots": PROVENANCE_FILE, "hmrc_ots_recyclable": RECYCLABLE_PRO
 RECORD_COLUMNS = ["MonthId", "FlowTypeId", "SuppressionIndex", "CommodityId", "CommoditySitcId",
                   "CountryId", "PortId", "Value", "NetMass", "SuppUnit"]
 
+# Country names as the charts show them. HMRC and USGS write some countries differently, and some of their names
+# read awkwardly on a chart; both sources' names pass through this list as the tables are built, so the same
+# country has the same name everywhere, and the two sources can be compared country by country
+COUNTRY_NAMES = {
+    "Congo (Dem. Rep)": "DR Congo",                    # HMRC
+    "Congo (Kinshasa)": "DR Congo",                    # USGS
+    "Congo (Republic)": "Republic of the Congo",       # HMRC
+    "Congo (Brazzaville)": "Republic of the Congo",    # USGS
+    "Burma": "Myanmar",                                # USGS
+    "Korea, Republic of": "South Korea",               # USGS
+}
+
 
 def load_minerals():
     """Load the minerals config: names, list membership and CN8 codes, keyed by mineral."""

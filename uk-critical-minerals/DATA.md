@@ -123,7 +123,9 @@ change after a new download.
   producer has over 60% of global production, from `pipeline/world_production.py`, the calculation behind the world
   comparison; "No data" for borates and germanium) and `china_export_controls`. The third risk, a largest UK supplier
   below the global average for political stability, is looked up live from the World Bank in the browser, with
-  `top_supplier_iso2`.
+  `top_supplier_iso2`. The fourth, a largest global producer below the global average, is looked up the same way,
+  after the browser finds each mineral's producer and its code (`world_top_producer_iso2`) in the world comparison
+  table. The tooltip puts each stability risk on the line of the country it describes.
 - **The leverage comparison (draft).** `sector_value_and_mineral_imports` adds one row to the six industries: UK
   imports of all 34 critical minerals in 2024, by value (£10.7bn). Value added and the value of goods are
   different measures, and the imports also serve other users, such as steelmaking, so the comparison shows scale,
@@ -301,8 +303,11 @@ UK's supply looks more diversified than the world's production behind it.
   tons, so it is a labelling slip, not a different unit.
 - **Same country.** `same_country` marks the minerals whose largest UK supplier is also the largest world producer:
   five, all China (graphite, rare earth elements, silicon, tin and tungsten). The two sources name a few countries
-  differently, so `USGS_TO_HMRC` translates USGS names before they are compared (Congo (Kinshasa) as Congo (Dem.
-  Rep), Burma as Myanmar, Korea, Republic of as South Korea).
+  differently, and some of their names read awkwardly on a chart, so both pass through one list of display names,
+  `COUNTRY_NAMES` in `pipeline/processing.py`, as the tables are built: DR Congo for HMRC's Congo (Dem. Rep) and
+  USGS's Congo (Kinshasa), Republic of the Congo for Congo (Republic) and Congo (Brazzaville), Myanmar for Burma,
+  and South Korea for Korea, Republic of. The same country then has the same name on every chart, and the two
+  sources compare directly.
 - **Caveats.** The two sides measure different things: the UK side is the weight of every product in a mineral's
   Annex 5 codes, by country of origin, and the world side is output at one stage, by producing country. Figures
   USGS withholds (W, for some United States production) are missing from the country sums but can be part of the

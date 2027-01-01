@@ -16,7 +16,7 @@ Method:    USGS Mineral Commodity Summaries world production, summed over 2023 t
 
 import pandas as pd
 
-from processing import load_usgs, load_usgs_world_2025
+from processing import COUNTRY_NAMES, load_usgs, load_usgs_world_2025
 
 WORLD_YEARS = [2023, 2024, 2025]   # the years the two USGS editions cover together
 
@@ -61,15 +61,14 @@ USGS_SERIES = {
     "vanadium": (("Vanadium", ["Mine production, vanadium content"]), ("Vanadium", ["Mine production"])),
     "zinc": (("Zinc", ["Mine production, zinc content"]), ("Zinc", ["Mine production"])),
 }
-# USGS country names that HMRC writes differently, so the two sources can be compared country by country
-USGS_TO_HMRC = {"Congo (Kinshasa)": "Congo (Dem. Rep)", "Burma": "Myanmar", "Korea, Republic of": "South Korea"}
-# Two-letter codes (ISO 3166, as the World Bank uses them) for the countries USGS names as producers, so the
-# stability chart can look up a producer's World Bank score; a largest producer missing here stops the build
+# Two-letter codes (ISO 3166, as the World Bank uses them) for the countries USGS names as producers, keyed by
+# the names the charts show (COUNTRY_NAMES in processing.py), so the stability chart can look up a producer's
+# World Bank score; a largest producer missing here stops the build
 USGS_ISO2 = {
-    "Argentina": "AR", "Australia": "AU", "Belgium": "BE", "Bolivia": "BO", "Brazil": "BR", "Burma": "MM",
-    "Canada": "CA", "Chile": "CL", "China": "CN", "Congo (Kinshasa)": "CD", "Cuba": "CU", "Finland": "FI",
+    "Argentina": "AR", "Australia": "AU", "Belgium": "BE", "Bolivia": "BO", "Brazil": "BR", "Myanmar": "MM",
+    "Canada": "CA", "Chile": "CL", "China": "CN", "DR Congo": "CD", "Cuba": "CU", "Finland": "FI",
     "Gabon": "GA", "Germany": "DE", "Ghana": "GH", "Guinea": "GN", "India": "IN", "Indonesia": "ID", "Iran": "IR",
-    "Israel": "IL", "Japan": "JP", "Jordan": "JO", "Kazakhstan": "KZ", "Korea, Republic of": "KR",
+    "Israel": "IL", "Japan": "JP", "Jordan": "JO", "Kazakhstan": "KZ", "South Korea": "KR",
     "Madagascar": "MG", "Malaysia": "MY", "Mexico": "MX", "Morocco": "MA", "Mozambique": "MZ", "Namibia": "NA",
     "New Caledonia": "NC", "Nigeria": "NG", "Norway": "NO", "Peru": "PE", "Philippines": "PH", "Poland": "PL",
     "Qatar": "QA", "Russia": "RU", "Rwanda": "RW", "Saudi Arabia": "SA", "South Africa": "ZA", "Spain": "ES",
@@ -82,11 +81,12 @@ STAGES = {"Mine": "Mine production", "Refinery": "Refinery production", "Primary
 
 
 def country(name):
-    """A USGS country name made the same in both editions."""
+    """A USGS country name made the same in both editions, as the charts show it (COUNTRY_NAMES)."""
     name = name.strip()
     if name.lower() == "other countries":
         return "Other countries"
-    return "United States" if name.startswith("United States") else name
+    name = "United States" if name.startswith("United States") else name
+    return COUNTRY_NAMES.get(name, name)
 
 
 def pick_world_total(rows, label):
