@@ -16,22 +16,18 @@ from retrieval import PROJECT_ROOT, RAW_DIR
 MINERALS_FILE = PROJECT_ROOT / "config" / "minerals.toml"
 SECTORS_FILE = PROJECT_ROOT / "config" / "sectors.toml"
 SOURCES_FILE = PROJECT_ROOT / "config" / "sources.toml"
-RECYCLABLE_CONFIG = PROJECT_ROOT / "config" / "recyclable.toml"
 INTERIM_DIR = PROJECT_ROOT / "data" / "interim"
 INTERIM_FILE = INTERIM_DIR / "ots_minerals.parquet"
 PROVENANCE_FILE = INTERIM_DIR / "ots_minerals_provenance.json"
 ABS_FILE = INTERIM_DIR / "ons_abs.parquet"
 ABS_PROVENANCE_FILE = INTERIM_DIR / "ons_abs_provenance.json"
-RECYCLABLE_FILE = INTERIM_DIR / "ots_recyclable.parquet"
-RECYCLABLE_PROVENANCE_FILE = INTERIM_DIR / "ots_recyclable_provenance.json"
 USGS_FILE = RAW_DIR / "usgs_mcs2026.csv"   # saved by fetch_usgs_mcs.py
 USGS_2025_WORLD_FILE = RAW_DIR / "usgs_mcs2025_world.zip"   # saved by fetch_usgs_mcs2025_world.py
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 MANIFEST_FILE = PROCESSED_DIR / "manifest.json"
 
 # The provenance file build_interim.py writes beside each source's interim table
-PROVENANCE = {"hmrc_ots": PROVENANCE_FILE, "hmrc_ots_recyclable": RECYCLABLE_PROVENANCE_FILE,
-              "ons_abs": ABS_PROVENANCE_FILE}
+PROVENANCE = {"hmrc_ots": PROVENANCE_FILE, "ons_abs": ABS_PROVENANCE_FILE}
 
 # The original HMRC fields that identify one trade record
 RECORD_COLUMNS = ["MonthId", "FlowTypeId", "SuppressionIndex", "CommodityId", "CommoditySitcId",
@@ -62,12 +58,6 @@ def load_sectors():
         return tomllib.load(f)["sectors"]
 
 
-def load_recyclable():
-    """Load the recyclable streams config: each stream's name, kind, minerals and CN8 codes, keyed by stream."""
-    with open(RECYCLABLE_CONFIG, "rb") as f:
-        return tomllib.load(f)["streams"]
-
-
 def load_sources():
     """Load the sources config: name, access route, link and licence of each data source, keyed by source."""
     with open(SOURCES_FILE, "rb") as f:
@@ -88,11 +78,6 @@ def load_interim(columns=None):
 def load_abs(columns=None):
     """Load the interim industry table (ONS Annual Business Survey) built by build_interim.py, in long form."""
     return pd.read_parquet(ABS_FILE, columns=columns)
-
-
-def load_recyclable_trade(columns=None):
-    """Load the interim table of the recyclable streams' trade records (data/interim/), labelled like OTS."""
-    return pd.read_parquet(RECYCLABLE_FILE, columns=columns)
 
 
 def load_usgs():
@@ -126,7 +111,7 @@ def load_usgs_world_2025():
 
 def load_dataset(source):
     """The interim table for a data source, as chart scripts receive it in select()."""
-    loaders = {"hmrc_ots": load_interim, "hmrc_ots_recyclable": load_recyclable_trade, "ons_abs": load_abs}
+    loaders = {"hmrc_ots": load_interim, "ons_abs": load_abs}
     if source not in loaders:
         raise ValueError(f"no interim table for source {source!r}")
     return loaders[source]()

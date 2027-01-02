@@ -4,7 +4,6 @@ Run from the project folder:  python pipeline/build_interim.py
 Output (local, not committed; overwritten on each run), each beside a provenance file naming the logged
 retrieval behind every raw file it uses:
   data/interim/ots_minerals.parquet  every mineral's HMRC OTS trade records, labelled
-  data/interim/ots_recyclable.parquet  the HMRC trade records of the recyclable waste streams, labelled alike
   data/interim/ons_abs.parquet       the ONS Annual Business Survey industry table, in long form
 
 OTS. Every raw record is kept with its original fields unchanged, and nothing is aggregated or filtered.
@@ -20,15 +19,14 @@ import json
 
 import pandas as pd
 
-from processing import (ABS_FILE, ABS_PROVENANCE_FILE, INTERIM_FILE, PROVENANCE_FILE, RECYCLABLE_FILE,
-                        RECYCLABLE_PROVENANCE_FILE, interim_retrieved, load_minerals, load_raw, load_recyclable)
+from processing import (ABS_FILE, ABS_PROVENANCE_FILE, INTERIM_FILE, PROVENANCE_FILE, interim_retrieved,
+                        load_minerals, load_raw)
 from retrieval import PROJECT_ROOT, RAW_DIR, logged_retrieval, read_log
 
 # Partners that are not foreign countries, by CountryId in the HMRC Country lookup (see DATA.md)
 SPECIAL_PARTNERS = {977: "confidential", 951: "stores_provisions", 952: "stores_provisions", 6: "uk"}
 
 ABS_RAW = "ons_abs_sections_a_to_s.xlsx"
-RECYCLABLE_RAW = "hmrc_ots_recyclable.json"
 # The ABS tables' column headings, and the short measure names used in the interim table
 ABS_MEASURES = {
     "Number of enterprises": "enterprises",
@@ -115,24 +113,6 @@ def build_ots(log):
     print(ots["partner_type"].value_counts().to_string())
 
 
-def build_recyclable(log):
-    """The trade records of the recyclable waste streams (config/recyclable.toml), labelled like the minerals'."""
-    provenance = provenance_of({RECYCLABLE_RAW: RAW_DIR / RECYCLABLE_RAW}, log)
-    streams = load_recyclable()
-    stream_of = {int(code): key for key, stream in streams.items() for code in stream["cn8"]}
-
-    ots = load_raw(RECYCLABLE_RAW)
-    ots["stream"] = ots["CommodityId"].map(stream_of)
-    unmatched = ots["stream"].isna().sum()
-    assert unmatched == 0, f"{unmatched:,} records with a code that is in no stream"
-    ots = label_ots(ots, len(ots))
-
-    save(ots, RECYCLABLE_FILE, provenance, RECYCLABLE_PROVENANCE_FILE)
-    print(f"Recyclable streams: {len(ots):,} rows, {ots['stream'].nunique()} streams with trade, "
-          f"{ots['MonthId'].min()} to {ots['MonthId'].max()} -> {RECYCLABLE_FILE.relative_to(PROJECT_ROOT)}")
-    print(f"     retrieved {interim_retrieved('hmrc_ots_recyclable')}")
-
-
 def build_abs(log):
     """The ONS Annual Business Survey tables, every sheet, in one long table."""
     raw_file = RAW_DIR / ABS_RAW
@@ -182,7 +162,6 @@ def build_abs(log):
 def main():
     log = read_log()
     build_ots(log)
-    build_recyclable(log)
     build_abs(log)
 
 
