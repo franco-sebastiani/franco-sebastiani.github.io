@@ -45,13 +45,6 @@ url = "https://www.usgs.gov/data/mineral-commodity-summaries-2026-data-release"
 licence = "Public domain, CC0 1.0"
 licence_url = "https://creativecommons.org/publicdomain/zero/1.0/"
 
-[ons_prices]
-name = "ONS price indices"
-access = "monthly series through the JSON version of each series page; the price chart's benchmark is GD74, imported materials and fuels purchased by UK manufacturing"
-url = "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/gd74/ppi"
-licence = "Open Government Licence v3.0"
-licence_url = "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
-
 [world_atlas]
 name = "World Atlas TopoJSON"
 access = "the world map at 110m resolution (countries identified by ISO 3166-1 numeric codes), linked from the PP434 course library"

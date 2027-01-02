@@ -1,7 +1,0 @@
-date,sector,agva_gbp_bn,ons_coverage,industries_missing,minerals
-2024-01-01,Energy,33.2,Part withheld by ONS (minimum),35.14 Trade of electricity,"Zinc, Borates, Rare earth elements"
-2024-01-01,Automotive,13.3,Full value published,,"Lithium, Graphite, Gallium"
-2024-01-01,Chemicals,10.9,Full value published,,"Silicon, Cobalt, Graphite"
-2024-01-01,Aerospace and defence,10.3,Part withheld by ONS (minimum),30.4 Manufacture of military fighting vehicles; 25.4 Manufacture of weapons and ammunition,"Cobalt, Tantalum, Gallium"
-2024-01-01,Electronics,10.3,Full value published,,"Silicon, Germanium, Gallium"
-2024-01-01,Medical technologies,3.7,Full value published,,"Cobalt, Tungsten, Silicon"
