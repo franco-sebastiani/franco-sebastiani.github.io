@@ -2,8 +2,8 @@
 
 The data behind the final project of PP434 Automated Data Visualisation for Policymaking (LSE), which examines UK
 critical minerals supply dependence, measured against the UK's Vision 2035: Critical Minerals Strategy. The project
-page is [`project.html`](../project.html) at the root of the repository, published at
-https://franco-sebastiani.github.io/project.html.
+page is [`project.html`](../project.html) at the root of the repository, published with GitHub Pages at
+[franco-sebastiani.github.io/project.html](https://franco-sebastiani.github.io/project.html).
 
 ## Charts
 
@@ -64,9 +64,7 @@ Methodological choices, such as why trade data starts in January 2022, are docum
 ## Visual language
 
 All charts share one theme, [`assets/vega-theme.json`](../assets/vega-theme.json), which `assets/charts.js` applies
-to every chart, so fonts, colours, axes and legends are set in one place, as the Economics Observatory's
-visualisation guidelines recommend. A spec sets only what is specific to its chart. To preview a spec in the Vega
-Editor with the site's look, paste the theme into the editor's Config tab.
+to every chart, so fonts, colours, axes and legends are set in one place. A spec sets only what is specific to its chart. To preview a spec in the Vega Editor with the site's look, paste the theme into the editor's Config tab.
 
 | Element | Rule |
 | --- | --- |
@@ -83,10 +81,7 @@ Editor with the site's look, paste the theme into the editor's Config tab.
 
 Every blue comes from ColorBrewer's Blues scale and the red from its Reds scale, research-based scales designed for
 ordered data, so the blues read as one family. Blue and red stay distinguishable for the three common types of
-colour blindness, while red and green do not (PP434 Lecture 3). A simulation of those three types (Machado, Oliveira
-and Fernandes, 2009) keeps every pair of colours the charts rely on clearly distinguishable, with a colour
-difference (CIE76 ΔE) of at least 13; the closest pair is the palest blue and the no-data grey on the map. The main
-blue (5.1:1) and the red (5.7:1) contrast with the white chart background, and every text colour at least 6:1.
+colour blindness, while red and green do not.
 
 Interaction follows the argument. The comparison of UK suppliers with global producers shows, at first glance, what
 the 60% target shows: most minerals sit below the UK's 60% line. Hovering over or tapping a mineral reveals its
@@ -103,7 +98,7 @@ highlights the minerals with each risk in turn rather than layering all of them 
 Raw data is not committed to the repository. The pipeline rebuilds it, one `make` command per stage, run from this
 folder (`make` on its own lists them, and the `Makefile` shows which script each one runs).
 
-```
+```bash
 cd uk-critical-minerals
 make setup    # create the virtual environment (.venv) and install the pinned packages
 make data     # fetch everything (HMRC API, ONS and USGS files), then build (a full pull takes a while)
