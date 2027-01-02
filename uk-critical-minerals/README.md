@@ -117,10 +117,6 @@ and adds it to the manifest. It makes no API calls itself, since the charts load
 Every pipeline retrieval appends a line to `data/raw/retrieval_log.jsonl` (committed) with the timestamp, source,
 query URL, row and page counts, and a SHA-256 hash of the saved file. The API returns rows in no guaranteed order, so
 the fetch scripts sort them by every field before saving. The same data then always produces the same file, and
-rerunning a fetch shows through the hashes whether the source data has changed. Each mineral's pull is also checked
-for repeated record keys, which would mean the API's order shifted between pages. Files from the pull of 16 October
-2026 kept the API's order, so the first sorted pull logged new hashes even where the data was unchanged.
-`build_interim.py` matches each raw file to its log line by name and hash, which is where the manifest's retrieval
-dates come from, and stops if a raw file no longer matches. Saving and logging are handled by the shared module
-`pipeline/retrieval.py`, and HMRC API access (pagination, retries, batched code filters, and a pause before each
-request to stay within the API's limit of 60 requests a minute) by `pipeline/hmrc_api.py`.
+rerunning a fetch shows through the hashes whether the source data has changed.
+
+Each mineral's pull is also checked for repeated record keys, which would mean the API's order shifted between pages. Files from the pull of 16 October 2026 kept the API's order, so the first sorted pull logged new hashes even where the data was unchanged. `build_interim.py` matches each raw file to its log line by name and hash, which is where the manifest's retrieval dates come from, and stops if a raw file no longer matches. Saving and logging are handled by the shared module `pipeline/retrieval.py`, and HMRC API access (pagination, retries, batched code filters, and a pause before each request to stay within the API's limit of 60 requests a minute) by `pipeline/hmrc_api.py`.
