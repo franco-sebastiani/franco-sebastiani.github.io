@@ -51,7 +51,7 @@ dependence compares with the strategy's targets.
 Every chart table in `data/processed/` has a `date` column, placed first, as a tidy table places its index. Dates
 follow ISO 8601 (`YYYY-MM-DD`) and mark the first day of the period a row covers: a month is dated by its 1st, a
 quarter or half-year by the 1st of its first month, and a year by 1 January. A table that covers a single period (the
-imports of 2025, the industries in 2024) has the same date on every row, so the file states its own period. The rule
+industries in 2024) has the same date on every row, so the file states its own period. The rule
 lives in `period_start()` and `single_period()` in `pipeline/processing.py`, which every chart script uses for its
 dates. Other date columns hold an exact day in the same form, such as `china_controls_announced`, the day China
 announced export controls on a mineral. The only other ISO form is the manifest's `coverage`, a span written
@@ -71,11 +71,8 @@ Suppressions affecting the codes in `config/minerals.toml` (current list checked
   zinc's import value.
 - **Silicon**: two ferro-silicon codes (72022100, 72022990) were Level 2 until August 2024; partner countries are
   published from September 2024. This is a break in the series.
-- **Chromium**: oxide and hydroxide imports (28191000, 28199010, 28199090) and unwrought chromium exports (81122110,
-  81122190) became Level 1 from February 2025, so they disappear from the data from then on. This is a break in
-  the series, not a fall in trade.
-- **Exports only**: one uranium code is Level 2 throughout (28444310); sodium hydroxide (28151100), one uranium code
-  (28443019) and two copper tube codes (74111010, 74111090) are Level 1 throughout.
+- **Sodium**: sodium hydroxide exports (28151100) are Level 1 throughout. The project measures imports, so this
+  does not affect it.
 
 Sources: HMRC, [Suppressions policy](https://www.uktradeinfo.com/trade-data/suppressions-policy/) and
 [Current suppressions](https://www.uktradeinfo.com/trade-data/current-suppressions/).
@@ -83,8 +80,8 @@ Sources: HMRC, [Suppressions policy](https://www.uktradeinfo.com/trade-data/supp
 ## Other notes on the trade data
 
 - **Missing mass.** Some rows have a value but no net mass. By value this is under 1% for most minerals; the
-  exceptions are uranium (about 32%), helium (5%), rhenium (4%) and beryllium (2%). For platinum group metals,
-  quantities are recorded in supplementary units (`SuppUnit`) instead.
+  exceptions are helium (about 5%), rhenium (3%) and bismuth (2%). For platinum group metals, quantities are
+  recorded in supplementary units (`SuppUnit`) instead.
 - **Shared codes.** Four codes are listed under two minerals each (iron and manganese, cobalt and titanium, iridium
   and ruthenium), so totals across minerals must not count them twice.
 - **EU and non-EU.** The EU split comes from the flow type, not from the Country lookup's area fields, which use
@@ -112,9 +109,8 @@ change after a new download.
 - **aGVA is an approximation.** It comes from a business survey covering the non-financial business economy, so it
   differs from national accounts GVA and from figures published by industry associations, which define their
   sectors differently.
-- **Shared calculation.** The industries' figures come from `pipeline/sectors.py`, which every industry chart
-  script uses, so the three industry tables always agree.
-- **The exposure matrix (draft).** `sector_mineral_exposure` pairs each industry with its three key minerals (18
+- **Shared calculation.** The industries' figures come from `pipeline/sectors.py`.
+- **The exposure matrix.** `sector_mineral_exposure` pairs each industry with its three key minerals (18
   pairs, 11 distinct minerals) and gives each mineral's largest supplier and share of UK imports over the latest
   three complete years, as in the 60% chart, with the industry's 2024 aGVA for the stakes. Its `sector_label` column
   is the row label, built from the data: the industry's name and aGVA, with an asterisk after the name when the value
@@ -126,12 +122,8 @@ change after a new download.
   `top_supplier_iso2`. The fourth, a largest global producer below the global average, is looked up the same way,
   after the browser finds each mineral's producer and its code (`world_top_producer_iso2`) in the world comparison
   table. The tooltip puts each stability risk on the line of the country it describes.
-- **The leverage comparison (draft).** `sector_value_and_mineral_imports` adds one row to the six industries: UK
-  imports of all 34 critical minerals in 2024, by value (£10.7bn). Value added and the value of goods are
-  different measures, and the imports also serve other users, such as steelmaking, so the comparison shows scale,
-  not a link from inputs to outputs.
 
-### Working notes: the six sectors and the Industrial Strategy (to tidy)
+### The six sectors and the Industrial Strategy
 
 - The six sectors and their three key minerals each come from the Critical Minerals Task and Finish Group
   report (December 2023) and the government's response (March 2024), the only published source that pairs
@@ -155,7 +147,7 @@ change after a new download.
 The strategy's diversification target is that no more than 60% of the UK's annual demand for any critical mineral
 is imported from any one country by 2035 (Vision 2035, p. 12), measured with HMRC country of origin import data
 (endnote 5). The method lives in `pipeline/supplier_shares.py`, which the 60% test, supplier map and exposure matrix
-chart scripts use. Notebook 05 first explored the test by value; the charts now measure it by weight.
+chart scripts use.
 
 - **Demand, by weight.** UK imports of all of a mineral's Annex 5 codes together, for the 34 critical minerals
   (graphite with its natural graphite codes only), in tonnes. Weight is the strategy's own unit: the technical
@@ -170,7 +162,7 @@ chart scripts use. Notebook 05 first explored the test by value; the charts now 
   also used by the price index). Like the annex for most minerals, demand counts imports only; for aluminium the
   annex also adds UK production, which would lower its share.
 - **Value as a check.** The 60% tables also give the test by value (`top_supplier_by_value`,
-  `top_supplier_share_by_value`), as notebook 05 did. The two can differ a lot: value weights each shipment by
+  `top_supplier_share_by_value`). The two can differ a lot: value weights each shipment by
   price, so refined products from processing hubs count for more, while weight counts bulky raw forms for more.
   Over 2023 to 2025, three minerals are above 60% by weight (borates, bismuth and niobium) and two by value (lithium
   and vanadium). Lithium sits right at the line by weight (59.4% from Belgium, against 66.4% by value). Notebook 07
@@ -179,10 +171,9 @@ chart scripts use. Notebook 05 first explored the test by value; the charts now 
   is its imports over all the mineral's imports, confidential ones included.
 - **Uncertain.** Confidential imports cannot be credited to any country, so a mineral is marked "Uncertain" when
   its share is within 60% but would exceed it if every confidential import had come from the largest supplier.
-- **Periods.** Each complete calendar year from 2022 (`top_supplier_share_by_year`, kept for the figures in the
-  text, not drawn), since the target is set on annual demand, and the latest three complete calendar years together
-  (`top_supplier_share_3_years`), since the annex estimates current consumption from a 3-year average of UK imports.
-  The three years move forward as each year completes.
+- **Period.** The latest three complete calendar years together (`top_supplier_share_3_years`), since the annex
+  estimates current consumption from a 3-year average of UK imports. The three years move forward as each year
+  completes.
 - **No floor.** The strategy sets no minimum, so minerals imported in small amounts are tested like the rest.
   Their imports are in the tables (`imports_tonnes`, `imports_gbp_m`), since a few shipments can decide their
   largest supplier.
@@ -195,8 +186,8 @@ chart scripts use. Notebook 05 first explored the test by value; the charts now 
   less certain than the verdict. Records with a value but no weight are at most 3.4% of a mineral's import value
   (helium). Platinum's weight is mostly not platinum: its Annex 5 codes include waste and scrap, such as spent
   catalysts, whose weight is mostly carrier material (its imports weigh 8,203 tonnes over 2023 to 2025, against a
-  world mine output of the order of 170 tonnes of platinum a year), so its weight shares mostly reflect those flows;
-  its 2022 result above 60% by weight is likely an artefact of this, and its value shares are the better guide.
+  world mine output of the order of 170 tonnes of platinum a year), so its weight shares mostly reflect those flows,
+  and its value shares are the better guide.
   Notebook 07 (`notebooks/07_data_checks.ipynb`) reruns these checks.
 - **Shared codes.** Iridium and ruthenium share their codes, so their results are identical.
 - **Supplier codes.** The 60% tables also carry the largest supplier's ISO two-letter code (`top_supplier_iso2`;
@@ -209,74 +200,6 @@ chart scripts use. Notebook 05 first explored the test by value; the charts now 
   `pycountry`. HMRC codes Serbia XS, the pre-ISO code, so it is converted to RS; Kosovo (XK) has no ISO code and
   cannot be drawn. Confidential imports count in each share's total but belong to no country, so they never appear
   on the map.
-
-## Recycling
-
-Vision 2035 aims for 20% of total annual UK industrial demand for critical minerals to be met through recycling of
-products by 2035 (p. 12). Unlike the 60% target, the strategy gives no measure for it, and no published statistic
-reports how much UK demand UK recycling meets. The recycling chart therefore uses a proxy, built from recyclable
-waste that carries critical minerals, since material that leaves the UK cannot count towards the target. The
-strategy itself names waste exports as a policy area for the forthcoming Circular Economy Growth Plan for England.
-
-- **What the chart shows.** `scrap_exports_share_of_demand`: for each of seven metals, the scrap the UK exports
-  minus the scrap it imports, as a share of UK demand for the metal, in tonnes, as yearly averages over the latest
-  three complete years. Tonnes are the strategy's unit for demand (technical annex, Annex 2), and demand follows the
-  annex's method (Annex 4) applied to all imports: the average yearly imports of the metal's Annex 5 codes, which
-  matches the target's "total" demand. Annex 2's own 2024 figures cover growth-sector demand only (aluminium
-  578,300 tonnes, against about 912,000 tonnes of imports a year), and have no figure for iron or zinc, which are
-  not growth minerals. The earlier table `scrap_trade_balance` (each stream's export and import balance, by value)
-  is kept but not drawn.
-- **The price check, and the seven metals.** Each stream's records were checked for implausible prices per tonne,
-  over 2023 to 2025, against the typical (median) record of the stream. The seven metals' records cluster: iron and
-  steel exports (£322 a tonne overall, typical record £365), aluminium (£1,482 and £1,456), cobalt, titanium,
-  tungsten, nickel and zinc. Their imports vary more (about a quarter of nickel and zinc import weight is priced far
-  below typical, and iron and steel imports mix stainless and ordinary grades), but exports dominate their net
-  figures. Left out: magnesium (exports at about £300 a tonne, a third of its imports' price, with five bulk
-  shipments to Turkey carrying 72% of the weight, most plausibly steel scrap under the wrong code); tin (93% of export
-  weight at £355 a tonne, against a typical record of £12,304); platinum (its scrap weight is mostly carrier material,
-  such as spent catalysts); tantalum and the six-metal code (prices per tonne vary widely); antimony, rhenium and
-  manganese (under £1m traded in three years, in 12 records or fewer); and batteries and electronic waste (mixed
-  products whose tonnes do not measure their mineral content).
-- **Caveats for the share.** Tonnes of scrap are not tonnes of metal (scrap carries other material), so the share is
-  an upper bound. Records without a net mass are left out (13% of zinc scrap imports by value). The iron and steel
-  stream includes stainless and alloy steel scrap, whose nickel is not counted under nickel. The share describes how
-  much scrap leaves the UK relative to demand; whether that scrap should be recycled in the UK is a policy question
-  the data does not settle (exporting scrap can be efficient, and industry stakeholders have opposed caps on waste
-  exports).
-- **Reference points (Frazer-Nash, for DBT, March 2025).** The UK Critical Minerals Recycling and Midstream
-  Processing Capability Assessment (Frazer-Nash Consultancy with the Critical Minerals Association and the
-  Materials Processing Institute) gives three:
-  - A consistency check. Its scrap exports for 2022, from the British Geological Survey's Minerals Yearbook (iron,
-    steel and ferro-alloy scrap 8.8 million tonnes, nickel scrap 13,782 tonnes, zinc scrap 7,075 tonnes), are of the
-    same order as this table's 2023 to 2025 averages. BGS compiles its trade figures from HMRC data, so this checks
-    the processing, not the data itself.
-  - An independent test, for steel. Existing UK steel plants can process about 3.3 million tonnes of scrap a year
-    (its Table 13, from UK Steel and Make UK), well below the 7.6 to 8.8 million tonnes of iron and steel scrap
-    exported a year, which supports reading exported scrap as scrap the UK does not currently process. There is no
-    such capacity figure for the other metals.
-  - Context for the seven metals. It lists 12 critical minerals not recycled in the UK at all: bismuth, borates,
-    gallium, germanium, helium, hafnium, indium, sodium, rhenium, antimony, tantalum and tellurium.
-- **Which codes.** `config/recyclable.toml` lists the streams and their CN8 codes. The codes come from Eurostat's
-  list for its indicator "Trade in recyclable raw materials" (last updated October 2024). A code on that list is
-  used when it also contains critical minerals (it names one, Eurostat classes it as ferrous metal, or it is spent
-  batteries other than lead-acid or electrical and electronic waste), comes from products rather than production
-  (slag, ash and residues are left out, including steelmaking waste for recovering iron, manganese or vanadium),
-  and covers waste and scrap only (codes that combine scrap with unwrought metal or powders, for bismuth, hafnium
-  and vanadium, are left out).
-- **Beyond Annex 5.** Annex 5 defines each mineral for measuring supply and includes only some scrap codes, so
-  the streams use Eurostat's codes whether or not Annex 5 lists them. They are fetched separately, by
-  `pipeline/fetch_ots_recyclable.py`.
-- **Streams, not minerals.** Some codes cover several metals (one covers niobium, rhenium, gallium, indium, vanadium
-  and germanium), and batteries and electronic waste carry many, so the chart shows streams. In 2023 to 2025 the
-  six-metal code carries the UK's trade in those metals' scrap, while the separate codes for gallium and indium,
-  germanium, and niobium and rhenium have none. Retired codes stay in the list and have no trade after they were
-  retired; streams with no trade in the period are left out of the chart.
-- **The balance table.** `scrap_trade_balance`, for each stream over the latest three complete years, by value, with
-  every partner: (exports − imports) / (exports + imports), in percent, from +100 (the UK only exports it) to −100
-  (it only imports it).
-- **Limits.** Trade is not recycling: exported scrap is likely recycled abroad, and imported scrap may be processed
-  and re-exported. Iron, steel and aluminium dominate the values. Eurostat calls its list an approximation, and its
-  codes mix scrap from production with scrap from products.
 
 ## World production
 
@@ -318,9 +241,9 @@ UK's supply looks more diversified than the world's production behind it.
 
 The supplier stability chart (`specs/supplier_stability.json`) shows, for each critical mineral, the political
 stability of either its largest UK supplier, the one in the 60% test, or its largest global producer, the one in the
-world comparison, chosen with a control under the chart. It is the project's live chart: it reads the 60%
-table (`top_supplier_share_3_years`) and, every time the page loads, fetches each country's latest score from the
-World Bank API in the browser, so new World Bank releases appear without running the pipeline.
+world comparison, chosen with a control under the chart. Like the industry chart's stability risks, it is live:
+it reads the 60% table (`top_supplier_share_3_years`) and, every time the page loads, fetches each country's latest
+score from the World Bank API in the browser, so new World Bank releases appear without running the pipeline.
 
 - **The score.** The Worldwide Governance Indicators' political stability estimate (`GOV_WGI_PV_EST`, in the World
   Development Indicators since the 2025 revision of the WGI methodology), which captures perceptions of how likely
@@ -356,17 +279,12 @@ World Bank API in the browser, so new World Bank releases appear without running
 ## Import prices
 
 The price index follows what UK importers paid for each of the 34 critical minerals, month by month, with 2022 =
-100. Its selection and method live in one place, `pipeline/prices.py`, which the price chart scripts and notebook
+100. Its selection and method live in one place, `pipeline/prices.py`, which the price chart script and notebook
 06 use. The price chart draws `import_prices_before_after_controls` as a dumbbell chart: for each mineral under
 Chinese export controls, the median of its monthly changes from its 2022 average before and after the controls
 (`china_controls_period`), joined by a line; for each mineral without controls, the median of all its months since
 2022. A month counts as after only if it starts on or after the announcement day, so the month of the announcement
-counts as before. Medians show the typical month and leave out volatility, which the monthly table
-(`import_prices_critical_minerals`, every month, kept for now but no longer drawn) still holds. That table's
-`PERIOD` setting can group the months into quarters or half-years, and it carries each mineral's median
-(`median_price_change`) because Vega-Lite drops a median sort for box plots. The latest-month table
-(`import_price_change_critical_minerals`) is also kept but not drawn; there, a mineral with no imports in the latest
-month takes its own latest month with imports, and the table's `date` says which month each row compares.
+counts as before. Medians show the typical month and leave out volatility.
 
 - **Fixed 2022 weights.** Each CN8 code's price per kg (value divided by quantity) is compared with its own 2022
   price, and a mineral's index weights these comparisons by each code's share of the mineral's 2022 import value.
@@ -402,12 +320,3 @@ month takes its own latest month with imports, and the table's `date` says which
   in 2025, they are not what the UK paid, and some are US prices. The notebook lists where the two differ and why.
 - **The USGS file.** It is saved as published, in Windows-1252 encoding. Its figures include codes (W withheld,
   NA not available) and ranges, which `load_usgs()` in `pipeline/processing.py` turns into missing values.
-- **Benchmark.** `import_prices_benchmark` holds the typical change in the prices of all imported materials and
-  fuels bought by UK manufacturers, ONS series GD74, kept for the figures in the text (the chart does not draw it):
-  the median of its monthly
-  changes from its 2022 average, over the same months as the minerals. It is the closest official match to the
-  minerals' import prices (in pounds, at the border), but it includes fuels, whose prices spiked in 2022, the base
-  year, so against 2022 it shows smaller rises than consumer prices do. ONS paused its producer price publications
-  after the January 2025 figures, and since resuming publishes the series in its PPI dataset, with revisions
-  mostly to 2022 and 2023; an older copy in dataset MM22 stops at January 2025. Consumer prices (CPI, D7BT) and all
-  materials and fuels purchased (GHIP) are fetched too but not drawn.

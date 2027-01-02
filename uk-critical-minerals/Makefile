@@ -11,7 +11,7 @@ PYTHON ?= .venv/bin/python
 # goes through a pipe, as it does when run.sh copies it into output.txt.
 export PYTHONUNBUFFERED := 1
 
-.PHONY: help setup data fetch build lookups ots abs usgs interim charts live
+.PHONY: help setup data fetch build lookups ots abs usgs interim charts live notebooks
 .NOTPARALLEL:
 
 help:
@@ -28,6 +28,8 @@ help:
 	@echo "make interim   pipeline/build_interim.py"
 	@echo "make charts    pipeline/build_charts.py (every chart; to build one, run the script with its chart ID)"
 	@echo "make live      pipeline/update_live_specs.py"
+	@echo ""
+	@echo "make notebooks run every notebook and save its outputs (02 and 04 query the HMRC and World Bank APIs)"
 
 setup:
 	python3 -m venv .venv --prompt pp434
@@ -60,3 +62,9 @@ charts:
 
 live:
 	$(PYTHON) pipeline/update_live_specs.py
+
+# Each notebook runs in a fresh kernel and is saved with its outputs; the first that fails stops the rest
+notebooks:
+	for notebook in notebooks/*.ipynb; do \
+		$(PYTHON) -m nbconvert --to notebook --execute --inplace "$$notebook" || exit 1; \
+	done
