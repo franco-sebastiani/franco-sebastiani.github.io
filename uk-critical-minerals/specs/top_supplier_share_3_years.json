@@ -1,5 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Horizontal bar chart of the share of UK imports from each critical mineral's largest UK supplier, by weight, 2023 to 2025. Borates, bismuth and niobium exceed the 60% threshold, shown in red, and lithium sits just below it at 59.4%.",
   "title": {
     "text": "Share of UK imports from each mineral's largest UK supplier",
     "subtitle": [

@@ -1,5 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Scatter plot comparing, for 27 critical minerals, the largest UK supplier's share of imports with the largest global producer's share of world production, 2023 to 2025. For 22 minerals, global production is more concentrated than UK imports, and for 13, one country produces over 60% while the UK passes its 60% test.",
   "title": {
     "text": "Concentration of UK critical mineral imports and global production",
     "subtitle": [

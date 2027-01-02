@@ -104,6 +104,7 @@
     }
   ],
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Matrix of the 11 critical minerals that six key UK industries depend on, coloured by the largest UK supplier's share of imports, with buttons that highlight the minerals facing each of four risks. Every industry relies on minerals facing at least two of the risks.",
   "title": {
     "text": "UK's industries supported by critical minerals",
     "subtitle": [

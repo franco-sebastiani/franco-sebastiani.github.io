@@ -1,5 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "World map, with a zoomed-in view of Europe, shading each country by its share of UK imports of the critical mineral chosen from a menu, by weight, 2023 to 2025. China is the largest UK supplier for 10 of the 34 minerals, and the Netherlands, Germany and Belgium together for nine.",
   "title": {
     "text": "The countries that supply the UK's critical minerals",
     "subtitle": [

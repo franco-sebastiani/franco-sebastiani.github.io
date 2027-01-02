@@ -1,5 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Dot chart of the median change in UK import prices against 2022 for 34 critical minerals, with lines joining each restricted mineral's prices before and after China announced export controls, between July 2023 and April 2025. Prices rose after the controls for eight of the nine restricted minerals, most for germanium and bismuth, while graphite's fell.",
   "title": {
     "text": "UK import prices of critical minerals",
     "subtitle": [

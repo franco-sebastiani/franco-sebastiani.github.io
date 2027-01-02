@@ -1,5 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Dot chart of the World Bank political stability score of each critical mineral's largest UK supplier, with a switch to show its largest global producer instead, and lines marking the UK's score and the global average. The largest suppliers are generally more stable than the largest producers, several of which, such as DR Congo for cobalt and tantalum, score well below the global average.",
   "title": {
     "text": "Political stability of the UK's largest suppliers and global producers",
     "subtitle": [
