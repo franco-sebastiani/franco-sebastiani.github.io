@@ -10,22 +10,20 @@
           "all",
           "stability_below_average",
           "world_above_60",
+          "producer_stability_below_average",
           "china_export_controls"
         ],
         "labels": [
           "All minerals",
           "Largest UK supplier below global stability",
           "Largest global producer above 60%",
+          "Largest global producer below global stability",
           "China restricts exports"
         ]
       }
     }
   ],
   "transform": [
-    {
-      "calculate": "datum.top_supplier + ' (' + format(datum.top_supplier_share, '.1f') + '%)'",
-      "as": "supplier_label"
-    },
     {
       "lookup": "top_supplier_iso2",
       "from": {
@@ -46,8 +44,59 @@
       ]
     },
     {
+      "lookup": "mineral",
+      "from": {
+        "data": {
+          "url": "https://raw.githubusercontent.com/franco-sebastiani/franco-sebastiani.github.io/main/uk-critical-minerals/data/processed/world_vs_uk_concentration.csv",
+          "format": {
+            "type": "csv",
+            "parse": {
+              "world_top_producer_share": "number"
+            }
+          }
+        },
+        "key": "mineral",
+        "fields": [
+          "world_top_producer",
+          "world_top_producer_iso2",
+          "world_top_producer_share"
+        ]
+      }
+    },
+    {
+      "lookup": "world_top_producer_iso2",
+      "from": {
+        "data": {
+          "url": "https://api.worldbank.org/v2/country/all/indicator/GOV_WGI_PV_EST?format=json&mrnev=1&per_page=300",
+          "format": {
+            "type": "json",
+            "property": "[1]"
+          }
+        },
+        "key": "country.id",
+        "fields": [
+          "value"
+        ]
+      },
+      "as": [
+        "producer_stability"
+      ]
+    },
+    {
       "calculate": "isValid(datum.stability) ? (datum.stability < 0 ? 'Yes' : 'No') : 'No data'",
       "as": "stability_below_average"
+    },
+    {
+      "calculate": "isValid(datum.producer_stability) ? (datum.producer_stability < 0 ? 'Yes' : 'No') : 'No data'",
+      "as": "producer_stability_below_average"
+    },
+    {
+      "calculate": "datum.top_supplier + ' (' + format(datum.top_supplier_share, '.1f') + '%), ' + (isValid(datum.stability) ? (datum.stability < 0 ? 'below-average stability' : 'above-average stability') : 'no World Bank score')",
+      "as": "supplier_label"
+    },
+    {
+      "calculate": "isValid(datum.world_top_producer) ? datum.world_top_producer + ' (' + format(datum.world_top_producer_share, '.1f') + '%), ' + (isValid(datum.producer_stability) ? (datum.producer_stability < 0 ? 'below-average stability' : 'above-average stability') : 'no World Bank score') : 'no comparable data'",
+      "as": "producer_label"
     },
     {
       "calculate": "risk == 'all' || datum[risk] == 'Yes'",
@@ -58,8 +107,9 @@
   "title": {
     "text": "UK's industries supported by critical minerals",
     "subtitle": [
-      "Largest supplier's share (%) by weight, 2023 to 2025",
-      "£bn figures show value added by each industry in 2024. For industries marked '*', where ONS withholds figures for some sub-industries, value added is a minimum estimate.",
+      "Colour shows the largest UK supplier's share of imports by weight, 2023 to 2025",
+      "£bn figures show value added by each industry in 2024",
+      "For industries marked '*', value added is a minimum estimate, as ONS withholds figures for some sub-industries",
       "\u200b",
       "Choose a risk below the chart to highlight the minerals it applies to"
     ]
@@ -154,12 +204,8 @@
         "title": "Largest UK supplier"
       },
       {
-        "field": "stability_below_average",
-        "title": "Largest UK supplier below global stability"
-      },
-      {
-        "field": "world_above_60",
-        "title": "Largest global producer above 60%"
+        "field": "producer_label",
+        "title": "Largest global producer"
       },
       {
         "field": "china_export_controls",

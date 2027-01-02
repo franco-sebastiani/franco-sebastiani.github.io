@@ -1,7 +1,7 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "UK critical mineral country suppliers",
+    "text": "The countries that supply the UK's critical minerals",
     "subtitle": [
       "Each country's share of UK imports by weight, 2023 to 2025",
       "Countries in grey supplied none of the selected mineral",

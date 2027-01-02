@@ -1,9 +1,9 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "UK's largest supplier share per critical mineral",
+    "text": "Share of UK imports from each mineral's largest UK supplier",
     "subtitle": [
-      "Largest supplier's share of UK imports by weight, 2023 to 2025"
+      "Shares by weight, 2023 to 2025"
     ]
   },
   "height": {
