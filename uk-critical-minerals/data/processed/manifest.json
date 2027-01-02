@@ -37,26 +37,6 @@
         "hmrc_ots"
       ]
     },
-    "scrap_exports_share_of_demand": {
-      "coverage": "2023-01/2025-12",
-      "data": "uk-critical-minerals/data/processed/scrap_exports_share_of_demand.csv",
-      "live": false,
-      "retrieved": "2026-12-30",
-      "sources": [
-        "hmrc_ots",
-        "eurostat_rrm"
-      ]
-    },
-    "scrap_trade_balance": {
-      "coverage": "2023-01/2025-12",
-      "data": "uk-critical-minerals/data/processed/scrap_trade_balance.csv",
-      "live": false,
-      "retrieved": "2026-12-30",
-      "sources": [
-        "hmrc_ots",
-        "eurostat_rrm"
-      ]
-    },
     "sector_mineral_exposure": {
       "coverage": "2023-01/2025-12",
       "data": "uk-critical-minerals/data/processed/sector_mineral_exposure.csv",
@@ -126,13 +106,6 @@
       "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "name": "Critical Minerals Task and Finish Group",
       "url": "https://www.gov.uk/government/publications/critical-minerals-task-and-finish-group-government-response"
-    },
-    "eurostat_rrm": {
-      "access": "the annex listing the CN codes Eurostat counts as recyclable raw materials, which sets the codes in config/recyclable.toml",
-      "licence": "Eurostat copyright policy: free re-use with acknowledgement of the source",
-      "licence_url": "https://ec.europa.eu/eurostat/about-us/policies/copyright",
-      "name": "Eurostat, Trade in recyclable raw materials (list of CN codes)",
-      "url": "https://ec.europa.eu/eurostat/cache/metadata/Annexes/env_trdrrm_esms_an_1.pdf"
     },
     "hmrc_ots": {
       "access": "uktradeinfo API",
