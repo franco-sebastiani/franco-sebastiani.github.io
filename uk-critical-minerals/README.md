@@ -31,7 +31,7 @@ supplier stability chart has a table in `data/processed/`, built by the script o
 | `data/interim/` | One labelled table per source (HMRC trade records, the ONS industry table), each with the retrievals behind it (kept local, not committed) |
 | `data/processed/` | The chart tables the project page loads, and `manifest.json` with each chart's sources, coverage and retrieval date |
 | `specs/` | Vega-Lite specifications for the project charts, named by chart ID |
-| `notebooks/` | Notebooks, numbered in the order they were written, each opening with the same setup cell and saved with its outputs: 02 the HMRC trade data and the download's completeness, 03 the raw data and the decisions it led to, 04 the World Bank data behind the stability charts, 06 the import price index against USGS market prices, 07 the records behind the 60% test |
+| `notebooks/` | Notebooks, each opening with the same setup cell and saved with its outputs: `hmrc_trade_data` (the HMRC trade data and the download's completeness), `raw_trade_data` (the raw data and the decisions it led to), `world_bank_data` (the World Bank data behind the stability charts), `usgs_price_check` (the import price index against USGS market prices) and `data_checks` (the records behind the 60% test) |
 | `Makefile` | One command per pipeline stage (`make` lists them) |
 | `run.sh`, `tools/` | Run a script, notebook or make command and save its output to `output.txt` |
 | `requirements.txt` | The Python packages, pinned to the versions the project was built with |
@@ -54,8 +54,8 @@ supplier stability chart has a table in `data/processed/`, built by the script o
   Ministry of Commerce and General Administration of Customs as recorded by Global Trade Alert, in
   `config/minerals.toml`.
 - **USGS Mineral Commodity Summaries** (2026 and 2025 data releases), downloaded from ScienceBase, for annual
-  market prices that check the import price index (notebook 06), and world production by country for the world
-  comparison chart. Public domain (CC0 1.0).
+  market prices that check the import price index (`notebooks/usgs_price_check.ipynb`), and world production by
+  country for the world comparison chart. Public domain (CC0 1.0).
 - **World Atlas TopoJSON**, the world map for the supplier map, linked from the PP434 course library. ISC licence,
   with map data from Natural Earth (public domain).
 
@@ -107,7 +107,7 @@ cd uk-critical-minerals
 make setup    # create the virtual environment (.venv) and install the pinned packages
 make data     # fetch everything (HMRC API, ONS and USGS files), then build (a full pull takes a while)
 make build    # rebuild from the raw data already fetched, without calling the API
-make notebooks  # rerun every notebook and save its outputs (02 and 04 query the HMRC and World Bank APIs)
+make notebooks  # rerun every notebook and save its outputs (hmrc_trade_data and world_bank_data query the APIs)
 ```
 
 The project was built with Python 3.13 (check with `python3 --version` before `make setup`). To keep a copy of a

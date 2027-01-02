@@ -165,8 +165,8 @@ chart scripts use.
   `top_supplier_share_by_value`). The two can differ a lot: value weights each shipment by
   price, so refined products from processing hubs count for more, while weight counts bulky raw forms for more.
   Over 2023 to 2025, three minerals are above 60% by weight (borates, bismuth and niobium) and two by value (lithium
-  and vanadium). Lithium sits right at the line by weight (59.4% from Belgium, against 66.4% by value). Notebook 07
-  compares the two, mineral by mineral.
+  and vanadium). Lithium sits right at the line by weight (59.4% from Belgium, against 66.4% by value). The data
+  checks notebook (`notebooks/data_checks.ipynb`) compares the two, mineral by mineral.
 - **Largest supplier.** The named country of origin with the most imports of the mineral in the period. Its share
   is its imports over all the mineral's imports, confidential ones included.
 - **Uncertain.** Confidential imports cannot be credited to any country, so a mineral is marked "Uncertain" when
@@ -188,7 +188,7 @@ chart scripts use.
   catalysts, whose weight is mostly carrier material (its imports weigh 8,203 tonnes over 2023 to 2025, against a
   world mine output of the order of 170 tonnes of platinum a year), so its weight shares mostly reflect those flows,
   and its value shares are the better guide.
-  Notebook 07 (`notebooks/07_data_checks.ipynb`) reruns these checks.
+  The data checks notebook (`notebooks/data_checks.ipynb`) reruns these checks.
 - **Shared codes.** Iridium and ruthenium share their codes, so their results are identical.
 - **Supplier codes.** The 60% tables also carry the largest supplier's ISO two-letter code (`top_supplier_iso2`;
   Serbia's pre-ISO HMRC code XS becomes RS), which the supplier stability chart uses to look up each supplier's
@@ -278,10 +278,10 @@ score from the World Bank API in the browser, so new World Bank releases appear 
 
 ## Import prices
 
-The price index follows what UK importers paid for each of the 34 critical minerals, month by month, with 2022 =
-100. Its selection and method live in one place, `pipeline/prices.py`, which the price chart script and notebook
-06 use. The price chart draws `import_prices_before_after_controls` as a dumbbell chart: for each mineral under
-Chinese export controls, the median of its monthly changes from its 2022 average before and after the controls
+The price index follows what UK importers paid for each of the 34 critical minerals, month by month, with 2022 = 100.
+Its selection and method live in one place, `pipeline/prices.py`, which the price chart script and the USGS price
+check notebook use. The price chart draws `import_prices_before_after_controls` as a dumbbell chart: for each mineral
+under Chinese export controls, the median of its monthly changes from its 2022 average before and after the controls
 (`china_controls_period`), joined by a line; for each mineral without controls, the median of all its months since
 2022. A month counts as after only if it starts on or after the announcement day, so the month of the announcement
 counts as before. Medians show the typical month and leave out volatility.
@@ -312,11 +312,12 @@ counts as before. Medians show the typical month and leave out volatility.
   announced in 2023 and 2024 came into force later (gallium and germanium on 1 August 2023, graphite on 1 December
   2023, antimony on 15 September 2024); those of 2025 took effect on the day. A price rise after a control is
   consistent with its effect but does not prove it, since world prices move for many reasons.
-- **Checked against USGS prices.** Notebook 06 compares each mineral's change from 2022 to 2025 with the annual
-  price the USGS Mineral Commodity Summaries publish, for the 31 critical minerals USGS prices (none for helium,
-  magnesite or sodium). The changes correlate at about 0.8 (in logs), and in both sources the minerals under Chinese
-  export controls rose more than the rest. USGS prices are mostly international benchmarks from price agencies and
-  exchanges, in US dollars, annual, and estimated for 2025, so they check the index but cannot replace it: they end
-  in 2025, they are not what the UK paid, and some are US prices. The notebook lists where the two differ and why.
+- **Checked against USGS prices.** The USGS price check notebook (`notebooks/usgs_price_check.ipynb`) compares each
+  mineral's change from 2022 to 2025 with the annual price the USGS Mineral Commodity Summaries publish, for the 31
+  critical minerals USGS prices (none for helium, magnesite or sodium). The changes correlate at about 0.8 (in logs),
+  and in both sources the minerals under Chinese export controls rose more than the rest. USGS prices are mostly
+  international benchmarks from price agencies and exchanges, in US dollars, annual, and estimated for 2025, so they
+  check the index but cannot replace it: they end in 2025, they are not what the UK paid, and some are US prices. The
+  notebook lists where the two differ and why.
 - **The USGS file.** It is saved as published, in Windows-1252 encoding. Its figures include codes (W withheld,
   NA not available) and ranges, which `load_usgs()` in `pipeline/processing.py` turns into missing values.

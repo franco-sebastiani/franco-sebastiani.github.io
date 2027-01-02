@@ -77,7 +77,8 @@
             <h2>Data</h2>
             <p>
                 The project uses publicly available data, primarily HMRC Overseas Trade Statistics accessed through the
-                HMRC trade API. January 2022 marks the starting point because HMRC changed its EU import collection
+                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/hmrc_trade_data.ipynb">HMRC trade API</a>.
+                January 2022 marks the starting point because HMRC changed its EU import collection
                 method and applied the HS2022 product classification that year. The Strategy's technical annex provides
                 the 34 critical minerals and their product codes, transcribed into configuration files. Other sources
                 include Global Trade Alert, ONS Annual Business Survey, the Critical Minerals Task and Finish Group,
@@ -87,7 +88,9 @@
                 Data collection and processing follow a reproducible pipeline. Running
                 <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/README.md#reproducing-the-data"><code>make data</code></a>
                 downloads and processes all sources and regenerates every chart dataset, except governance indicators,
-                which load live from the World Bank API. Downloads are logged with timestamps and file fingerprints; the
+                which load live from the
+                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/world_bank_data.ipynb">World Bank API</a>.
+                Downloads are logged with timestamps and file fingerprints; the
                 build stops if a file's fingerprint changes. The pipeline
                 records each chart's sources, coverage and retrieval date in
                 <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/data/processed/manifest.json"><code>manifest.json</code></a>,
@@ -106,8 +109,11 @@
                 The project uses Python, Jupyter notebooks, Vega-Lite, Git and GitHub Pages. The pipeline extracts raw
                 files, cleans them into intermediate tables and transforms them into chart-ready datasets. Configuration
                 files define mineral product codes, industries and data sources, ensuring consistency across charts.
-                Data-quality checks identified implausible trade records, but excluding them changed no mineral's
-                assessment against the 60% threshold. Confidential imports are retained in totals and flagged where they
+                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/data_checks.ipynb">Data-quality checks</a>
+                identified implausible trade records, but excluding them changed no mineral's
+                assessment against the 60% threshold.
+                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/raw_trade_data.ipynb">Confidential imports</a>
+                are retained in totals and flagged where they
                 could affect the results.
             </p>
             <p>
@@ -135,7 +141,7 @@
                 </figure>
                 <p class="project_notes">
                     Measured
-                    <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/07_data_checks.ipynb">by value</a>,
+                    <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/data_checks.ipynb">by value</a>,
                     borates, bismuth and niobium fall below the threshold, while lithium and vanadium breach it instead.
                 </p>
             </section>
@@ -188,7 +194,9 @@
                 </figure>
                 <p class="project_notes">
                     Prices are measured using a fixed-weight index of import values per tonne, with 2022 as the base
-                    year. USGS market prices provide a validation check, but price movements cannot be attributed solely
+                    year. USGS market prices provide a
+                    <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/usgs_price_check.ipynb">validation check</a>,
+                    but price movements cannot be attributed solely
                     to China's restrictions.
                 </p>
             </section>

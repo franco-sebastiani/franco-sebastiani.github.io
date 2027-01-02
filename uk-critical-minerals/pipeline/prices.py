@@ -1,6 +1,7 @@
 """The UK import price index of the critical minerals: the method, in one place (see DATA.md, Import prices).
 
-Used by the price chart scripts and notebook 06, so every price figure comes from the same calculation.
+Used by the price chart script and the USGS price check notebook (notebooks/usgs_price_check.ipynb), so every price
+figure comes from the same calculation.
 
 Selection: imports of the 34 critical minerals from 2022, every partner, including confidential; graphite with
 its natural graphite codes only (HS chapter 25), as the critical list names natural graphite.

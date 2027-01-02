@@ -29,7 +29,7 @@ help:
 	@echo "make charts    pipeline/build_charts.py (every chart; to build one, run the script with its chart ID)"
 	@echo "make live      pipeline/update_live_specs.py"
 	@echo ""
-	@echo "make notebooks run every notebook and save its outputs (02 and 04 query the HMRC and World Bank APIs)"
+	@echo "make notebooks run every notebook and save its outputs (hmrc_trade_data and world_bank_data query the APIs)"
 
 setup:
 	python3 -m venv .venv --prompt pp434

@@ -2,8 +2,8 @@
 # Run a pipeline script, a notebook or a make command, and save everything it prints to output.txt
 # (replaced on each run).
 # Usage:  ./run.sh pipeline/fetch_ots.py
-#         ./run.sh pipeline/build_charts.py imports_total_monthly   (anything after the script is passed to it)
-#         ./run.sh notebooks/03_raw_data.ipynb
+#         ./run.sh pipeline/build_charts.py top_supplier_share_3_years   (anything after the script is passed to it)
+#         ./run.sh notebooks/raw_trade_data.ipynb
 #         ./run.sh build                                            (any command in the Makefile)
 set -o pipefail
 
