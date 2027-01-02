@@ -88,11 +88,12 @@
               100
             ]
           },
-          "title": "Largest UK supplier's share (%)",
+          "title": "Largest UK supplier's share",
           "axis": {
             "tickCount": {
               "expr": "width < 400 ? 5 : 10"
-            }
+            },
+            "labelExpr": "width < 300 && indexof([0, 60, 100], datum.value) < 0 ? '' : datum.label + '%'"
           }
         },
         "y": {
@@ -104,7 +105,10 @@
               100
             ]
           },
-          "title": "Largest global producer's share (%)"
+          "title": "Largest global producer's share",
+          "axis": {
+            "labelExpr": "datum.label + '%'"
+          }
         },
         "fill": {
           "condition": {

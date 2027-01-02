@@ -62,8 +62,11 @@
       "field": "median_price_change",
       "type": "quantitative",
       "axis": {
-        "title": "Median price change since 2022 (%)",
-        "tickCount": 6,
+        "title": "Median price change since 2022",
+        "labelExpr": "(datum.value > 0 ? '+' : '') + datum.label + '%'",
+        "tickCount": {
+          "expr": "width < 400 ? 3 : 6"
+        },
         "grid": true,
         "gridColor": "#57606a",
         "gridOpacity": {

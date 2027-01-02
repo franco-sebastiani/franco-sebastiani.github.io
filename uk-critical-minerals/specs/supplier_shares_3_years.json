@@ -110,7 +110,8 @@
           "field": "share",
           "type": "quantitative",
           "legend": {
-            "title": "Share of UK imports (%)",
+            "title": "Share of UK imports",
+            "labelExpr": "datum.label + '%'",
             "titleLimit": 300,
             "values": [
               0,
@@ -175,7 +176,8 @@
           "field": "share",
           "type": "quantitative",
           "legend": {
-            "title": "Share of UK imports (%)",
+            "title": "Share of UK imports",
+            "labelExpr": "datum.label + '%'",
             "titleLimit": 300,
             "values": [
               0,

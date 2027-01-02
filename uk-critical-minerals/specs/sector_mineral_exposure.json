@@ -182,7 +182,8 @@
         ]
       },
       "legend": {
-        "title": "Largest supplier's share (%)",
+        "title": "Largest supplier's share",
+        "labelExpr": "datum.label + '%'",
         "titleLimit": 300,
         "values": [
           0,

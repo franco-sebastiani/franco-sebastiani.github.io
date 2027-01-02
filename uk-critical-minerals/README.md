@@ -79,6 +79,7 @@ Editor with the site's look, paste the theme into the editor's Config tab.
 | Reference lines | The 60% target solid; comparisons dashed (the UK) or dotted (the global average); neutral guides light grey |
 | Text | The page's system font; titles describe what the chart shows, subtitles name the measure, unit and period; sources go in the caption under each chart |
 | Numbers in tooltips | One decimal, set once in the theme; a spec sets its own format only where another precision means something (tonnes as whole numbers) |
+| Units | On the values, not in axis or legend titles ("60%", "+200%"), as in the tooltips; the stability score, an index without a unit, stays bare. On phones, charts 3 and 4 show fewer labels but always 60% and 0% respectively |
 
 Every blue comes from ColorBrewer's Blues scale and the red from its Reds scale, research-based scales designed for
 ordered data, so the blues read as one family. Blue and red stay distinguishable for the three common types of
