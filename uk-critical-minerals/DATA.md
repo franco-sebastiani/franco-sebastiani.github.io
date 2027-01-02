@@ -110,18 +110,6 @@ change after a new download.
   differs from national accounts GVA and from figures published by industry associations, which define their
   sectors differently.
 - **Shared calculation.** The industries' figures come from `pipeline/sectors.py`.
-- **The exposure matrix.** `sector_mineral_exposure` pairs each industry with its three key minerals (18
-  pairs, 11 distinct minerals) and gives each mineral's largest supplier and share of UK imports over the latest
-  three complete years, as in the 60% chart, with the industry's 2024 aGVA for the stakes. Its `sector_label` column
-  is the row label, built from the data: the industry's name and aGVA, with an asterisk after the name when the value
-  is a minimum (for example "Energy* (£33.2bn)"), so the labels stay right whenever the table is rebuilt. For the
-  chart's highlight control, the table also flags each mineral's other risks: `world_above_60` (the largest global
-  producer has over 60% of global production, from `pipeline/world_production.py`, the calculation behind the world
-  comparison; "No data" for borates and germanium) and `china_export_controls`. The third risk, a largest UK supplier
-  below the global average for political stability, is looked up live from the World Bank in the browser, with
-  `top_supplier_iso2`. The fourth, a largest global producer below the global average, is looked up the same way,
-  after the browser finds each mineral's producer and its code (`world_top_producer_iso2`) in the world comparison
-  table. The tooltip puts each stability risk on the line of the country it describes.
 
 ### The six sectors and the Industrial Strategy
 
@@ -130,7 +118,7 @@ change after a new download.
   sectors with specific critical minerals. They are not taken from Vision 2035.
 - Vision 2035 links critical mineral demand to the Industrial Strategy's growth sectors, "including Advanced
   Manufacturing, Clean Energy Industries, Digital and Technologies, Defence and Life Sciences" (p. 6).
-- Our mapping of the six to those sectors: automotive, aerospace and chemicals to Advanced Manufacturing;
+- The mapping of the six to those sectors: automotive, aerospace and chemicals to Advanced Manufacturing;
   electronics to Digital and Technologies; defence to Defence; medical technologies to Life Sciences; energy to
   Clean Energy Industries.
 - Caveat: the energy figure is ONS electricity supply (SIC 35.1: generation, transmission, distribution and
@@ -193,13 +181,6 @@ chart scripts use.
 - **Supplier codes.** The 60% tables also carry the largest supplier's ISO two-letter code (`top_supplier_iso2`;
   Serbia's pre-ISO HMRC code XS becomes RS), which the supplier stability chart uses to look up each supplier's
   World Bank governance score live, in the browser.
-- **The supplier map.** `supplier_shares_3_years` holds every supplier country's share of each mineral by weight
-  over the same three years, calculated the same way, in wide form for the dropdown map (one row per country, one
-  column per mineral, 0 where a country supplied none of it). The map joins it to the World Atlas world map, linked
-  from the course library, by the ISO 3166-1 numeric code, which comes from HMRC's two-letter codes through
-  `pycountry`. HMRC codes Serbia XS, the pre-ISO code, so it is converted to RS; Kosovo (XK) has no ISO code and
-  cannot be drawn. Confidential imports count in each share's total but belong to no country, so they never appear
-  on the map.
 
 ## World production
 
