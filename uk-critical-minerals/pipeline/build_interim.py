@@ -96,6 +96,12 @@ def label_ots(ots, raw_rows):
 def build_ots(log):
     """Every mineral's OTS trade records in one labelled table."""
     minerals = load_minerals()
+    # Every configured code must exist in HMRC's commodity lookup: a mistyped code matches no trade records, so
+    # without this check it would pass unnoticed
+    known = set(load_raw("hmrc_commodity_lookup.json")["Cn8Code"])
+    unknown = {key: sorted(set(mineral["cn8"]) - known) for key, mineral in minerals.items()}
+    unknown = {key: codes for key, codes in unknown.items() if codes}
+    assert not unknown, f"codes in config/minerals.toml that HMRC's commodity lookup does not have: {unknown}"
     # Provenance first, so a raw file that no longer matches the log stops the build before anything is written
     provenance = provenance_of({key: RAW_DIR / f"hmrc_ots_{key}.json" for key in minerals}, log)
 
