@@ -9,8 +9,11 @@
 
 /* ---------- Colours: day and night ---------- */
 
+/* The page declares both colour schemes, which is true, since it has its own night mode. Browsers that darken light
+ * pages for readers who ask for it, such as Safari's Adaptive Dark Mode, then leave it alone, so day mode stays as
+ * designed. Every colour on the page is set below, so the declaration decides nothing else. */
 :root {
-    color-scheme: light;
+    color-scheme: light dark;
     --background: #ffffff;
     --text: #1f2328;           /* body text: dark grey, softer than black */
     --muted: #57606a;          /* captions, notes, footer */
@@ -214,6 +217,7 @@ footer p {
     border-radius: 8px;
     color: #1f2328;
     color-scheme: light;
+    color-scheme: light only;  /* never darkened by the browser; browsers without "only" keep the line above */
     box-sizing: border-box;
 }
 
