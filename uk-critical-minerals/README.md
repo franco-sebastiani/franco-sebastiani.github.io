@@ -1,24 +1,37 @@
 # UK critical minerals
 
 The data behind the final project of PP434 Automated Data Visualisation for Policymaking (LSE), which examines UK
-critical minerals supply dependence, measured against the UK Critical Minerals Strategy (Vision 2035). The project
+critical minerals supply dependence, measured against the UK's Vision 2035: Critical Minerals Strategy. The project
 page is [`project.html`](../project.html) at the root of the repository, published at
 https://franco-sebastiani.github.io/project.html.
+
+## Charts
+
+The six charts on the project page, in the order of its argument. Each has a spec in `specs/`, and each except the
+supplier stability chart has a table in `data/processed/`, built by the script of the same name in `pipeline/charts/`.
+
+| | Chart | Chart ID | Data |
+| --- | --- | --- | --- |
+| 1 | Share of UK imports from each mineral's largest UK supplier | `top_supplier_share_3_years` | HMRC |
+| 2 | The countries that supply the UK's critical minerals | `supplier_shares_3_years` | HMRC, World Atlas |
+| 3 | Concentration of UK critical mineral imports and global production | `world_vs_uk_concentration` | HMRC, USGS |
+| 4 | UK import prices of critical minerals | `import_prices_before_after_controls` | HMRC, Global Trade Alert |
+| 5 | Political stability of the UK's largest suppliers and global producers | `supplier_stability` | The tables of charts 1 and 3, World Bank (live) |
+| 6 | UK's industries supported by critical minerals | `sector_mineral_exposure` | ONS, Task and Finish Group, HMRC, USGS, World Bank (live) |
 
 ## Folder layout
 
 | Path | Contents |
 | --- | --- |
-| `config/minerals.toml` | The 38 UK critical and growth minerals with their HS (CN8) codes, and the date China announced export controls on nine of them |
+| `config/minerals.toml` | The 34 UK critical minerals with their HS (CN8) codes, and the date China announced export controls on nine of them |
 | `config/sources.toml` | The project's data sources (name, link and licence), for the line under each chart |
 | `config/sectors.toml` | UK industries that depend on critical minerals, with their SIC 2007 codes and three key minerals each |
-| `config/recyclable.toml` | Recyclable waste streams that carry critical minerals, with their CN8 codes from Eurostat's list of recyclable raw materials |
-| `pipeline/` | Scripts that retrieve and prepare the data; shared modules (`processing.py` for loaders and shared rules, `prices.py` for the import price index, `supplier_shares.py` for the 60% test, `sectors.py` for the industries); and one script per chart in `pipeline/charts/` |
+| `pipeline/` | Scripts that retrieve and prepare the data; shared modules (`processing.py` for loaders and shared rules, `prices.py` for the import price index, `supplier_shares.py` for the 60% test, `world_production.py` for USGS world production, `sectors.py` for the industries); and one script per chart in `pipeline/charts/` |
 | `data/raw/` | Raw data as retrieved (kept local, not committed) and the retrieval log |
 | `data/interim/` | One labelled table per source (HMRC trade records, the ONS industry table), each with the retrievals behind it (kept local, not committed) |
 | `data/processed/` | The chart tables the project page loads, and `manifest.json` with each chart's sources, coverage and retrieval date |
 | `specs/` | Vega-Lite specifications for the project charts, named by chart ID |
-| `notebooks/` | Exploration notebooks, numbered in the order they were written, each opening with the same setup cell; 06 checks the import price index against USGS market prices, and 07 checks the records behind the 60% test |
+| `notebooks/` | Notebooks, numbered in the order they were written, each opening with the same setup cell and saved with its outputs: 02 the HMRC trade data and the download's completeness, 03 the raw data and the decisions it led to, 04 the World Bank data behind the stability charts, 06 the import price index against USGS market prices, 07 the records behind the 60% test |
 | `Makefile` | One command per pipeline stage (`make` lists them) |
 | `run.sh`, `tools/` | Run a script, notebook or make command and save its output to `output.txt` |
 | `requirements.txt` | The Python packages, pinned to the versions the project was built with |
@@ -30,8 +43,8 @@ https://franco-sebastiani.github.io/project.html.
 - **Critical Minerals technical annex** (Department for Business and Trade). Mineral lists from Annex 1 and HS code
   definitions from Annex 5, Table 3, transcribed into `config/minerals.toml`. Open Government Licence v3.0.
 - **World Bank World Development Indicators**, via the World Bank Indicators API, loaded live in the browser,
-  including the Worldwide Governance Indicators' political stability estimate for the supplier stability chart.
-  CC BY 4.0.
+  including the Worldwide Governance Indicators' political stability estimate for the supplier stability and
+  industry charts. CC BY 4.0.
 - **ONS Annual Business Survey** (Non-financial business economy, UK: Sections A to S), downloaded as a spreadsheet,
   for the size of each industry by SIC 2007 class. Open Government Licence v3.0.
 - **Critical Minerals Task and Finish Group** report (DBT, December 2023) and the government response (March 2024),
@@ -43,12 +56,8 @@ https://franco-sebastiani.github.io/project.html.
 - **USGS Mineral Commodity Summaries** (2026 and 2025 data releases), downloaded from ScienceBase, for annual
   market prices that check the import price index (notebook 06), and world production by country for the world
   comparison chart. Public domain (CC0 1.0).
-- **ONS price indices**, monthly series downloaded from the ONS website, for the price chart's benchmark: the prices
-  of imported materials and fuels bought by UK manufacturers (GD74). Open Government Licence v3.0.
 - **World Atlas TopoJSON**, the world map for the supplier map, linked from the PP434 course library. ISC licence,
   with map data from Natural Earth (public domain).
-- **Eurostat, Trade in recyclable raw materials**, the official list of trade codes that sets which waste streams
-  the recycling chart covers. Free re-use with acknowledgement (Eurostat copyright policy).
 
 Methodological choices, such as why trade data starts in January 2022, are documented in [DATA.md](DATA.md).
 
@@ -78,14 +87,15 @@ and Fernandes, 2009) keeps every pair of colours the charts rely on clearly dist
 difference (CIE76 ΔE) of at least 13; the closest pair is the palest blue and the no-data grey on the map. The main
 blue (5.1:1) and the red (5.7:1) contrast with the white chart background, and every text colour at least 6:1.
 
-Interaction follows the argument. The comparison of UK suppliers with world producers shows, at first glance, what
+Interaction follows the argument. The comparison of UK suppliers with global producers shows, at first glance, what
 the 60% target shows: most minerals sit below the UK's 60% line. Hovering over or tapping a mineral reveals its
-largest UK supplier beside its largest world producer: gallium's largest UK supplier is the Netherlands, while China
+largest UK supplier beside its largest global producer: gallium's largest UK supplier is the Netherlands, while China
 produces 99% of it. Like the concentration the target does not measure, the detail takes a deliberate look to find.
-The chart still works without interaction, since the minerals above the world's 60% line are visible to every reader
-and the page text states the finding. It shows a gap between two measures, not a traced supply chain. The industry
-chart's control works the same way, highlighting the minerals with each risk in turn rather than layering all of
-them at once.
+The chart still works without interaction, since the minerals above the global 60% line are visible to every reader
+and the page text states the finding. It shows a gap between two measures, not a traced supply chain. The stability
+chart's switch works in the same spirit: the largest UK suppliers look mostly stable until the switch shows the
+largest global producers, and each mineral keeps its row, so its dot visibly moves. The industry chart's control
+highlights the minerals with each risk in turn rather than layering all of them at once.
 
 ## Reproducing the data
 
@@ -97,6 +107,7 @@ cd uk-critical-minerals
 make setup    # create the virtual environment (.venv) and install the pinned packages
 make data     # fetch everything (HMRC API, ONS and USGS files), then build (a full pull takes a while)
 make build    # rebuild from the raw data already fetched, without calling the API
+make notebooks  # rerun every notebook and save its outputs (02 and 04 query the HMRC and World Bank APIs)
 ```
 
 The project was built with Python 3.13 (check with `python3 --version` before `make setup`). To keep a copy of a
@@ -104,9 +115,8 @@ command's output in `output.txt`, run it through `run.sh`, for example `./run.sh
 
 `build_charts.py` saves each chart's table to `data/processed/` and records in `data/processed/manifest.json` the
 chart's sources, the period its data covers and when that data was retrieved, which the project page shows under each
-chart. `update_live_specs.py` points the live World Bank chart at the current top suppliers in the HMRC chart
-tables, checks that the supplier stability chart still requests its fixed World Bank address, and adds both to the
-manifest. It makes no API calls itself, since the charts load their World Bank data in the browser.
+chart. `update_live_specs.py` checks that the supplier stability chart still requests its fixed World Bank address
+and adds it to the manifest. It makes no API calls itself, since the charts load their World Bank data in the browser.
 
 Every pipeline retrieval appends a line to `data/raw/retrieval_log.jsonl` (committed) with the timestamp, source,
 query URL, row and page counts, and a SHA-256 hash of the saved file. The API returns rows in no guaranteed order, so
