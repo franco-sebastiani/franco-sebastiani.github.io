@@ -58,7 +58,7 @@
             <h2>Aim</h2>
             <p>
                 The UK's
-                <a href="https://www.gov.uk/government/publications/uk-critical-minerals-strategy">Vision 2035: Critical Minerals Strategy</a>
+                <a href="https://www.gov.uk/government/publications/uk-critical-minerals-strategy" target="_blank" rel="noopener noreferrer">Vision 2035: Critical Minerals Strategy</a>
                 aims to achieve a resilient and sustainable supply of critical minerals by 2035. The Strategy
                 establishes three targets, including ensuring that no more than 60% of the UK's annual demand for any
                 critical mineral is imported from a single supplier country. As this is the only target with a
@@ -77,7 +77,7 @@
             <h2>Data</h2>
             <p>
                 The project uses publicly available data, primarily HMRC Overseas Trade Statistics accessed through the
-                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/hmrc_trade_data.ipynb">HMRC trade API</a>.
+                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/hmrc_trade_data.ipynb" target="_blank" rel="noopener noreferrer">HMRC trade API</a>.
                 January 2022 marks the starting point because HMRC changed its EU import collection
                 method and applied the HS2022 product classification that year. The Strategy's technical annex provides
                 the 34 critical minerals and their product codes, transcribed into configuration files. Other sources
@@ -86,18 +86,18 @@
             </p>
             <p>
                 Data collection and processing follow a reproducible pipeline. Running
-                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/README.md#reproducing-the-data"><code>make data</code></a>
+                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/README.md#reproducing-the-data" target="_blank" rel="noopener noreferrer"><code>make data</code></a>
                 downloads and processes all sources and regenerates every chart dataset, except governance indicators,
                 which load live from the
-                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/world_bank_data.ipynb">World Bank API</a>.
+                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/world_bank_data.ipynb" target="_blank" rel="noopener noreferrer">World Bank API</a>.
                 Downloads are logged with timestamps and file fingerprints; the
                 build stops if a file's fingerprint changes. The pipeline
                 records each chart's sources, coverage and retrieval date in
-                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/data/processed/manifest.json"><code>manifest.json</code></a>,
+                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/data/processed/manifest.json" target="_blank" rel="noopener noreferrer"><code>manifest.json</code></a>,
                 displayed beneath each chart.
-                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/README.md"><code>README.md</code></a>
+                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/README.md" target="_blank" rel="noopener noreferrer"><code>README.md</code></a>
                 and
-                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/DATA.md"><code>DATA.md</code></a>
+                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/DATA.md" target="_blank" rel="noopener noreferrer"><code>DATA.md</code></a>
                 document the sources, methodological decisions and replication steps.
             </p>
         </section>
@@ -109,17 +109,17 @@
                 The project uses Python, Jupyter notebooks, Vega-Lite, Git and GitHub Pages. The pipeline extracts raw
                 files, cleans them into intermediate tables and transforms them into chart-ready datasets. Configuration
                 files define mineral product codes, industries and data sources, ensuring consistency across charts.
-                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/data_checks.ipynb">Data-quality checks</a>
+                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/data_checks.ipynb" target="_blank" rel="noopener noreferrer">Data-quality checks</a>
                 identified implausible trade records, but excluding them changed no mineral's
                 assessment against the 60% threshold.
-                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/raw_trade_data.ipynb">Confidential imports</a>
+                <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/raw_trade_data.ipynb" target="_blank" rel="noopener noreferrer">Confidential imports</a>
                 are retained in totals and flagged where they
                 could affect the results.
             </p>
             <p>
                 The Strategy does not prescribe a uniform methodology for measuring demand across all 34 minerals. The
                 project adapts the import-based component of the Strategy's
-                <a href="https://www.gov.uk/government/publications/uk-critical-minerals-strategy/critical-minerals-technical-annex">demand-estimation methodology</a>,
+                <a href="https://www.gov.uk/government/publications/uk-critical-minerals-strategy/critical-minerals-technical-annex" target="_blank" rel="noopener noreferrer">demand-estimation methodology</a>,
                 using three-year average imports in tonnes. This enables consistent comparison but excludes
                 sector-specific estimates and projections.
             </p>
@@ -141,7 +141,7 @@
                 </figure>
                 <p class="project_notes">
                     Measured
-                    <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/data_checks.ipynb">by value</a>,
+                    <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/data_checks.ipynb" target="_blank" rel="noopener noreferrer">by value</a>,
                     borates, bismuth and niobium fall below the threshold, while lithium and vanadium breach it instead.
                 </p>
             </section>
@@ -195,7 +195,7 @@
                 <p class="project_notes">
                     Prices are measured using a fixed-weight index of import values per tonne, with 2022 as the base
                     year. USGS market prices provide a
-                    <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/usgs_price_check.ipynb">validation check</a>,
+                    <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io/blob/main/uk-critical-minerals/notebooks/usgs_price_check.ipynb" target="_blank" rel="noopener noreferrer">validation check</a>,
                     but price movements cannot be attributed solely
                     to China's restrictions.
                 </p>
@@ -224,7 +224,7 @@
                 <h3>The UK's industrial ambitions rest on exposed supply chains</h3>
                 <p>
                     The
-                    <a href="https://www.gov.uk/government/publications/task-and-finish-group-industry-resilience-for-critical-minerals">Critical Minerals Task and Finish Group's report</a>
+                    <a href="https://www.gov.uk/government/publications/task-and-finish-group-industry-resilience-for-critical-minerals" target="_blank" rel="noopener noreferrer">Critical Minerals Task and Finish Group's report</a>
                     maps key minerals across six
                     government-identified sectors, which together account for at least £81.7bn in value added (4.7% of
                     the business economy). Every sector relies on minerals exposed to at least two of the four risks.
@@ -260,7 +260,7 @@
     <footer>
         <p>
             Franco Sebastiani, MPA Data Science and Public Policy, LSE |
-            <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io">Website Repository</a>
+            <a href="https://github.com/franco-sebastiani/franco-sebastiani.github.io" target="_blank" rel="noopener noreferrer">Website Repository</a>
         </p>
         <p>
             Contains public sector information licensed under the Open Government Licence v3.0.

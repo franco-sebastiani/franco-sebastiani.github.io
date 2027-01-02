@@ -40,6 +40,8 @@ function link(text, href) {
   if (!href) return document.createTextNode(text);
   const a = document.createElement("a");
   a.href = href;
+  a.target = "_blank";             // sources open in a new tab, so the reader keeps their place on the page
+  a.rel = "noopener noreferrer";
   a.textContent = text;
   return a;
 }
@@ -300,3 +302,13 @@ if (document.readyState === "loading") {
 } else {
   drawCharts();
 }
+
+// On a touch screen a tapped tooltip has no pointer leaving the chart to hide it, and Vega fixes it to the screen, so
+// it would stay in view while the reader scrolls on. Hide it on scroll, or on a tap anywhere outside the charts.
+function hideTooltips() {
+  document.querySelectorAll("#vg-tooltip-element.visible").forEach(tooltip => tooltip.classList.remove("visible"));
+}
+window.addEventListener("scroll", hideTooltips, { passive: true });
+document.addEventListener("touchstart", event => {
+  if (!event.target.closest(".project_chart")) hideTooltips();
+}, { passive: true });

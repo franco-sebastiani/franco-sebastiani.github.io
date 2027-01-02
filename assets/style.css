@@ -360,3 +360,16 @@ footer p {
         gap: 1rem;
     }
 }
+
+/* A link that opens a new tab says so to screen readers, without showing it. The text is added here rather than in
+ * the HTML, so it stays out of the page's text. */
+a[target="_blank"]::after {
+    content: " (opens in a new tab)";
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
