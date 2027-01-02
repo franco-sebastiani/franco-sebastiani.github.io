@@ -10,33 +10,6 @@
         "china_controls"
       ]
     },
-    "imports_by_country_2025": {
-      "coverage": "2025-01/2025-12",
-      "data": "uk-critical-minerals/data/processed/imports_by_country_2025.csv",
-      "live": false,
-      "retrieved": "2026-12-23",
-      "sources": [
-        "hmrc_ots"
-      ]
-    },
-    "imports_by_mineral_2025": {
-      "coverage": "2025-01/2025-12",
-      "data": "uk-critical-minerals/data/processed/imports_by_mineral_2025.csv",
-      "live": false,
-      "retrieved": "2026-12-23",
-      "sources": [
-        "hmrc_ots"
-      ]
-    },
-    "imports_total_monthly": {
-      "coverage": "2022-01/2026-10",
-      "data": "uk-critical-minerals/data/processed/imports_total_monthly.csv",
-      "live": false,
-      "retrieved": "2026-12-23",
-      "sources": [
-        "hmrc_ots"
-      ]
-    },
     "sector_mineral_exposure": {
       "coverage": "2023-01/2025-12",
       "data": "uk-critical-minerals/data/processed/sector_mineral_exposure.csv",

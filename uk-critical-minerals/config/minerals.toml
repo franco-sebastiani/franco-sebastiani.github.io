@@ -1,11 +1,14 @@
-# UK critical and growth minerals, with their HS (CN8) code definitions
+# UK critical minerals, with their HS (CN8) code definitions
 #
-# Membership: Annex 1 of the Critical Minerals technical annex (34 critical, 23 growth minerals)
+# Membership: Annex 1 of the Critical Minerals technical annex, which lists 34 critical and 23 growth minerals.
+#             The project analyses the 34 critical minerals, so the growth minerals that are not critical
+#             (beryllium, chromium, copper and uranium) are left out; `lists` still records which critical
+#             minerals are also growth minerals.
 # Codes:      Annex 5, Table 3 of the same annex ("HS code definition of critical and growth minerals"),
 #             transcribed as published. Codes are strings so they match Cn8Code in the HMRC lookup.
 #
-# Scope note: Annex 5 includes semi-manufactured products (e.g. copper wire, aluminium sheet,
-# rare earth magnets), not only ores, concentrates and refined materials.
+# Scope note: Annex 5 includes semi-manufactured products (e.g. aluminium sheet, rare earth magnets), not
+# only ores, concentrates and refined materials.
 #
 # China's export controls: china_controls_announced holds the date China's Ministry of Commerce and General
 # Administration of Customs announced export controls on the mineral, for the minerals under control, with the
@@ -45,12 +48,6 @@ china_controls_announced = "2024-08-15"   # Announcement No. 33 of 2024, in forc
 cn8 = ["26171000", "28258000", "81101000", "81102000", "81109000"]
 notes = ""
 
-[minerals.beryllium]
-name = "Beryllium"
-lists = ["growth"]
-cn8 = ["81121200", "81121300", "81121900"]
-notes = ""
-
 [minerals.bismuth]
 name = "Bismuth"
 lists = ["critical"]
@@ -64,35 +61,11 @@ lists = ["critical"]
 cn8 = ["25280000", "28045010", "28100010", "28100090"]
 notes = ""
 
-[minerals.chromium]
-name = "Chromium"
-lists = ["growth"]
-cn8 = [
-  "26100000", "28191000", "28199010", "28199090", "72024110", "72024190", "72024910", "72024950",
-  "72024990", "72025000", "81122110", "81122190", "81122200", "81122900",
-]
-notes = ""
-
 [minerals.cobalt]
 name = "Cobalt"
 lists = ["critical", "growth"]
 cn8 = ["26050000", "28220000", "28273930", "28332930", "81052000", "81053000", "81059000"]
 notes = "28332930 is also listed under titanium."
-
-[minerals.copper]
-name = "Copper"
-lists = ["growth"]
-cn8 = [
-  "26030000", "26203000", "28255000", "28274100", "28332500", "28342940", "74010000", "74020000",
-  "74031100", "74031200", "74031300", "74031900", "74032100", "74032200", "74032900", "74040010",
-  "74040091", "74040099", "74050000", "74061000", "74062000", "74071000", "74072110", "74072190",
-  "74072900", "74081100", "74081910", "74081990", "74082100", "74082200", "74082900", "74091100",
-  "74091900", "74092100", "74092900", "74093100", "74093900", "74094000", "74099000", "74101100",
-  "74101200", "74102100", "74102200", "74111010", "74111090", "74112110", "74112190", "74112200",
-  "74112900", "74121000", "74122000", "74130000", "74192000", "74198010", "74198030", "74198090",
-  "85441110", "85441190", "85446010",
-]
-notes = ""
 
 [minerals.gallium]
 name = "Gallium"
@@ -299,15 +272,6 @@ china_controls_announced = "2025-02-04"   # Announcement No. 10 of 2025, in forc
 cn8 = [
   "26110000", "28259040", "28418000", "28499030", "72028000", "81011000", "81019400", "81019600",
   "81019700", "81019910", "81019990",
-]
-notes = ""
-
-[minerals.uranium]
-name = "Uranium"
-lists = ["growth"]
-cn8 = [
-  "26121090", "28441010", "28441030", "28442059", "28443011", "28443019", "28443091", "28444210",
-  "28444310",
 ]
 notes = ""
 
